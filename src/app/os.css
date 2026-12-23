@@ -562,82 +562,93 @@
   filter: brightness(1.12);
 }
 
-/* ---------- dock ---------- */
+/* ---------- dock / KDE Plasma-style panel ---------- */
 
 .dock {
   position: absolute;
-  top: var(--panel);
-  bottom: 0;
-  left: 0;
   z-index: 9999;
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  width: 70px;
-  padding: 6px 0;
-  transition: transform 180ms ease-out;
-  background: rgba(24, 18, 23, 0.82);
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+  background: rgba(28, 31, 39, 0.74);
+  color: var(--shell-ink);
+  backdrop-filter: saturate(140%) blur(24px);
+  -webkit-backdrop-filter: saturate(140%) blur(24px);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.28);
 }
-.dock ul {
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.dock li,
-.dock > div {
-  position: relative;
-}
+.dock ul { min-height: 0; margin: 0; padding: 0; list-style: none; }
+.dock li, .dock > div { position: relative; }
 .dock button {
   position: relative;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: min(60px, (100dvh - 118px) / var(--n));
-  margin: 0 auto 2px;
+  width: 56px;
+  height: 56px;
   border-radius: 12px;
   color: #fff;
   cursor: pointer;
 }
-.dock .appicon {
-  max-height: 88%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
-}
-.dock button:hover,
-.dock [data-active],
-.dock [aria-pressed="true"] {
-  background: rgba(255, 255, 255, 0.16);
-}
+.dock .appicon { max-height: 86%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+.dock button:hover, .dock [data-active], .dock [aria-pressed="true"] { background: rgba(255,255,255,0.12); }
 .dock [data-running]::before {
   content: "";
   position: absolute;
-  left: -3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
+  width: 4px; height: 4px; border-radius: 50%; background: #7db7ff;
 }
-.dock__rule {
-  height: 1px;
-  margin: 6px 14px;
-  background: rgba(255, 255, 255, 0.25);
-}
+.dock__rule { background: rgba(255,255,255,0.22); }
 .dock__tip {
   position: absolute;
-  top: 50%;
-  left: calc(100% + 8px);
   padding: 6px 13px;
-  border-radius: 16px;
-  background: var(--shell-2);
+  border-radius: 10px;
+  background: rgba(40,44,54,0.96);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   opacity: 0;
-  transform: translateY(-50%);
   pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
 }
+
+/* Bottom (default): centered floating KDE-style panel/dock */
+.dock {
+  top: auto; bottom: 8px; left: 50%;
+  flex-direction: row; align-items: end; gap: 2px;
+  width: auto; max-width: calc(100vw - 24px); height: 74px;
+  padding: 6px 10px 8px; border-radius: 22px; transform: translateX(-50%);
+}
+.dock ul { display: flex; align-items: end; gap: 2px; }
+.dock li { display: flex; align-items: end; }
+.dock button { margin: 0; }
+.dock [data-running]::before { bottom: -5px; left: calc(50% - 2px); }
+.dock__rule { width: 1px; height: 40px; margin: 0 6px 8px; }
+.dock__tip { top: auto; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); }
+
+/* Left side panel */
+[data-dock-side="left"] .dock {
+  top: calc(var(--panel) + 10px); bottom: 10px; left: 8px; right: auto;
+  flex-direction: column; align-items: stretch; gap: 0;
+  width: 72px; max-width: none; height: auto;
+  padding: 8px 0; border-radius: 20px; transform: none;
+}
+[data-dock-side="left"] .dock ul { display: block; }
+[data-dock-side="left"] .dock li { display: block; }
+[data-dock-side="left"] .dock button { margin: 0 auto 4px; }
+[data-dock-side="left"] .dock [data-running]::before { left: -2px; top: calc(50% - 2px); bottom: auto; }
+[data-dock-side="left"] .dock__rule { width: auto; height: 1px; margin: 6px 14px; }
+[data-dock-side="left"] .dock__tip { top: 50%; bottom: auto; left: calc(100% + 10px); transform: translateY(-50%); }
+
+/* Desktop spacing follows dock side */
+[data-dock-side="bottom"] .desk { --dock: 0px; --dock-b: 86px; }
+[data-dock-side="left"] .desk { --dock: 84px; --dock-b: 0px; }
+
+/* Autohide */
+[data-autohide] .desk:not([data-view]) .dock:not(:hover, :focus-within) { opacity: 0.01; }
+[data-autohide][data-dock-side="bottom"] .desk:not([data-view]) .dock:not(:hover, :focus-within),
+[data-autohide]:not([data-dock-side="left"]) .desk:not([data-view]) .dock:not(:hover, :focus-within) { transform: translate(-50%, calc(100% + 4px)); }
+[data-autohide][data-dock-side="left"] .desk:not([data-view]) .dock:not(:hover, :focus-within) { transform: translateX(calc(-100% + 4px)); }
+
 .dock button:hover + .dock__tip,
 .dock button:focus-visible + .dock__tip {
   opacity: 1;
@@ -2777,75 +2788,8 @@ input.fm__path {
 .heat [data-level="4"] { background: #b83f18; }
 
 @media (min-width: 721px) {
-  [data-dock-side="bottom"] .desk, .desk {
-    --dock: 0px;
-    --dock-b: 86px;
-  }
-  [data-autohide] .desk {
-    --dock: 0px;
-    --dock-b: 0px;
-  }
-  [data-dock-side="left"] .desk {
-    --dock: 78px;
-    --dock-b: 0px;
-  }
-  [data-dock-side="bottom"] .dock {
-    top: auto;
-    bottom: 8px;
-    left: 50%;
-    flex-direction: row;
-    align-items: end;
-    gap: 2px;
-    width: auto;
-    max-width: calc(100vw - 24px);
-    height: 74px;
-    padding: 6px 10px 8px;
-    border-radius: 24px;
-    transform: translateX(-50%);
-    background: rgba(255,255,255,0.18);
-    backdrop-filter: saturate(140%) blur(28px);
-    -webkit-backdrop-filter: saturate(140%) blur(28px);
-    border: 1px solid rgba(255,255,255,0.28);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.35);
-  }
-  [data-dock-side="bottom"] .dock ul {
-    display: flex;
-    gap: 2px;
-  }
-  [data-dock-side="bottom"] .dock button {
-    width: min(58px, (100vw - 60px) / var(--n));
-    height: 56px;
-    margin: 3px 0;
-  }
-  [data-dock-side="bottom"] .dock [data-running]::before {
-    bottom: -1px;
-    left: calc(50% - 3px);
-  }
-  [data-dock-side="bottom"] .dock__rule {
-    width: 1px;
-    height: auto;
-    margin: 12px 6px;
-  }
-  [data-dock-side="bottom"] .dock__tip {
-    top: auto;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  /* A sliver stays at the edge to catch the pointer. */
-  [data-autohide] .desk:not([data-view]) .dock:not(:hover, :focus-within) {
-    transform: translateX(calc(-100% + 3px));
-    opacity: 0.01;
-  }
-  [data-autohide][data-dock-side="bottom"] .desk:not([data-view]) .dock:not(:hover, :focus-within) {
-    transform: translate(-50%, calc(100% + 2px));
-  }
-  .icons li:not([data-shortcut]) {
-    display: none;
-  }
+  .icons li:not([data-shortcut]) { display: none; }
 }
-
-/* ---------- small screens: windows fill the space under the panel ---------- */
 
 @media (max-width: 720px) {
   .log {
@@ -3080,7 +3024,8 @@ input.fm__path {
 
 
 
-/* ---------- Finder-style file manager ---------- */
+
+/* ---------- File manager (KDE Dolphin-inspired) ---------- */
 .fm { background: var(--page); }
 .fm__bar {
   height: 52px;

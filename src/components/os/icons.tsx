@@ -4,11 +4,9 @@ import { useSyncExternalStore } from "react";
 import { getAccent, subscribeSettings } from "@/lib/settings";
 import type { AppId } from "./context";
 
-/** App icons, from Ubuntu's Yaru theme (public/icons/LICENSE.txt). As there,
- * folders take the accent colour. */
+/** App icons. macOS-style icons sourced from the WhiteSur icon theme (online), with local PNG fallback. */
 export function AppIcon({ id, size }: { id: AppId | "folder"; size: number }) {
-  const accent = useSyncExternalStore(subscribeSettings, getAccent, () => "orange" as const);
-  const tinted = accent !== "orange" && (id === "folder" || id === "projects");
+  useSyncExternalStore(subscribeSettings, getAccent, () => "blue" as const);
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="appicon" src={tinted ? `/icons/accent/${accent}-${id}.png` : `/icons/${id}.png`} width={size} height={size} alt="" draggable={false} />;
+  return <img className="appicon" src={`/icons/${id}.svg`} width={size} height={size} alt="" draggable={false} onError={(e)=>{ const img=e.currentTarget; if(img.src.endsWith('.svg')) img.src=`/icons/${id}.png`; }} />;
 }

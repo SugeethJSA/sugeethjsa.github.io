@@ -33,7 +33,7 @@ const fileType = (p: Project) => FILE_TYPES.find(([tech]) => p.technologies.incl
 type Place = string;
 const idOf = (place: Place) => (place.startsWith("/") ? place.slice(1) : "");
 
-/** A file manager after Ubuntu's Files. The open project's id comes from the
+/** A file manager inspired by KDE Dolphin / macOS Finder. The open project's id comes from the
  * window, so it is in the URL. */
 export function ProjectsApp({ id = "" }: { id?: string }) {
   const { open, menu } = useOs();
