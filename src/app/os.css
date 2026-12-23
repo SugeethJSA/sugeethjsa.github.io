@@ -390,6 +390,8 @@
 .appicon {
   display: block;
   flex: none;
+  border-radius: 22%;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22));
 }
 .icons {
   position: absolute;
@@ -600,6 +602,7 @@
 .dock .appicon {
   max-height: 88%;
   object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
 }
 .dock button:hover,
 .dock [data-active],
