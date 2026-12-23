@@ -1,0 +1,151 @@
+import portfolioJson from "./portfolio.json";
+
+export type ProjectCategory =
+  | "Development"
+  | "Design"
+  | "Initiatives"
+  | "AI & Research";
+
+export const projectCategories: ProjectCategory[] = [
+  "Development",
+  "AI & Research",
+  "Design",
+  "Initiatives",
+];
+
+export interface ArchitectureLayer {
+  label: string;
+  description: string;
+  technologies?: string[];
+}
+
+export type Project = {
+  id: string;
+  repoName: string;
+  title: string;
+  category: ProjectCategory;
+  featured?: boolean;
+  signal: string;
+  problem: string;
+  architecture: string[];
+  impact: string;
+  technologies: string[];
+  github: string;
+  trashed?: boolean;
+  demo?: string;
+  image?: string;
+  links?: { label: string; href: string }[];
+  architectureLayers?: ArchitectureLayer[];
+};
+
+export type LogEntry = {
+  year: string;
+  label: string;
+  detail: string;
+  highlight?: string;
+};
+
+export type ExperienceEntry = {
+  id: string;
+  role: string;
+  org: string;
+  icon: "microsoft" | "linux" | "hackclub";
+  time: string;
+  notes: string[];
+};
+
+export type Profile = {
+  name: string;
+  handle: string;
+  avatar: string;
+  role: string;
+  statement: string;
+  bio: string;
+  location: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  portfolio: string;
+  resume: string;
+  education: string;
+  highlights: { label: string; value: string }[];
+};
+
+const p = portfolioJson as any;
+
+export const profile: Profile = {
+  name: p.profile.name,
+  handle: "sugeethjsa",
+  avatar: "/favicon.svg",
+  role: p.profile.role,
+  statement: "I love to innovate and make cool new projects.",
+  bio: p.profile.bio.join(" "),
+  location: p.profile.location,
+  email: "hello@sugeethjsa.com",
+  github: "https://github.com/SugeethJSA",
+  linkedin: "https://www.linkedin.com/in/sugeeth-jayaraj-s-a/",
+  portfolio: "https://sugeethjsa.com",
+  resume: p.profile.resumeUrl || "/Profile.pdf",
+  education: "B.Tech ECM, Vellore Institute of Technology (Expected 2029)",
+  highlights: [
+    { label: "Projects", value: "10+" },
+    { label: "Years building", value: "4+" },
+    { label: "Focus", value: "Dev + Design" },
+  ],
+};
+
+const categoryMap: Record<string, ProjectCategory> = {
+  Development: "Development",
+  Design: "Design",
+  Initiatives: "Initiatives",
+};
+
+export const projects: Project[] = (p.projects as any[]).map((proj) => {
+  const cat = proj.category === "Development" && /quantum|ml|machine learning|qiskit/i.test((proj.technologies||[]).join(" ") + " " + proj.title)
+    ? "AI & Research"
+    : (categoryMap[proj.category] || "Development");
+  return {
+    id: String(proj.id),
+    repoName: proj.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+    title: proj.title,
+    category: cat,
+    featured: !!proj.featured,
+    signal: proj.description.length > 90 ? proj.description.slice(0, 87) + "..." : proj.description,
+    problem: proj.description,
+    architecture: proj.technologies || [],
+    impact: proj.description,
+    technologies: proj.technologies || [],
+    github: proj.demo && proj.demo.includes("github.com") ? proj.demo : (proj.demo && proj.demo !== "#" ? proj.demo : "https://github.com/SugeethJSA"),
+    demo: proj.demo && proj.demo !== "#" && !proj.demo.includes("github.com") ? proj.demo : undefined,
+    image: proj.image || undefined,
+  };
+});
+
+export const journey: LogEntry[] = [
+  { year: "2015 - 2025", label: "Don Bosco School of Excellence", detail: "Built foundations in leadership, design, and making things. Co-founded student initiatives and newsletters.", highlight: "Foundations" },
+  { year: "2023 - Present", label: "Project Troopers & community building", detail: "Co-founded Project Troopers to help students access notes; drafted governance and managed the knowledge base.", highlight: "Community" },
+  { year: "2025 - Present", label: "VIT Chennai — B.Tech ECM", detail: "Electronics and Computer Engineering at VIT Chennai. Active across technical and creative clubs.", highlight: "VIT Chennai" },
+  { year: "2026 - Present", label: "Building & leading", detail: "Interim Lead of Development at VITSION and Senior Technical Consultant at 180DC VIT Chennai, shipping real projects.", highlight: "Leadership" },
+];
+
+export const skillClusters = [
+  { label: "Development", description: "Web, scripting, and systems", modules: (p.skills.development || []).map((s:any)=>s.name) },
+  { label: "Design & Media", description: "Visuals, motion, and storytelling", modules: (p.skills.design || []).map((s:any)=>s.name) },
+  { label: "Leadership & Ops", description: "People, process, and automation", modules: (p.skills.leadership || []).map((s:any)=>s.name) },
+];
+
+const iconFor = (title: string): ExperienceEntry["icon"] => {
+  const t = title.toLowerCase();
+  if (t.includes("microsoft") || t.includes("vitsion") || t.includes("180")) return "microsoft";
+  if (t.includes("linux") || t.includes("technical")) return "linux";
+  return "hackclub";
+};
+
+export const experience: ExperienceEntry[] = (p.experience as any[]).map((e, i) => ({
+  id: String(i + 1),
+  role: e.title,
+  org: e.company,
+  icon: iconFor(e.title + " " + e.company),
+  time: e.period,
+  notes: [e.description],
+}));

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { ExternalLink, Filter, Code, Palette, Briefcase } from "lucide-react";
@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
-import portfolioData from "../../data/portfolio.json";
+import portfolioData from "@/data/portfolio.json";
 
 const categories = ["All", "Development", "Design", "Initiatives"];
 
