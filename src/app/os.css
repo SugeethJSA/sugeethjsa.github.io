@@ -454,9 +454,9 @@
   justify-content: space-between;
   height: var(--panel);
   padding: 0 4px;
-  background: rgba(22, 24, 30, 0.90);
-  backdrop-filter: saturate(140%) blur(24px);
-  -webkit-backdrop-filter: saturate(140%) blur(24px);
+  background: rgba(22, 24, 30, 0.55);
+  backdrop-filter: saturate(160%) blur(36px);
+  -webkit-backdrop-filter: saturate(160%) blur(36px);
   color: var(--shell-ink);
   font-size: 14px;
   font-weight: 600;
@@ -580,7 +580,7 @@
   backdrop-filter: saturate(140%) blur(24px);
   -webkit-backdrop-filter: saturate(140%) blur(24px);
   border: 1px solid rgba(255,255,255,0.14);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.28);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.35);
 }
 .dock ul { min-height: 0; margin: 0; padding: 0; list-style: none; }
 .dock li, .dock > div { position: relative; }
@@ -1092,10 +1092,10 @@
   height: min(var(--h), calc(100% - var(--panel) - var(--dock-b) - 56px));
   overflow: hidden;
   border-radius: 14px;
-  background: rgba(251, 251, 252, 0.90);
-  backdrop-filter: saturate(120%) blur(30px);
-  -webkit-backdrop-filter: saturate(120%) blur(30px);
-  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(251, 251, 252, 0.72);
+  backdrop-filter: saturate(140%) blur(40px);
+  -webkit-backdrop-filter: saturate(140%) blur(40px);
+  border: 1px solid rgba(255,255,255,0.35);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.10), 0 18px 50px rgba(0, 0, 0, 0.24), 0 2px 8px rgba(0,0,0,0.10);
   color: var(--text);
   outline: none !important;
@@ -1114,8 +1114,8 @@
 }
 [data-windows="dark"] .win {
   color-scheme: dark;
-  background: rgba(32, 36, 45, 0.90);
-  border-color: rgba(255,255,255,0.10);
+  background: rgba(32, 36, 45, 0.72);
+  border-color: rgba(255,255,255,0.14);
 }
 .win[data-away] {
   visibility: hidden;
@@ -1176,9 +1176,9 @@
   align-items: center;
   justify-content: flex-end;
   height: 40px;
-  background: rgba(246, 247, 249, 0.90);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(246, 247, 249, 0.55);
+  backdrop-filter: saturate(140%) blur(30px);
+  -webkit-backdrop-filter: saturate(140%) blur(30px);
   color: var(--text-2);
   cursor: default;
   touch-action: none;
@@ -1186,7 +1186,7 @@
   border-bottom: 1px solid rgba(0,0,0,0.08);
 }
 .win[data-active] .win__bar {
-  background: rgba(246, 247, 249, 0.94);
+  background: rgba(246, 247, 249, 0.72);
   color: var(--text);
 }
 .win[data-app="terminal"] .win__bar {
