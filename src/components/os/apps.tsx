@@ -553,9 +553,9 @@ function AboutSite() {
       </p>
       <h3>Credits</h3>
       <ul>
-        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop is modelled on Ubuntu. It isn&apos;t made or endorsed by Canonical.</li>
+        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop is modelled on a macOS-style desktop with a KDE Plasma-style dock. It isn&apos;t made or endorsed by Canonical.</li>
         <li>Built with Next.js, React and TypeScript.</li>
-        <li>Set in Ubuntu Sans. The app icons are from <a href="https://github.com/ubuntu/yaru" target="_blank" rel="noreferrer">Yaru</a>, Ubuntu&apos;s icon theme (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>). The small button icons are Lucide.</li>
+        <li>Set in Noto Sans/Mono. The app icons are from <a href="https://github.com/vinceliuice/WhiteSur-icon-theme" target="_blank" rel="noreferrer">WhiteSur</a>, an online icon theme (<a href="https://creativecommons.org/licenses/gpl-3.0" target="_blank" rel="noreferrer">GPL-3.0</a>). The small button icons are Lucide.</li>
       </ul>
       <p>
         <Ext href="https://github.com/sugeethjsa123/portfolio">Source code</Ext>
