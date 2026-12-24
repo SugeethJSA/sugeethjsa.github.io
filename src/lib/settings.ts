@@ -7,7 +7,7 @@
  *   data-accent     an accent colour id
  *   data-night      present while Night Light is on
  *   data-dim        brightness in percent
- *   data-dock-side  "bottom"
+ *   data-dock-side  "left" | "bottom" (always set)
  *   data-autohide   present while the dock hides itself
  *   data-pins       apps pinned to the dock, comma separated
  */
@@ -37,7 +37,7 @@ export type Settings = {
 
 const KEY = "sugeeth-os-settings";
 
-export const settingsInitScript = `(function(){var s={};try{s=JSON.parse(localStorage.getItem("${KEY}"))||{};}catch(e){}var d=document.documentElement;function a(k,v){d.setAttribute("data-"+k,v);}if((s.windows||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark")a("windows","dark");if(s.wallpaper&&s.wallpaper!=="rover")a("wallpaper",s.wallpaper);if(s.accent&&s.accent!=="blue")a("accent",s.accent);if(s.night)a("night","");if(s.brightness<100){a("dim",s.brightness);d.style.setProperty("--bright",s.brightness+"%");}if(s.dock!=="left")a("dock-side","bottom");if(s.autohide)a("autohide","");if(typeof s.pins==="string")a("pins",s.pins);})();`;
+export const settingsInitScript = `(function(){var s={};try{s=JSON.parse(localStorage.getItem("${KEY}"))||{};}catch(e){}var d=document.documentElement;function a(k,v){d.setAttribute("data-"+k,v);}if((s.windows||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark")a("windows","dark");if(s.wallpaper&&s.wallpaper!=="rover")a("wallpaper",s.wallpaper);if(s.accent&&s.accent!=="blue")a("accent",s.accent);if(s.night)a("night","");if(s.brightness<100){a("dim",s.brightness);d.style.setProperty("--bright",s.brightness+"%");}if(s.dock==="left")a("dock-side","left");else a("dock-side","bottom");if(s.autohide)a("autohide","");if(typeof s.pins==="string")a("pins",s.pins);})();`;
 
 const read = (name: string) => document.documentElement.getAttribute(`data-${name}`);
 
@@ -46,7 +46,7 @@ export const getWallpaper = (): Wallpaper => WALLPAPERS.find((w) => w.id === rea
 export const getAccent = (): Accent => ACCENTS.find((a) => a === read("accent")) ?? "orange";
 export const getNight = () => read("night") !== null;
 export const getBrightness = () => Number(read("dim") ?? 100);
-export const getDock = (): Settings["dock"] => (read("dock-side") === "bottom" ? "bottom" : "left");
+export const getDock = (): Settings["dock"] => (read("dock-side") === "left" ? "left" : "bottom");
 export const getAutohide = () => read("autohide") !== null;
 export const getPins = () => read("pins");
 
@@ -73,7 +73,7 @@ export function saveSettings(patch: Partial<Settings>) {
   write("accent", next.accent === "orange" ? null : next.accent);
   write("night", next.night ? "" : null);
   write("dim", next.brightness < 100 ? String(next.brightness) : null);
-  write("dock-side", next.dock === "left" ? "left" : null);
+  write("dock-side", next.dock);
   write("autohide", next.autohide ? "" : null);
   write("pins", next.pins);
   root.style.setProperty("--bright", `${next.brightness}%`);

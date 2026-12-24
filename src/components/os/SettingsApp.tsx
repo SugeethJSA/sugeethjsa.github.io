@@ -93,7 +93,7 @@ function Appearance() {
 }
 
 function DockPage() {
-  const side = useSyncExternalStore(subscribeSettings, getDock, () => "left" as const);
+  const side = useSyncExternalStore(subscribeSettings, getDock, () => "bottom" as const);
   const autohide = useSyncExternalStore(subscribeSettings, getAutohide, () => false);
   return (
     <>
