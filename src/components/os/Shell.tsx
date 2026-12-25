@@ -105,7 +105,7 @@ function minimised(w: Win): Win {
 type Box = { x: number; y: number; w: number; h: number };
 
 /** Shortcuts on the desktop itself; phones show every app there instead. */
-const SHORTCUTS: AppId[] = ["projects", "browser", "resume", "about"];
+const SHORTCUTS: AppId[] = ["projects", "browser", "resume", "about", "personality"];
 
 /**
  * The whole site: boot log, text console, desktop, shutdown log. Which one is
@@ -134,7 +134,8 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
 
   useEffect(() => {
     document.documentElement.setAttribute("data-ready", "");
-  }, []);
+    if (initial) setPhase("desktop");
+  }, [initial]);
 
   // Keep the address shareable: it always names the window in front.
   useEffect(() => {
@@ -343,7 +344,7 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
           </ul>
           <p className="sign">
             <b>{profile.name}</b>
-            {profile.role}
+            An enthusiast developer...
           </p>
           {overview && <Overview ws={ws} onWorkspace={goTo} showApps={overview.apps} onSearching={setSearching} onClose={closeOverview} />}
           {wins.map((w) => {

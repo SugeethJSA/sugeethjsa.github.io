@@ -26,6 +26,7 @@ export function resolveOsTarget(href: string): { app: AppId; arg?: string } | nu
   if (clean === "/stories") return { app: "stories" };
   if (clean.startsWith("/stories/")) return { app: "stories", arg: clean.slice("/stories/".length) };
   if (clean === "/achievements") return { app: "achievements" };
+  if (clean === "/personality") return { app: "personality" };
   if (clean === "/about") return { app: "about" };
   if (clean === "/projects" || clean === "/work") return { app: "projects" };
   if (clean === "/demos") return { app: "browser" };

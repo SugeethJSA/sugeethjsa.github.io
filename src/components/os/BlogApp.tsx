@@ -17,6 +17,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import rawPosts from "@/data/blog-posts.json";
+import linkedinData from "@/data/linkedin.json";
 import { resolveOsTarget } from "@/lib/osLinks";
 import { useOs } from "./context";
 import { RichLinkCard } from "./RichLinkCard";
@@ -35,7 +36,29 @@ type Post = {
   content: string;
 };
 
-const posts = rawPosts as Post[];
+const linkedinPosts: Post[] = linkedinData.posts.map((lp) => {
+  const cleanLines = lp.rawText
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && l !== "·" && l !== "View analytics" && l !== "Boost" && !/^\d[\d,]* impressions$/.test(l));
+  const snippetSource = cleanLines.find((l) => l.length > 45 && !l.startsWith("PR of ECM")) ?? cleanLines[0] ?? lp.author;
+  const title = snippetSource.slice(0, 78) + (snippetSource.length > 78 ? "…" : "");
+  const words = lp.rawText.trim().split(/\s+/).filter(Boolean).length;
+  return {
+    slug: `linkedin-${lp.index}`,
+    channel: "linkedin",
+    href: "https://www.linkedin.com/in/sugeethjsa/recent-activity/all/",
+    title: lp.type === "repost" ? `Repost · ${lp.author}` : title,
+    date: lp.relativeDate || "LinkedIn",
+    description: snippetSource.slice(0, 180) + (snippetSource.length > 180 ? "…" : ""),
+    readingTime: `${Math.max(1, Math.ceil(words / 200))} min read`,
+    tags: ["linkedin", lp.type],
+    category: "linkedin",
+    content: lp.rawText,
+  };
+});
+
+const posts: Post[] = [...(rawPosts as Post[]), ...linkedinPosts];
 
 function formatDate(d: string) {
   if (!d) return "";
@@ -247,11 +270,11 @@ export function BlogApp({
   initialChannel = "blog",
   initialSlug,
 }: {
-  initialChannel?: "all" | "blog" | "stories";
+  initialChannel?: "all" | "blog" | "stories" | "linkedin";
   initialSlug?: string;
 }) {
   const { open } = useOs();
-  const [channel, setChannel] = useState<"all" | "blog" | "stories">(initialChannel);
+  const [channel, setChannel] = useState<"all" | "blog" | "stories" | "linkedin">(initialChannel);
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug ?? null);
@@ -281,6 +304,7 @@ export function BlogApp({
       all: posts.length,
       blog: posts.filter((p) => p.channel === "blog").length,
       stories: posts.filter((p) => p.channel === "stories").length,
+      linkedin: posts.filter((p) => p.channel === "linkedin").length,
     }),
     [],
   );
@@ -406,6 +430,19 @@ export function BlogApp({
             <span>Stories</span>
             <small>{counts.stories}</small>
           </button>
+          <button
+            type="button"
+            aria-current={channel === "linkedin" && !activeTag ? "true" : undefined}
+            onClick={() => {
+              setChannel("linkedin");
+              setActiveTag(null);
+              setSelectedSlug(null);
+            }}
+          >
+            <Sparkles size={14} />
+            <span>LinkedIn</span>
+            <small>{counts.linkedin}</small>
+          </button>
         </div>
 
         {tags.length > 0 && (
@@ -504,7 +541,9 @@ export function BlogApp({
                     ? "Top Stories"
                     : channel === "blog"
                       ? "Blog"
-                      : "Stories"}
+                      : channel === "stories"
+                        ? "Stories"
+                        : "LinkedIn Posts"}
               </h2>
               <span>
                 {filtered.length} article{filtered.length === 1 ? "" : "s"}

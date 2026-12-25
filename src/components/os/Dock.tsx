@@ -7,7 +7,7 @@ import { useOs, type AppId } from "./context";
 import { AppIcon } from "./icons";
 import type { Win } from "./Window";
 
-const DEFAULT_PINS: AppId[] = ["projects", "browser", "about", "experience", "achievements", "blog", "docs", "stories", "resume", "contact", "terminal", "trash"];
+const DEFAULT_PINS: AppId[] = ["projects", "browser", "about", "experience", "achievements", "blog", "docs", "resume", "contact", "terminal", "trash"];
 
 /** The dock: favourites, whatever else is running, and the app grid. */
 export function Dock({ wins, activeApp, appsOpen, onPick, onApps }: { wins: Win[]; activeApp?: AppId; appsOpen: boolean; onPick: (app: AppId) => void; onApps: () => void }) {
