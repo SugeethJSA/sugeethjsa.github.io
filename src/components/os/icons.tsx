@@ -8,5 +8,5 @@ import type { AppId } from "./context";
 export function AppIcon({ id, size }: { id: AppId | "folder"; size: number }) {
   useSyncExternalStore(subscribeSettings, getAccent, () => "blue" as const);
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="appicon" src={`/icons/${id}.svg`} width={size} height={size} alt="" draggable={false} onError={(e)=>{ const img=e.currentTarget; if(img.src.endsWith('.svg')) img.src=`/icons/${id}.png`; }} />;
+  return <img className="appicon" src={`/icons/${id}.svg`} width={size} height={size} alt="" draggable={false} onError={(e)=>{ const img=e.currentTarget; img.onerror=null; if(img.src.endsWith('.svg')) img.src=`/icons/${id}.png`; }} />;
 }

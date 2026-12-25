@@ -4,9 +4,12 @@ import { ChevronLeft, ChevronRight, Copy, Download, Grid2x2, Send } from "lucide
 import { useEffect, useRef, useState } from "react";
 import { demos } from "@/data/demos";
 import { photos } from "@/data/media";
-import { experience, journey, profile, projects, skillClusters } from "@/data/portfolio";
+import { experience, journey, linkedin, profile, projects, skillClusters } from "@/data/portfolio";
 import { useGitHubActivity } from "@/hooks/useGitHubActivity";
+import { AchievementsApp } from "./AchievementsApp";
+import { BlogApp } from "./BlogApp";
 import { BrowserApp } from "./BrowserApp";
+import { DocsApp } from "./DocsApp";
 import { CalculatorApp } from "./CalculatorApp";
 import { useOs, type AppId } from "./context";
 import { Ext, ProjectsApp } from "./ProjectsApp";
@@ -145,6 +148,94 @@ function About() {
       <h3>Career Goal</h3>
       <p>My long-term career goal is to work at the intersection of quantum technology and operating system design, where foundational computing meets next-generation physics. I aim to leverage advances in quantum computing to architect operating systems that can efficiently manage hybrid classical—quantum resources, abstract complex hardware, and make quantum capabilities accessible, scalable, and reliable.</p>
 
+      <h3>LinkedIn Profile ({linkedin.profile.followers.toLocaleString("en")} followers · {linkedin.profile.connections} connections)</h3>
+      <p><strong>{linkedin.profile.name}</strong> ({linkedin.profile.pronouns}) — {linkedin.profile.headline}</p>
+      <p><strong>Location:</strong> {linkedin.profile.location} · <strong>Causes:</strong> {linkedin.profile.causes.join(" · ")}</p>
+
+      <h3>Education (All {linkedin.education.length})</h3>
+      <ul>
+        {linkedin.education.map((ed) => (
+          <li key={`${ed.school}-${ed.period}`}>
+            <strong>{ed.school}</strong> — {ed.degree} ({ed.period}){ed.grade ? ` · Grade: ${ed.grade}` : ""}
+            <p>{ed.description}</p>
+            {ed.activities && <p><em>Activities &amp; societies:</em> {ed.activities}</p>}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Licenses &amp; Certifications ({linkedin.certifications.length})</h3>
+      <ul>
+        {linkedin.certifications.map((c) => (
+          <li key={c.title}>
+            <strong>{c.title}</strong> — {c.issuer} ({c.issued}){c.credentialId ? ` · ID: ${c.credentialId}` : ""}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Honors &amp; Awards ({linkedin.honors.length})</h3>
+      <ul>
+        {linkedin.honors.map((h) => (
+          <li key={h.title}>
+            <strong>{h.title}</strong> — {h.issuer} ({h.date})
+            <p>{h.description}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3>Test Scores ({linkedin.testScores.length})</h3>
+      <ul>
+        {linkedin.testScores.map((t) => (
+          <li key={t.title}>
+            <strong>{t.title}</strong>: {t.score} ({t.date}) — {t.description}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Volunteering ({linkedin.volunteering.length})</h3>
+      <ul>
+        {linkedin.volunteering.map((v) => (
+          <li key={`${v.org}-${v.role}`}>
+            <strong>{v.role}</strong> — {v.org} ({v.time}) · {v.cause}
+            {v.description && <p>{v.description}</p>}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Organizations ({linkedin.organizations.length})</h3>
+      <ul>
+        {linkedin.organizations.map((o) => (
+          <li key={o.name}>
+            <strong>{o.name}</strong> — {o.role} ({o.time})
+          </li>
+        ))}
+      </ul>
+
+      <h3>Languages ({linkedin.languages.length})</h3>
+      <ul className="tags">
+        {linkedin.languages.map((l) => (
+          <li key={l.name}>{l.name} — {l.proficiency}</li>
+        ))}
+      </ul>
+
+      <h3>All LinkedIn Skills ({linkedin.skills.length})</h3>
+      <ul className="tags">
+        {linkedin.skills.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
+
+      <h3>All LinkedIn Activity &amp; Posts ({linkedin.posts.length})</h3>
+      <div>
+        {linkedin.posts.map((post) => (
+          <details key={post.index} style={{ marginBottom: 8, padding: "6px 10px", border: "1px solid var(--edge, #404040)", borderRadius: 6 }}>
+            <summary style={{ cursor: "pointer", fontWeight: 600 }}>
+              #{post.index} [{post.type.toUpperCase()}] {post.author} ({post.relativeDate})
+            </summary>
+            <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 12, marginTop: 8 }}>{post.rawText}</pre>
+          </details>
+        ))}
+      </div>
+
       <h3>Let's Connect</h3>
       <p>Feel free to reach out to me via email or connect with me on social media.</p>
       <ul>
@@ -202,7 +293,7 @@ function Resume() {
         </a>
         <Ext href={profile.resume}>Open in a tab</Ext>
       </div>
-      <iframe src={`${profile.resume}#toolbar=0`} title={`${profile.name}, rÃ©sumÃ©`} />
+      <iframe src={`${profile.resume}#toolbar=0`} title={`${profile.name}, résumé`} />
     </div>
   );
 }
@@ -558,7 +649,9 @@ function AboutSite() {
         <li>Set in Noto Sans/Mono. The app icons are from <a href="https://github.com/vinceliuice/WhiteSur-icon-theme" target="_blank" rel="noreferrer">WhiteSur</a>, an online icon theme (<a href="https://creativecommons.org/licenses/gpl-3.0" target="_blank" rel="noreferrer">GPL-3.0</a>). The small button icons are Lucide.</li>
       </ul>
       <p>
-        <Ext href="https://github.com/sugeethjsa123/portfolio">Source code</Ext>
+        <Ext href="https://github.com/SugeethJSA/sugeethjsa.github.io">Source code</Ext> ·{" "}
+        <a href="/llms.txt" target="_blank" rel="noreferrer">llms.txt</a> ·{" "}
+        <a href="/llms-full.txt" target="_blank" rel="noreferrer">llms-full.txt</a>
       </p>
       {info.log.length > 0 && (
         <>
@@ -614,7 +707,7 @@ export const apps: Record<AppId, AppDef> = {
   browser: { title: "Browser", size: [1120, 720], path: "/demos", View: ({ arg }) => <BrowserApp id={arg} /> },
   about: { title: "About Me", size: [720, 620], View: About },
   experience: { title: "Experience", size: [720, 620], View: Experience },
-  resume: { title: "RÃ©sumÃ©", size: [800, 680], View: Resume },
+  resume: { title: "Résumé", size: [800, 680], View: Resume },
   photos: { title: "Photos", size: [860, 620], View: Photos },
   contact: { title: "Contact", size: [680, 500], View: Contact },
   terminal: { title: "Terminal", size: [780, 500], View: ({ arg }) => <Terminal key={arg ?? ""} start={arg} /> },
@@ -626,10 +719,10 @@ export const apps: Record<AppId, AppDef> = {
   monitor: { title: "System Monitor", size: [680, 560], View: MonitorApp },
   settings: { title: "Settings", size: [800, 660], View: SettingsApp },
   trash: { title: "Trash", size: [660, 380], View: TrashApp },
-  blog: { title: "Blog", size: [1100, 720], path: "/blog", View: () => <PageApp src="/blog" title="Blog" /> },
-  docs: { title: "Docs", size: [1100, 720], path: "/docs", View: () => <PageApp src="/docs" title="Docs" /> },
-  stories: { title: "Stories", size: [1100, 720], path: "/stories", View: () => <PageApp src="/stories" title="Stories" /> },
-  achievements: { title: "Achievements", size: [1000, 700], path: "/achievements", View: () => <PageApp src="/achievements" title="Achievements" /> },
+  blog: { title: "Blog", size: [1080, 700], path: "/blog", View: ({ arg }) => <BlogApp initialChannel="blog" initialSlug={arg} /> },
+  docs: { title: "Docs", size: [1120, 720], path: "/docs", View: ({ arg }) => <DocsApp initialPath={arg} /> },
+  stories: { title: "Stories", size: [1080, 700], path: "/stories", View: ({ arg }) => <BlogApp initialChannel="stories" initialSlug={arg} /> },
+  achievements: { title: "Achievements", size: [1080, 700], path: "/achievements", View: AchievementsApp },
   site: { title: "About Site", size: [700, 620], path: "/changelog", View: AboutSite },
   error: { title: "404", size: [500, 270], View: NotFound },
 };

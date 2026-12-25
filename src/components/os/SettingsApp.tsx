@@ -178,7 +178,7 @@ function About() {
     ["Operating system", "A website dressed as Linux"],
     ["Kernel", `Next.js${info.build ? `, build ${info.build}` : ""}`],
     ["Processor", `Yours, ${navigator.hardwareConcurrency ?? "?"} threads`],
-    ["Screen", `${window.innerWidth} Ã— ${window.innerHeight}`],
+    ["Screen", `${window.innerWidth} × ${window.innerHeight}`],
     ["Installed projects", String(projects.length)],
   ];
   return (

@@ -2,88 +2,384 @@
   "profile": {
     "name": "Sugeeth Jayaraj S A",
     "initials": "SJ",
-    "role": "Developer & Innovator",
-    "location": "Chennai, Tamil Nadu",
+    "role": "PR of ECM VITC’29 | IBM QFF’25, VITSIH’26 Winner | Persuasive Influence Proficient | FFCS Head @ TMI VIT | DevOps Senior Consultant @ 180DC | Co-founder @ AmazeCP, Project Troopers | DBX’25",
+    "location": "Greater Chennai Area",
     "availability": "Available for opportunities",
     "bio": [
       "Hi, I'm Sugeeth! I love to innovate and make cool new projects. I've worked with VEX Robotics kits, built automation methods using iOS Shortcuts, and set up numerous websites across platforms.",
       "I'm not just a developer—I'm a founder and a leader. Whether it's drafting the governance rules for Project Troopers, designing award-winning graphics for The Corridor Initiative, or configuring Linux and ChromeOS on old hardware, I dive deep into every challenge.",
       "As an ENFJ-T, I believe in diplomacy, social engagement, and creating communities that empower others. I am always looking for the next big project to strengthen my skills and create lasting connections."
     ],
-    "resumeUrl": "/Profile.pdf"
+    "resumeUrl": "/Profile.pdf",
+    "pronouns": "He/Him",
+    "linkedin": "https://www.linkedin.com/in/sugeethjsa/",
+    "followers": "1,731",
+    "connections": "500+"
   },
   "stats": [
     {
-      "value": "10+",
-      "label": "Projects Completed"
+      "value": "84+",
+      "label": "Verified Projects"
     },
     {
-      "value": "4+",
-      "label": "Years Experience"
+      "value": "100",
+      "label": "LinkedIn Skills"
     },
     {
-      "value": "100%",
-      "label": "Dedication"
+      "value": "40",
+      "label": "LinkedIn Posts"
+    },
+    {
+      "value": "1,731",
+      "label": "LinkedIn Followers"
     }
   ],
   "skills": {
     "development": [
-      { "name": "TypeScript", "icon": "SiTypescript" },
-      { "name": "React", "icon": "FaReact" },
-      { "name": "Python", "icon": "FaPython" },
-      { "name": "Vite", "icon": "SiVite" },
-      { "name": "Tailwind CSS", "icon": "SiTailwindcss" },
-      { "name": "Linux", "icon": "FaLinux" }
+      {
+        "name": "TypeScript",
+        "icon": "SiTypescript"
+      },
+      {
+        "name": "React",
+        "icon": "FaReact"
+      },
+      {
+        "name": "Python",
+        "icon": "FaPython"
+      },
+      {
+        "name": "Vite",
+        "icon": "SiVite"
+      },
+      {
+        "name": "Tailwind CSS",
+        "icon": "SiTailwindcss"
+      },
+      {
+        "name": "Linux",
+        "icon": "FaLinux"
+      }
     ],
     "design": [
-      { "name": "UI/UX Design", "icon": "SiFigma" },
-      { "name": "Video Editing", "icon": "FaVideo" },
-      { "name": "Framer Motion", "icon": "SiFramer" }
+      {
+        "name": "UI/UX Design",
+        "icon": "SiFigma"
+      },
+      {
+        "name": "Video Editing",
+        "icon": "FaVideo"
+      },
+      {
+        "name": "Framer Motion",
+        "icon": "SiFramer"
+      }
     ],
     "leadership": [
-      { "name": "Investor Relations", "icon": "FaHandshake" },
-      { "name": "Team Leadership", "icon": "FaUsers" },
-      { "name": "Automation", "icon": "FaRobot" }
+      {
+        "name": "Investor Relations",
+        "icon": "FaHandshake"
+      },
+      {
+        "name": "Team Leadership",
+        "icon": "FaUsers"
+      },
+      {
+        "name": "Automation",
+        "icon": "FaRobot"
+      }
     ]
   },
   "experience": [
     {
-      "title": "Interim Lead of Development",
-      "company": "VITSION",
-      "period": "April 2026 - Present",
-      "description": "Leading the development department (WebDev and beyond), shaping technical architecture and guiding members."
+      "title": "Co-Founder",
+      "company": "goRobo",
+      "period": "Sep 2026 - Present · 4 mos",
+      "description": "We started Gorobo to solve a simple problem. To help get electronic components from start to finish."
+    },
+    {
+      "title": "Program Representative, ECM",
+      "company": "VIT Chennai",
+      "period": "Sep 2026 - Present · 4 mos",
+      "description": "Skills: Student Welfare"
+    },
+    {
+      "title": "AI ML Lead, Senior Technical Consultant",
+      "company": "180 Degrees Consulting VIT Chennai",
+      "period": "Sep 2026 - Present · 4 mos",
+      "description": "Part of 180 Degrees Consulting VIT Chennai (1 yr 4 mos total)."
+    },
+    {
+      "title": "DevOps Lead, Senior Technical Consultant",
+      "company": "180 Degrees Consulting VIT Chennai",
+      "period": "Aug 2026 - Sep 2026 · 2 mos",
+      "description": "Led DevOps initiatives as Senior Technical Consultant."
     },
     {
       "title": "Senior Technical Consultant",
       "company": "180 Degrees Consulting VIT Chennai",
-      "period": "Feb 2026 - Present",
-      "description": "Part of the LLM Team doing specialized research. Previously joined as a Junior Technical Consultant in Sept 2025."
+      "period": "Feb 2026 - Aug 2026 · 7 mos",
+      "description": "Skills: Software Consulting"
     },
     {
-      "title": "Co-Founder & Election Committee Head",
+      "title": "Junior Technical Consultant",
+      "company": "180 Degrees Consulting VIT Chennai",
+      "period": "Sep 2025 - Feb 2026 · 6 mos",
+      "description": "I joined as a probationary member in September 2025. Currently part of LLM Team doing research."
+    },
+    {
+      "title": "Co-Asst Area Director for Program Quality, Area F4",
+      "company": "Toastmasters International",
+      "period": "Sep 2026 - Present · 4 mos",
+      "description": "Area F4 Program Quality leadership."
+    },
+    {
+      "title": "Head, FFCS Program",
+      "company": "Toastmasters VIT",
+      "period": "Aug 2026 - Present · 5 mos",
+      "description": "I am the head of the Toastmasters VIT Chennai's FFCS program."
+    },
+    {
+      "title": "Board Member",
+      "company": "Toastmasters VIT",
+      "period": "Aug 2026 - Present · 5 mos",
+      "description": "Board Member, Toastmasters VIT (1 yr 4 mos total)."
+    },
+    {
+      "title": "Member",
+      "company": "Toastmasters VIT",
+      "period": "Sep 2025 - Present · 1 yr 4 mos",
+      "description": "Active member of Toastmasters VIT."
+    },
+    {
+      "title": "Leadership Committee Member",
+      "company": "Toastmasters VIT",
+      "period": "Jan 2026 - Jun 2026 · 6 mos",
+      "description": "Representative of Sophrosyne Toastmasters VIT. ExCom member, Treasurer."
+    },
+    {
+      "title": "Chairperson",
+      "company": "amaze continuity projects",
+      "period": "Jun 2026 - Present · 7 mos",
+      "description": "I am the cofounder of AmazeCP, a community focused on creating apps to make people's lives better. Skills: Committee Management, Board Administration, Board Leadership"
+    },
+    {
+      "title": "Member, Open Source Department",
+      "company": "Open Source Programming Club VITC",
+      "period": "Sep 2025 - Present · 1 yr 4 mos",
+      "description": "Open Source Department member."
+    },
+    {
+      "title": "Member, AI-ML Department",
+      "company": "AWS Cloud Club VIT Chennai",
+      "period": "Feb 2026 - Present · 11 mos",
+      "description": "AI-ML Department member."
+    },
+    {
+      "title": "Member & Former Treasurer",
+      "company": "Sophrosyne VIT",
+      "period": "Sep 2025 - Present · 1 yr 4 mos",
+      "description": "Member (Sep 2025 - Present · 1 yr 4 mos) Treasurer (Jan 2026 - Jun 2026 · 6 mos)"
+    },
+    {
+      "title": "Member RJ English Department & Member Design Department",
+      "company": "Voice-IT Club",
+      "period": "Oct 2025 - Present · 1 yr 3 mos",
+      "description": "Member RJ English Department (Oct 2025 - Present · 1 yr 3 mos) Member Design Department (Oct 2025 - Present · 1 yr 3 mos)"
+    },
+    {
+      "title": "Member, AI ML Department",
+      "company": "HackClub VIT Chennai",
+      "period": "Sep 2025 - Present · 1 yr 4 mos",
+      "description": "I joined HackClub after seeing their dedication and projects during InductionVerse. I have been part of the Epochesque Workshop and Buildathon as a mentor and as a part of the Organising Committee, conducted between Sept 22 and Sept 23. Skills: Web Content Creation, Video Editing, Marketing, Event Management"
+    },
+    {
+      "title": "Member of Keys Department, Core & Member of Social Media Dept",
+      "company": "MUSIC CLUB VITCC",
+      "period": "Oct 2025 - Nov 2026 · 1 yr 2 mos",
+      "description": "As a part of the Keys Department, I joined the Nocturne band. We're having such an amazing time together! We performed for our first event on stage! Member of Social Media Dept (Oct 2025 - Nov 2026 · 1 yr 2 mos). Skills: Social Media"
+    },
+    {
+      "title": "Student Coordinator & Executive Head",
+      "company": "VMedithon",
+      "period": "Sep 2026 - Oct 2026 · 2 mos",
+      "description": "Coordinated V-Medithon 3.0 hackathon (1500+ registrations, 750+ shortlisted candidates across 30 colleges)."
+    },
+    {
+      "title": "Technical and Research Intern",
+      "company": "MEDxAI Innovations Private Limited",
+      "period": "Jul 2026 - Sep 2026 · 3 mos",
+      "description": "- Created a pipeline to simplify analysis of proteins - Working on next level innovative Biological solutions with clients Skills: Research Skills, Mobile Application Development, Project Documentation, Project Coordination"
+    },
+    {
+      "title": "Development Department Lead",
+      "company": "CYSCOM VIT Chennai",
+      "period": "Apr 2026 - Sep 2026 · 6 mos",
+      "description": "Served as Development Lead of the chapter in the Interim Board in the year 2026 Member of Social Media, Design and Content (Jan 2026 - Apr 2026 · 4 mos) Member, Content Department (Sep 2025 - Feb 2026 · 6 mos) Skills: Web Content Creation, Website Building, Public Speaking"
+    },
+    {
+      "title": "Member, Marketing Dept",
+      "company": "VITSION",
+      "period": "Feb 2026 - Sep 2026 · 8 mos",
+      "description": "I am officially part of VITSION's marketing team! I'm so pumped and eager to learn! Skills: Sponsorship, Marketing"
+    },
+    {
+      "title": "Member of Projects Dept & WebDev",
+      "company": "IEEE Robotics And Automation Society VIT Chennai Student Chapter",
+      "period": "Sep 2025 - Sep 2026 · 1 yr 1 mo",
+      "description": "Member of Projects Dept (Jan 2026 - Sep 2026 · 9 mos) Member of WebDev (Sep 2025 - Sep 2026 · 1 yr 1 mo) — Got Selected!!"
+    },
+    {
+      "title": "Member, Technical & Management Departments",
+      "company": "Linux Club VIT, Chennai",
+      "period": "Oct 2025 - Sep 2026 · 1 yr",
+      "description": "Member, Technical Department (Oct 2025 - Sep 2026 · 1 yr) Member, Management Department (Oct 2025 - Sep 2026 · 1 yr)"
+    },
+    {
+      "title": "Club Treasurer, Sophrosyne VIT",
+      "company": "Toastmasters International",
+      "period": "Jan 2026 - Jun 2026 · 6 mos",
+      "description": "Skills: Treasury Management, Cross-functional Team Leadership, Educational Leadership"
+    },
+    {
+      "title": "Student Coordinator",
+      "company": "I2X",
+      "period": "Jan 2026 - Feb 2026 · 2 mos",
+      "description": "Skills: Student Programming, Investor Relations"
+    },
+    {
+      "title": "Student Coordinator",
+      "company": "V-Vortex",
+      "period": "Dec 2025 - Jan 2026 · 2 mos",
+      "description": "Coordinated V-Vortex 2026 (9–10 Jan 2026) at MG Auditorium & Kamaraj Auditorium, VIT Chennai."
+    },
+    {
+      "title": "Co-Founder",
       "company": "Project Troopers",
-      "period": "June 2023 - Present",
-      "description": "Co-founded a non-profit initiative to help students access notes. Drafted election rules, oversaw major structural reforms, and managed the GitBook-based website."
+      "period": "Jun 2023 - Oct 2026 · 3 yrs 5 mos",
+      "description": "Project Troopers was an initiative to help the friends of my class easily access notes etc... Due to some past confrontations internally, there was a need to create a well-protected group that would help students in the best way possible. Thus, Project Troopers was born. It started off as a WhatsApp Group, then expanded to accomodate a Website, then inducted members from across India and ended up with a full blown non-profit non-governmental thing with an organisation-like structure. Apex Governance Bodies — The post comes under some of the important governing bodies of Project Troopers. Skills: Strategic Initiatives, Start-up Ventures, Board of Directors"
     },
     {
-      "title": "Co-Editor and Head of Design",
-      "company": "The Corridor Initiative",
-      "period": "Sept 2023 - May 2024",
-      "description": "Initiated a fortnightly school newsletter. Produced 8 editions, designed dynamic vocabulary wallpapers, and served as strategic advisor."
+      "title": "Asst. Head of Election Committee",
+      "company": "Project Troopers",
+      "period": "Jan 2025 - Jul 2026 · 1 yr 7 mos",
+      "description": "In order to provide equitable representation and prevent conflict of interest, I relegated myself to the post of Asst. Head of Troopers Election Committee. Around this time, Faheema Nasrin became head of the Election Committee upon expiry of my tenure. I have defended the independence of the Election Committee from the Board of Directors in multiple discussions internally. I have also promoted the role of TEC with the Project, influencing the members to join the TEC. I also built a website for the Second Unified Elections of Project Troopers, where we opened up positions of all elected posts for vote."
+    },
+    {
+      "title": "Department Manager, Department of IT Operations",
+      "company": "Project Troopers",
+      "period": "Jun 2023 - Jul 2026 · 3 yrs 2 mos",
+      "description": "I have constantly helped to create and maintain the website for Project Troopers. The original hub was implemented via Craft, @ troopers.craft.me However, via Board Recommendation, I ended up changing the website platform to GitBook and using GitHub for the base repository of markdown based pages. Why not our own platform? Live collaboration was one of the key focus points for the Hub, and it should be easily editable by members if needed. I also created the \"Status Update 2.0\" Apple iOS Shortcut for personal use and Project Use to send reminders among others to the members via WhatsApp and hosting platform, complete with config saving and dynamic recovery with manual backup options along with an extensible interface."
+    },
+    {
+      "title": "Collaborator In-Charge (Executive Appointment)",
+      "company": "Project Troopers",
+      "period": "Sep 2024 - Apr 2025 · 8 mos",
+      "description": "Due to my expertise in handling Project Troopers matters, the Second Board Session voted to make me the CIC. Though I held a post in the Election Committee concurrently, they found out technicalities within the rules of the Project Troopers and used them to make me, the CIC. Relatively quieter period, but we solidified some more structures, created more rules and regulations, and enforced administrative shutdowns to help the members to study for their exams."
+    },
+    {
+      "title": "Troopers Election Committee Head, Liaison to Board from the TEC",
+      "company": "Project Troopers",
+      "period": "Apr 2024 - Dec 2024 · 9 mos",
+      "description": "As per the then interpretation of the Legal Stature, only admins of Project Troopers who were not in the Board or ArbCom could kickstart the Troopers Election Committee (TEC). Since I resigned from the CIC post, I took up the mantle of Election Committee Head. In order to facilitate coordination between core institutions of Project Troopers, liaisons to the Board were introduced for every autonomous body within Project Troopers. I also took up the post and ardently participated in the Board affairs. I created the TECRR 2024 (The Election Committee Rules and Regulations), and played a pivotal role in drafting the DOPA 2024, TACRR 2024, IoFA 2024. I helped the TEC to conduct the first ever elections to the Board of Directors. It took around 57 days to conduct due to the pivotal changes made within the organization."
+    },
+    {
+      "title": "Collaborator In-Charge, Director",
+      "company": "Project Troopers",
+      "period": "Feb 2024 - Apr 2024 · 3 mos",
+      "description": "Once the second year of operations were approved, there was a vote on turning Project Troopers into a type of representative democratic organization, where the members could elect the directors who would form a Board that would run Project Troopers, among others. This vote was internally called the \"5-point reform\"; and with it, the structure of Project Troopers was revamped. Originally, to guide this reform, a few prominent members were invited to form the Board of Directors. The Board started setting up structures to ensure that Project Troopers would get proper sustainable structures to ensure stable expansion, if needed. The Board also made the decision to implement the Legal Stature of Project Troopers, limiting powers and establishing internal institutions like the Election Committee, Arbitration Committee, Board, Regiments, Divisions etc. The head of the Board was known as the Collaborator In-Charge (CIC). I was invited to head the Board during this transformation. Around April 2024, base structures were almost set up and thus I resigned to pave way for the first internal elections."
+    },
+    {
+      "title": "Sherpa",
+      "company": "Project Troopers",
+      "period": "Jun 2023 - Mar 2024 · 10 mos",
+      "description": "The most important phase in the creation of the Project was the incubation. The idea of having an organisation of people to protect the educational group from external influence was a failed idea around that point due to the legal stuff... Thus, I had to garner goodwill from the members and show them how great the idea would actually be, if executed properly. So we worked, and we cooked up some really important cornerstones for the original structure of Project Troopers. 1. All decisions were daily plesbicites. 2. Emphasis on Openness, Honesty and Simplicity. 3. Single rule as the basis of all interactions: Be Civil, Moral and Humane, while keeping Troopers secrets. 4. Materials and Handwritten Notes, Announcements and Reminders were shared freely by everyone. 5. Speech as a tool to inspire. It became a resounding success, so much so that the members wanted it to continue for another year..."
+    },
+    {
+      "title": "Netizen (Member), Cybernaut & Graphic Designer",
+      "company": "Cyber Club - DBX Egmore",
+      "period": "Aug 2023 - May 2025 · 1 yr 10 mos",
+      "description": "Netizen (Member) (Aug 2023 - May 2025): Back then, I was invited to be a member of the club by the original committee that instituted the Club. Cybernaut (Apr 2024 - Jul 2024): Tech Monitor for my Class, appointed the homeroom teacher. Graphic Designer (Aug 2023): Created the Logo of Cyber Club, created the design for the badges of different members of the Club... Selected the colour palatte for different tiers of membership."
+    },
+    {
+      "title": "Transfer Negotiator & Co-Founder",
+      "company": "Jugzards",
+      "period": "Feb 2023 - Jan 2025 · 2 yrs",
+      "description": "My friend and I started a non-profit non-governmental organization to help students get access to educational resources faster and sometimes showcase our own materials. It was called the \"Juggler Wizards Open Source Group\". We started it by developing our own prep material for Class 10 \"Human Eye and the Colorful World\", and we wanted a brand name to be associated with it rather than our actual names.... Transfer Negotiator (Jan 2025): By April 2023, the Jugzards Initiative no longer had the same focus as Project Troopers and it was becoming redundant. Most of the volunteers for Project Troopers and Jugzards were the same people... Thus, I spoke with my co-founder and negotiated with the Project Troopers representative @Sai Deepan (Acting CIC) to transfer Jugzards over to the common control of Project Troopers, via agreement. I helped to draft most of the agreement. The agreement was executed around Jan-Feb 2025, and thus Jugzards has shut down and it's assets/archives are now Project Troopers purview."
+    },
+    {
+      "title": "Advisor to the New Committee - The Corridor Initiative",
+      "company": "Don Bosco School of Excellence. CBSE",
+      "period": "Apr 2024 - Jan 2025 · 10 mos",
+      "description": "The Corridor Initiative got a new team behind it after the first series got over, in order to provide more opportunities to everyone. I was made a strategic advisor and caretaker for the team while they transitioned into the new year with a new series. Soon enough, I was allowed to remain as a full time advisor and contributor for the Initiative."
+    },
+    {
+      "title": "Co-Editor and Head of Design - The Corridor Initiative",
+      "company": "Don Bosco School of Excellence. CBSE",
+      "period": "Sep 2023 - May 2024 · 9 mos",
+      "description": "Initiated and Worked on the Corridor Initiative, a fortnightly newsletter with information and intellectual activities for the students. I was Co-Lead of the editorial desk and Head of the design for the entirety of Series 1 (Academic Year 2024-2025). Successfully issued 8 editions of the newsletter, with the help of a great team. The newsletter would be posted on the noticeboard in the Corridor near my class."
+    },
+    {
+      "title": "Designer - Word of Day (Vocabulary Dynamic Wallpaper)",
+      "company": "Don Bosco School of Excellence. CBSE",
+      "period": "Sep 2023 - Oct 2023 · 2 mos",
+      "description": "Designed the Base Template for Vocabulary (Word of the Day), with integration to the class timetable for large scale implementation... The underlying design and method was used for two years... Project was done under the tutelage of the homeroom teacher. Provided future continuous tech support till February 2025 on this issue."
+    },
+    {
+      "title": "Founder",
+      "company": "HSAG Ingeniousity",
+      "period": "Aug 2021 - Jul 2023 · 2 yrs",
+      "description": "After AGNBOC fell, I created a brand new company that would remain separate from AGNBOC and would be a front to showcase all of my works, like creating shortcuts, releasing books, making sheet music, Youtube Channel Techneeka among others. Finally, we incorporated AGNBOC into HSAG Ingeniousity and added it's contents to our arsenal. At the end, I closed it as it became too much of a hassle to handle."
+    },
+    {
+      "title": "Co-Founder",
+      "company": "AGNBOC (All Good No Bad Organisation Club)",
+      "period": "Aug 2017 - Mar 2022 · 4 yrs 8 mos",
+      "description": "Originally it was started as an interest group for my friends to help upskill and grow ourselves. I had always wanted to become a part of \"something bigger than myself\", and I believed back then that this was the best way to organise ourselves and develop great things, like newsletters, ad platforms etc. So we wanted to focus on the good things in this world, and created a \"club\" of sorts to do just that. I started this along with @Eric Melwin."
+    },
+    {
+      "title": "Founding Member, Content Strategist & Closing Coordinator",
+      "company": "Flash 4 Friends",
+      "period": "Apr 2020 - Sep 2020 · 6 mos",
+      "description": "Flash 4 Friends was a project that took a long time to plan and execute. The idea was to create a platform for me and my friends to venture into creator roles like running a YouTube Channel, Graphics Design etc. Content Creator and Strategist, MiniMakerzz (May 2020 - Jun 2020): Started YouTube channel posting on hot topics and informational stuff like \"World Capitals\" and \"COVID-19\". Reorganisation (Jun 2020): Deleted first channel after suspected hack and launched \"MiniMakerzz 5.0\". Video Editing and Content Strategist, MiniMakerzz 5.0 (Jun 2020 - Aug 2020): Finished the COVID-19 series. Closing Coordinator (Aug 2020 - Sep 2020): Coordinated closure of accounts after unanimous decision."
+    },
+    {
+      "title": "Co-Founder and Co-Editor - The DBXpress Sharks",
+      "company": "Don Bosco School of Excellence. CBSE",
+      "period": "Jun 2018 - Jul 2018 · 2 mos",
+      "description": "My friend Eric and I wanted to create a Newspaper that was to be published within the school and would generally talk about school events. We originally tried this out within the scope of our class... It failed once, and we put it off until Jun 2018 to try once again... This time it ended being a success... Then, we spoke with our school principal about expanding this initiative to the whole school. He gave us permission to do so, and suggested some general reforms: 1. Standardising the name for better PR. 2. Taking specific topics of interest as focus points for the newspaper. 3. Prioritising higher quality content than quantity. But, our then principal, took this opportunity and turned this idea into a new \"newsletter\" called DBXpressions, released on the Annual Day of that same year. It was a wholly owned school published newsletter that was maintained by the teachers and showcased content by all stakeholders of the school. Thus, this idea lives on in spirit even today... that too in a new form!!"
     }
   ],
   "education": [
     {
-      "degree": "Bachelor of Technology - BTech (ECM)",
+      "degree": "Bachelor of Technology - BTech, Electronics and Computer Engineering (ECM)",
       "school": "Vellore Institute of Technology",
-      "period": "Expected 2029",
-      "description": "Electronics and Computer Engineering. Active in CYSCOM, HackClub, Open Source Programming Club, AWS Cloud Club, and Music Club."
+      "period": "Jul 2025 – Present",
+      "description": "I just joined VIT Chennai, and I'm really grateful I got the chance! I joined ECM under Category 1."
     },
     {
-      "degree": "Senior Secondary & Secondary Education",
+      "degree": "Senior Secondary Level Education, School",
       "school": "Don Bosco School of Excellence (Egmore)",
-      "period": "2015 - 2025",
-      "description": "Spearheaded The DBXpress Sharks newspaper and founded multiple student-led initiatives."
+      "period": "Jun 2023 – May 2025",
+      "description": "Grade: A1. Class 12: 93.2%. I studied Class 11 and Class 12 here. I won second prize in Magnum Opus (Interschool) Column Writing. Surprisingly, I got a chance to be among the leadership team for the respective houses. I got first prize in Digital Poster Making (Duo) during DB Xuberenz and qualified as a finalist of Shipwreck in DB Xuberenz 2024, DB Revelations 2024. Trained protegees for Lawyers Up in DB Xuberenz 2024, who won third place and performed soundtrack editing for a Mime Team. For DB Xuberenz 2025, I trained students for 8 different competitions, as I transitioned into a mentor-like role and the students won prizes in atleast 7 of the 8 competition, including Declamation Speech, Youth Parliament, Shipwreck, News Reading among others. Participated in Project Debra, an initiative to create a logo-cum-sticker badge for the Thomas House for Sports Day'24. Qualified for Final Round of Selections in 200 meters dash for Sports Day 2025. Created Student Newsletter (\"Corridor\")."
+    },
+    {
+      "degree": "Secondary School Level Education, School",
+      "school": "Don Bosco School of Excellence (Egmore)",
+      "period": "Jun 2015 – May 2023",
+      "description": "Grade: A1, Class 10: 96%. Studied from Class 3 to Class 12 over there, participated in multiple competitions and events, ardent and studious student."
+    },
+    {
+      "degree": "Elementary Education, School",
+      "school": "Woodbury Elementary Minnesota USA",
+      "period": "Oct 2013 – Jun 2015",
+      "description": "Grade: Outstanding (Grade O). Studied Grade 1 to Grade 2 under the public District 833 SoWasCo Schools, foundational literacy in English, basic French and Chinese."
+    },
+    {
+      "degree": "Kindergarten and Grade 1, School",
+      "school": "Don Bosco Matriculation Higher Secondary School (Erukkanchery)",
+      "period": "Jun 2011 – Sep 2013",
+      "description": "Grade: A+. Studied JKG, SKG, Class 1 and started Class 2 before immigrating to the US. Considered the Star Student of my grade..."
     }
   ],
   "projects": [
@@ -91,108 +387,1198 @@
       "id": 1,
       "title": "AmazeCC",
       "description": "A comprehensive tool for VIT students with attendance tracking, interactive schedules, and grade prediction powered by Welford's Algorithm. Crowdsourced question bank via AI extraction. (Forked from UniCC)",
-      "technologies": ["React", "Data Analytics", "API Integration", "Vercel"],
+      "technologies": [
+        "React",
+        "Data Analytics",
+        "API Integration",
+        "Vercel"
+      ],
       "category": "Development",
       "demo": "https://amaze-cc.vercel.app",
-      "featured": true
+      "featured": true,
+      "image": "/projects/amazecontinuityprojects-amazecc-live.png",
+      "github": "https://github.com/AmazeContinuityProjects/AmazeCC",
+      "commitEvidence": [
+        "17a393edee2cec33412de68ecda82107ebb06f59",
+        "6e4e1182eb534b93a3a23c84ad396cdb3784075f",
+        "d9db2e90116e65239320253bb0dfd93d3b55b3d9",
+        "110d5d347e5fb6067d587f0ea8dc85fcc29f5b1d",
+        "ff5352d14114383cff1a6c854961976ba3bde289"
+      ],
+      "authoredCommitCount": 995,
+      "sourcePath": "C:\\Users\\sugee\\Github\\AmazeContinuityProjects\\AmazeCC"
     },
     {
       "id": 2,
-      "title": "Project Troopers Hub",
-      "description": "Architected and managed the knowledge base website for a non-profit initiative using GitBook and GitHub. Created automated iOS Shortcuts for seamless status updates.",
-      "technologies": ["GitBook", "Markdown", "iOS Shortcuts", "Automation"],
+      "title": "AmazeSort",
+      "description": "A rule-based and AI-based file sorting utility that automatically organizes files into directories based on user-defined rules and machine learning classification.",
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "Automation"
+      ],
       "category": "Development",
-      "demo": "#",
-      "featured": true
+      "demo": "https://github.com/SugeethJSA/AmazeSort",
+      "featured": false,
+      "image": "/projects/sugeethjsa-amazesort.png",
+      "github": "https://github.com/AmazeContinuityProjects/AmazeSort",
+      "commitEvidence": [
+        "e12817b5b6e57bea006fc88faa31c5019b5b8e09",
+        "57468fa9a1c8515906eb04792b67b2b06d2d3b27",
+        "93a25a1278e94c18b9d60d42aa4bb24a1bbeaf74",
+        "2a72bf77f3131c7e2507276d5938a89bac6665d5",
+        "8259aad1374eedc840d7d9e57de4f66dc0603b9a"
+      ],
+      "authoredCommitCount": 54,
+      "sourcePath": "C:\\Users\\sugee\\Github\\AmazeContinuityProjects\\AmazeSort"
     },
     {
       "id": 3,
-      "title": "The Corridor Initiative",
-      "description": "Co-Editor and Head of Design for a fortnightly school newsletter. Produced 8 complete editions and engineered a dynamic 'Word of the Day' vocabulary wallpaper integrated with class timetables.",
-      "technologies": ["Graphic Design", "Content Strategy", "Digital Publishing"],
-      "category": "Design",
-      "demo": "#",
-      "featured": true
+      "title": "Digital Clock on DE-10 Standard FPGA",
+      "description": "Implementation of Digital Clock on DE-10 Standard Cyclone V SX Extended Features - FPGA Board. Understanding the architecture, implementing pin mapping, learning the code and how different pieces of hardware truly work together. Contributors: Ramya C M, Harshinidevi Rajkumar, Kushagra Saxena, Sanskriti Bhagwat.",
+      "technologies": [
+        "Digital Logic",
+        "Verilog",
+        "FPGA",
+        "DE-10 Standard"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/Digital-Clock-on-FPGA",
+      "featured": true,
+      "image": "/projects/sugeethjsa-digital-clock-on-fpga.svg",
+      "github": "https://github.com/SugeethJSA/Digital-Clock-on-FPGA",
+      "commitEvidence": [
+        "79c1722e0c723a355cc8d18274343e3dc58117c3",
+        "b822a3ed60884edcbe1b92b97b6dee7001562da4",
+        "e94916c7fffa911ef9205c2771ccf4804d295161",
+        "34409d9f5a64759f60c70d058009efa86806d3be",
+        "b216295b2c9fedb2e3db70e5595cc6abedc7b5db"
+      ],
+      "authoredCommitCount": 6,
+      "sourcePath": "C:\\Users\\sugee\\Github\\SugeethJSA\\Digital-Clock-on-FPGA"
     },
     {
       "id": 4,
-      "title": "Spring Lock",
-      "description": "A robust iOS/iPadOS/macOS shortcut for locking apps with CryptoKit encryption, 2FA, tamper detection, and intruder photo capture. Rebranded from HSAG AppLock.",
-      "technologies": ["iOS Shortcuts", "CryptoKit", "Automation", "Security"],
+      "title": "Amaze-Reg-Desk",
+      "description": "Offline-first Next.js event registration app created after serving on the registration team of Discover 2026 — imports registration data, handles payment verification, and supports QR-based on-spot registration.",
+      "technologies": [
+        "Next.js",
+        "Node.js",
+        "QR Codes",
+        "Offline-first"
+      ],
       "category": "Development",
-      "demo": "#",
-      "featured": true
+      "demo": "https://github.com/SugeethJSA/amaze-reg-desk",
+      "featured": true,
+      "image": "/projects/sugeethjsa-amaze-reg-desk-live.png",
+      "github": "https://github.com/SugeethJSA/amaze-reg-desk",
+      "commitEvidence": [
+        "af56f2833357a54f929cb4fe096d4b4ec040f715"
+      ],
+      "authoredCommitCount": 1,
+      "sourcePath": "C:\\Users\\sugee\\Github\\SugeethJSA\\amaze-reg-desk"
     },
     {
       "id": 5,
-      "title": "Spring PDF Tools",
-      "description": "Offline PDF manipulation toolkit for iOS — split PDFs into PNGs, create readable/unreadable PDFs, and combine Master ZIP files into single PDFs.",
-      "technologies": ["iOS Shortcuts", "PDF", "Automation"],
+      "title": "AmazeSort",
+      "description": "A Python-based app to sort files using rule-based, hybrid-approach and/or fully AI-based approach to sort files.",
+      "technologies": [
+        "Python"
+      ],
       "category": "Development",
       "demo": "#",
-      "featured": true
+      "github": "https://github.com/SugeethJSA/AmazeSort",
+      "image": "/projects/sugeethjsa-amazesort.png",
+      "featured": false,
+      "commitEvidence": [
+        "dccc1602c2fe151f128cfbdbef7813284f216939"
+      ],
+      "authoredCommitCount": 1,
+      "sourcePath": "C:\\Users\\sugee\\Github\\SugeethJSA\\AmazeSort"
     },
     {
       "id": 6,
-      "title": "HSAG Ingeniousity",
-      "description": "A creative front to showcase personal works, including iOS shortcuts, published books, sheet music, and the Techneeka YouTube Channel.",
-      "technologies": ["Content Creation", "Video Editing", "Publishing"],
-      "category": "Design",
-      "demo": "#",
-      "featured": false
+      "title": "AmazeCC",
+      "description": "A fork to safely make safe edits",
+      "technologies": [
+        "TypeScript"
+      ],
+      "category": "Development",
+      "demo": "https://amazecc.com",
+      "github": "https://github.com/SugeethJSA/AmazeCC",
+      "image": "/projects/amazecontinuityprojects-amazecc-live.png",
+      "featured": false,
+      "commitEvidence": [
+        "af40764b63c9a466deeb6129e439b87ddda930d5"
+      ],
+      "authoredCommitCount": 1,
+      "sourcePath": "C:\\Users\\sugee\\Github\\SugeethJSA\\AmazeCC"
     },
     {
       "id": 7,
-      "title": "Jugzards",
-      "description": "Co-founded a non-profit organization to distribute free prep materials for Class 10 students, later merged with Project Troopers.",
-      "technologies": ["Leadership", "Curriculum Design", "Negotiation"],
-      "category": "Initiatives",
-      "demo": "#",
-      "featured": false
+      "title": "sugeethjsa.github.io",
+      "description": "# Sugeeth's Personal Website Personal portfolio, blog, stories, and documentation hub built with Next.js. Statically exported and hosted on GitHub Pages. ## Tech Stack - **Framework**: Next.js 16 (App Router)",
+      "technologies": [
+        "TypeScript"
+      ],
+      "category": "Design",
+      "demo": "https://sugeethjsa.github.io/",
+      "github": "https://github.com/SugeethJSA/sugeethjsa.github.io",
+      "image": "/projects/sugeethjsa-sugeethjsa-github-io-live.png",
+      "featured": true
     },
     {
       "id": 8,
-      "title": "MiniMakerzz 5.0",
-      "description": "Spearheaded a YouTube channel during the 2020 lockdown focusing on informational series (e.g., COVID-19, World Capitals). Acted as primary Video Editor and Content Strategist.",
-      "technologies": ["Video Production", "YouTube Strategy", "Graphic Design"],
-      "category": "Design",
-      "demo": "#",
-      "featured": false
+      "title": "amazingwhats",
+      "description": "An unofficial WhatsApp client for Linux",
+      "technologies": [
+        "TypeScript"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/amazingwhats",
+      "github": "https://github.com/SugeethJSA/amazingwhats",
+      "image": "/projects/sugeethjsa-amazingwhats.svg",
+      "featured": true
     },
     {
       "id": 9,
-      "title": "The DBXpress Sharks",
-      "description": "Co-founded a school newspaper that later evolved into the official school-published newsletter 'DBXpressions'.",
-      "technologies": ["Journalism", "PR", "Team Building"],
-      "category": "Initiatives",
-      "demo": "#",
-      "featured": false
+      "title": "kaizen",
+      "description": "A ffmpeg based parallel-processor script for converting videos to hevc for Windows, leveraging GPU and CPU capabilities.",
+      "technologies": [
+        "Python"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/kaizen",
+      "github": "https://github.com/SugeethJSA/kaizen",
+      "image": "/projects/sugeethjsa-kaizen.png",
+      "featured": true
     },
     {
       "id": 10,
-      "title": "IBM Qiskit Hackathon Winner",
-      "description": "First place project comparing Recurrent Neural Networks against Quantum Reservoir Computing to forecast renewable energy sources using historic weather data.",
-      "technologies": ["Quantum Computing", "Python", "Machine Learning", "Qiskit"],
-      "category": "Development",
-      "demo": "https://github.com/dhivyanj/qff25-hthn",
+      "title": "QMLKit",
+      "description": "A Kit to develop; identify, detect healthcare issues",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/QMLKit",
+      "github": "https://github.com/SugeethJSA/QMLKit",
+      "image": "/projects/sugeethjsa-qmlkit.webp",
       "featured": true
     },
     {
       "id": 11,
-      "title": "V-Vortex 2026",
-      "description": "Led and coordinated a major event under SCOPE VIT Chennai as Student Coordinator, showcasing leadership and event management skills.",
-      "technologies": ["Event Management", "Leadership", "Public Speaking"],
-      "category": "Initiatives",
-      "demo": "#",
-      "featured": false
+      "title": "gait-mood-detection",
+      "description": "# GAIT Analysis Mood Detection System Real-time mood detection from walking patterns. ESP32 sensor insoles (pressure sensors + MPU6050 IMU) stream gait telemetry to a **FastAPI** backend; a **Next.js** dashboard shows live pressure heatmaps, orientation and mood predictions. A machine-learning pipeline",
+      "technologies": [
+        "Python",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/gait-mood-detection",
+      "github": "https://github.com/SugeethJSA/gait-mood-detection",
+      "image": "/projects/sugeethjsa-gait-mood-detection.png",
+      "featured": true
     },
     {
       "id": 12,
-      "title": "AmazeSort",
-      "description": "A rule-based and AI-based file sorting utility that automatically organizes files into directories based on user-defined rules and machine learning classification.",
-      "technologies": ["Python", "Machine Learning", "Automation"],
+      "title": "PQC-Research",
+      "description": "<div align=\"center\"> # CyberQuant ### Production-Grade Post-Quantum Cryptography (PQC) & Hybrid Migration Engine for Existing Applications </div>",
+      "technologies": [
+        "Python",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/PQC-Research",
+      "github": "https://github.com/SugeethJSA/PQC-Research",
+      "image": "/projects/sugeethjsa-pqc-research.svg",
+      "featured": true
+    },
+    {
+      "id": 13,
+      "title": "AmazeSwarm",
+      "description": "# AmazeSwarm (lightweight) Cross-computer accountability and communication layer for coding agents. **Program files live in this git repo. Program data lives in Google Drive.** - Nodes: `yoga` (Windows) and `ideapad` (Windows); more clients can be registered. Each node has its own identity in `config/nodes/<node_id>.json`; `config/node.json` is the",
+      "technologies": [
+        "Python",
+        "Private"
+      ],
       "category": "Development",
-      "demo": "https://github.com/SugeethJSA/AmazeSort",
+      "demo": "https://github.com/SugeethJSA/AmazeSwarm",
+      "github": "https://github.com/SugeethJSA/AmazeSwarm",
+      "image": "/projects/sugeethjsa-amazeswarm.svg",
+      "featured": true
+    },
+    {
+      "id": 14,
+      "title": "tamil-inscriptions",
+      "description": "# Tamil Inscriptions (Tamil Kalvettu OCR) A workspace for experimenting with **OCR and verification workflows for Tamil stone inscriptions (Kalvettu)**. It combines: - **`tamil-kalvettu-app/`** — Next.js frontend (React 19, Next.js 16, Tailwind CSS) for the web UI. - **`api/`** — FastAPI service (Vercel Python function via `@vercel/python`) that ex",
+      "technologies": [
+        "Python",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/tamil-inscriptions",
+      "github": "https://github.com/SugeethJSA/tamil-inscriptions",
+      "image": "/projects/sugeethjsa-tamil-inscriptions.svg",
+      "featured": true
+    },
+    {
+      "id": 15,
+      "title": "cyscom-finalised-upgraded-website",
+      "description": "To work on and architect the final upgrades to CYSCOM's website",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/SugeethJSA/cyscom-finalised-upgraded-website",
+      "github": "https://github.com/SugeethJSA/cyscom-finalised-upgraded-website",
+      "image": "/projects/sugeethjsa-cyscom-finalised-upgraded-website.webp",
+      "featured": false
+    },
+    {
+      "id": 16,
+      "title": "OSReview",
+      "description": "# Smart Campus Access Control — Live Demo Group 10 · BACSE106 · Module 5: Security, Protection & Virtualization ## Run it ```",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/OSReview",
+      "github": "https://github.com/SugeethJSA/OSReview",
+      "image": "/projects/sugeethjsa-osreview.png",
+      "featured": false
+    },
+    {
+      "id": 17,
+      "title": "VIGIL",
+      "description": "VIGIL: Vigilance through Intelligent Gait Inspection and Learning for Mental Stress Monitoring and Analysis",
+      "technologies": [
+        "Python"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/VIGIL",
+      "github": "https://github.com/SugeethJSA/VIGIL",
+      "image": "/projects/sugeethjsa-vigil.png",
+      "featured": false
+    },
+    {
+      "id": 18,
+      "title": "cyscom-new-opensrc",
+      "description": "# Cyscom New Open Source A modern, interactive web platform for managing certificates, leaderboards, and community achievements for the Cyscom (Cybersecurity Community) at VIT Chennai. Built with React 19, Vite, and Tailwind CSS. ## 🎯 Overview Cyscom New Open Source is a comprehensive community platform that provides:",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/cyscom-new-opensrc",
+      "github": "https://github.com/SugeethJSA/cyscom-new-opensrc",
+      "image": "/projects/sugeethjsa-cyscom-new-opensrc.png",
+      "featured": false
+    },
+    {
+      "id": 19,
+      "title": "FFCS",
+      "description": "# FFCS — Club Leaderboard (Frontend) Static Next.js frontend for the FFCS Club points leaderboard. Built with `@amazecontinuityprojects/amazeui` and Tailwind v4, following the AmazeCC-Club-Hub patterns. ## Features - **Public leaderboard** with podium, search, category filter, pagination — shows where & how points were earned",
+      "technologies": [
+        "TypeScript"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/FFCS",
+      "github": "https://github.com/SugeethJSA/FFCS",
+      "image": "/projects/sugeethjsa-ffcs.png",
+      "featured": false
+    },
+    {
+      "id": 20,
+      "title": "cyscom-new-members",
+      "description": "A members portal for CYSCOM VIT",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/cyscom-new-members",
+      "github": "https://github.com/SugeethJSA/cyscom-new-members",
+      "image": "/projects/sugeethjsa-cyscom-new-members.png",
+      "featured": false
+    },
+    {
+      "id": 21,
+      "title": "vuln-payment-hook",
+      "description": "# 🔴 Vulnerable Webhook Demo - Educational Purposes Only ## ⚠️ DISCLAIMER This application is **INTENTIONALLY VULNERABLE** and designed solely for educational demonstrations about webhook security. **DO NOT** deploy this in production or use it for any real payment processing. ---",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/vuln-payment-hook",
+      "github": "https://github.com/SugeethJSA/vuln-payment-hook",
+      "image": "/projects/sugeethjsa-vuln-payment-hook.jpg",
+      "featured": false
+    },
+    {
+      "id": 22,
+      "title": "cyscom-new-apis",
+      "description": "An API for CYSCOM.",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/cyscom-new-apis",
+      "github": "https://github.com/SugeethJSA/cyscom-new-apis",
+      "image": "/projects/sugeethjsa-cyscom-new-apis.svg",
+      "featured": false
+    },
+    {
+      "id": 23,
+      "title": "hc-recruitment-platform",
+      "description": "# HackClub VIT Recruitment and Interview Management Platform The HackClub VIT Recruitment Platform is built on a strictly decoupled 3-tier architecture. It comprises a Next.js Frontend for recruitment and administration, an independent Express API to securely manage all business logic, and a PostgreSQL database. ## Architecture Overview Main Websit",
+      "technologies": [
+        "TypeScript",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/hc-recruitment-platform",
+      "github": "https://github.com/SugeethJSA/hc-recruitment-platform",
+      "image": "/projects/sugeethjsa-hc-recruitment-platform.jpg",
+      "featured": false
+    },
+    {
+      "id": 24,
+      "title": "CleanBotTrack",
+      "description": "A software project part for the creation of a floor cleaning robot for our project.",
+      "technologies": [
+        "C++"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/CleanBotTrack",
+      "github": "https://github.com/SugeethJSA/CleanBotTrack",
+      "image": "/projects/sugeethjsa-cleanbottrack.svg",
+      "featured": false
+    },
+    {
+      "id": 25,
+      "title": "spring-engine-pack",
+      "description": "This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app). ## Getting Started First, run the development server: ```bash",
+      "technologies": [
+        "TypeScript"
+      ],
+      "category": "Development",
+      "demo": "https://spring-engine-pack.vercel.app",
+      "github": "https://github.com/SugeethJSA/spring-engine-pack",
+      "image": "/projects/sugeethjsa-spring-engine-pack-live.png",
+      "featured": false
+    },
+    {
+      "id": 26,
+      "title": "Toastmasters-Connectt",
+      "description": "To manage a meeting",
+      "technologies": [
+        "TypeScript"
+      ],
+      "category": "Initiatives",
+      "demo": "https://github.com/SugeethJSA/Toastmasters-Connectt",
+      "github": "https://github.com/SugeethJSA/Toastmasters-Connectt",
+      "image": "/projects/sugeethjsa-toastmasters-connectt.svg",
+      "featured": false
+    },
+    {
+      "id": 27,
+      "title": "cyscomui",
+      "description": "cyscomui — repository by SugeethJSA.",
+      "technologies": [
+        "JavaScript"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/SugeethJSA/cyscomui",
+      "github": "https://github.com/SugeethJSA/cyscomui",
+      "image": "/projects/sugeethjsa-cyscomui.svg",
+      "featured": false
+    },
+    {
+      "id": 28,
+      "title": "amazecc-api",
+      "description": "API for AmazeCC",
+      "technologies": [
+        "TypeScript"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/amazecc-api",
+      "github": "https://github.com/SugeethJSA/amazecc-api",
+      "image": "/projects/sugeethjsa-amazecc-api.png",
+      "featured": false
+    },
+    {
+      "id": 29,
+      "title": "Kali-Linux-for-CYSCOM",
+      "description": "A customized version of Kali Linux for CYSCOM to deploy during CYSCOM CTFs.",
+      "technologies": [
+        "Project"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/Kali-Linux-for-CYSCOM",
+      "github": "https://github.com/SugeethJSA/Kali-Linux-for-CYSCOM",
+      "image": "/projects/sugeethjsa-kali-linux-for-cyscom.svg",
+      "featured": false
+    },
+    {
+      "id": 30,
+      "title": "sugeethjsa",
+      "description": "This is SugeethJSA's personal User repo, linked to his user account.",
+      "technologies": [
+        "Project"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/sugeethjsa",
+      "github": "https://github.com/SugeethJSA/sugeethjsa",
+      "image": "/projects/sugeethjsa-sugeethjsa.svg",
+      "featured": false
+    },
+    {
+      "id": 31,
+      "title": "cyscom-events-hub",
+      "description": "The Events Hub for CYSCOM events.",
+      "technologies": [
+        "TypeScript",
+        "Private"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/cyscom-events-hub",
+      "github": "https://github.com/SugeethJSA/cyscom-events-hub",
+      "image": "/projects/sugeethjsa-cyscom-events-hub.svg",
+      "featured": false
+    },
+    {
+      "id": 32,
+      "title": "cyscom-new-recruitments",
+      "description": "A new recruitments site for CYSCOM",
+      "technologies": [
+        "JavaScript",
+        "Private"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/SugeethJSA/cyscom-new-recruitments",
+      "github": "https://github.com/SugeethJSA/cyscom-new-recruitments",
+      "image": "/projects/sugeethjsa-cyscom-new-recruitments.svg",
+      "featured": false
+    },
+    {
+      "id": 33,
+      "title": "cyscom-new-site",
+      "description": "# cyscom-vit-chennai The official website for CYSCOM (Cybersecurity Community of VIT Chennai), VIT Vellore. **Project Name:** `cyscom-vit-chennai` (npm package) **Organization:** CYSCOM (Cybersecurity Community of VIT Chennai)",
+      "technologies": [
+        "JavaScript",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/cyscom-new-site",
+      "github": "https://github.com/SugeethJSA/cyscom-new-site",
+      "image": "/projects/sugeethjsa-cyscom-new-site.jpg",
+      "featured": false
+    },
+    {
+      "id": 34,
+      "title": "cyscom-new-writeups",
+      "description": "cyscom-new-writeups — repository by SugeethJSA.",
+      "technologies": [
+        "JavaScript",
+        "Private"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/cyscom-new-writeups",
+      "github": "https://github.com/SugeethJSA/cyscom-new-writeups",
+      "image": "/projects/sugeethjsa-cyscom-new-writeups.svg",
+      "featured": false
+    },
+    {
+      "id": 35,
+      "title": "cyscom-new-blog",
+      "description": "A blog for CYSCOM, revamped.",
+      "technologies": [
+        "JavaScript",
+        "Private"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/cyscom-new-blog",
+      "github": "https://github.com/SugeethJSA/cyscom-new-blog",
+      "image": "/projects/sugeethjsa-cyscom-new-blog.png",
+      "featured": false
+    },
+    {
+      "id": 36,
+      "title": "project-pas",
+      "description": "The project to create a unified materials portal for VIT Chennai, as a student-based community initiative",
+      "technologies": [
+        "HTML"
+      ],
+      "category": "AI & Research",
+      "demo": "https://project-pas.vercel.app",
+      "github": "https://github.com/SugeethJSA/project-pas",
+      "image": "/projects/sugeethjsa-project-pas-live.png",
+      "featured": false
+    },
+    {
+      "id": 37,
+      "title": "cyscom-labs",
+      "description": "A repo to build labs feature for CYSCOM.",
+      "technologies": [
+        "JavaScript",
+        "Private"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/SugeethJSA/cyscom-labs",
+      "github": "https://github.com/SugeethJSA/cyscom-labs",
+      "image": "/projects/sugeethjsa-cyscom-labs.svg",
+      "featured": false
+    },
+    {
+      "id": 38,
+      "title": "LinuxBasics",
+      "description": "This a repository for Cyber-0-Day to help the participants follow along the workshop.",
+      "technologies": [
+        "Project"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/LinuxBasics",
+      "github": "https://github.com/SugeethJSA/LinuxBasics",
+      "image": "/projects/sugeethjsa-linuxbasics.svg",
+      "featured": false
+    },
+    {
+      "id": 39,
+      "title": "kagglestuff",
+      "description": "kagglestuff",
+      "technologies": [
+        "Python",
+        "Private"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/kagglestuff",
+      "github": "https://github.com/SugeethJSA/kagglestuff",
+      "image": "/projects/sugeethjsa-kagglestuff.svg",
+      "featured": false
+    },
+    {
+      "id": 40,
+      "title": "technovit25-unofficial-repo",
+      "description": "An unofficial repo for technoVIT25",
+      "technologies": [
+        "Project"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/technovit25-unofficial-repo",
+      "github": "https://github.com/SugeethJSA/technovit25-unofficial-repo",
+      "image": "/projects/sugeethjsa-technovit25-unofficial-repo.png",
+      "featured": false
+    },
+    {
+      "id": 41,
+      "title": "tools",
+      "description": "This is a set of tools that I regularly use for automating my life.",
+      "technologies": [
+        "Project"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/tools",
+      "github": "https://github.com/SugeethJSA/tools",
+      "image": "/projects/sugeethjsa-tools.svg",
+      "featured": false
+    },
+    {
+      "id": 42,
+      "title": "Sugeeth-Shortcuts",
+      "description": "The main hub of my shortcut sub-projects.",
+      "technologies": [
+        "Project"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/Sugeeth-Shortcuts",
+      "github": "https://github.com/SugeethJSA/Sugeeth-Shortcuts",
+      "image": "/projects/sugeethjsa-sugeeth-shortcuts.svg",
+      "featured": false
+    },
+    {
+      "id": 43,
+      "title": "Old-Archive-website",
+      "description": "This is my user page.",
+      "technologies": [
+        "Project"
+      ],
+      "category": "Design",
+      "demo": "https://sugeethjsa.github.io/Old-Archive-website/",
+      "github": "https://github.com/SugeethJSA/Old-Archive-website",
+      "image": "/projects/sugeethjsa-old-archive-website-live.png",
+      "featured": false
+    },
+    {
+      "id": 44,
+      "title": "whats4linux",
+      "description": "An unofficial WhatsApp client for Linux",
+      "technologies": [
+        "Go",
+        "Fork"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/whats4linux",
+      "github": "https://github.com/SugeethJSA/whats4linux",
+      "image": "/projects/sugeethjsa-whats4linux.png",
+      "featured": false
+    },
+    {
+      "id": 45,
+      "title": "DeepPhosLM",
+      "description": "# Kinase Phosphosite 3D Detection and Structure Classifier This repository implements a deep learning pipeline to predict kinase-specific phosphorylation sites and classify them into 25 target kinase families. It incorporates both raw sequence motifs (15-mers) and 3D structural embeddings extracted using a Siamese Neural Network. --- ## 📂 Repositor",
+      "technologies": [
+        "Jupyter Notebook",
+        "Fork"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/DeepPhosLM",
+      "github": "https://github.com/SugeethJSA/DeepPhosLM",
+      "image": "/projects/sugeethjsa-deepphoslm.png",
+      "featured": false
+    },
+    {
+      "id": 46,
+      "title": "hc-main-website",
+      "description": "# HackClub VIT Chennai — Frontend Portal (`hc-main-website`) Welcome to the frontend single-page application for the HackClub VIT Chennai Member Portal! ## Tech Stack - **Framework**: React 19",
+      "technologies": [
+        "JavaScript",
+        "Fork"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/SugeethJSA/hc-main-website",
+      "github": "https://github.com/SugeethJSA/hc-main-website",
+      "image": "/projects/sugeethjsa-hc-main-website.jpg",
+      "featured": false
+    },
+    {
+      "id": 47,
+      "title": "Web-Scrapper-tool-with-automation",
+      "description": "A copy of the Web Scrapper Tool",
+      "technologies": [
+        "Python",
+        "Fork"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/Web-Scrapper-tool-with-automation",
+      "github": "https://github.com/SugeethJSA/Web-Scrapper-tool-with-automation",
+      "image": "/projects/sugeethjsa-web-scrapper-tool-with-automation.svg",
+      "featured": false
+    },
+    {
+      "id": 48,
+      "title": "ibm-qff25-hackathon",
+      "description": "Well, it's one of my creations bro",
+      "technologies": [
+        "Jupyter Notebook",
+        "Fork"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/SugeethJSA/ibm-qff25-hackathon",
+      "github": "https://github.com/SugeethJSA/ibm-qff25-hackathon",
+      "image": "/projects/sugeethjsa-ibm-qff25-hackathon.png",
+      "featured": false
+    },
+    {
+      "id": 49,
+      "title": "Agent-collaborating-Platform",
+      "description": "# Agent-collaborating-Platform A web application where a user submits **one research topic** (plus an optional audience and a depth of `quick`, `standard` or `deep`) and **three collaborating AI agents** produce a structured Markdown report with traceable, clickable references: - **Agent 1: The Scout** discovers and ranks sources. - **Agent 2: The ",
+      "technologies": [
+        "180DC-VIT-CHENNAI",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/180DC-VIT-CHENNAI/Agent-collaborating-Platform",
+      "github": "https://github.com/180DC-VIT-CHENNAI/Agent-collaborating-Platform",
+      "image": "/projects/180dc-vit-chennai-agent-collaborating-platform.svg",
+      "featured": false
+    },
+    {
+      "id": 50,
+      "title": "docs",
+      "description": "The documentation software repo for 180DC.",
+      "technologies": [
+        "CSS",
+        "180DC-VIT-CHENNAI"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/180DC-VIT-CHENNAI/docs",
+      "github": "https://github.com/180DC-VIT-CHENNAI/docs",
+      "image": "/projects/180dc-vit-chennai-docs.png",
+      "featured": false
+    },
+    {
+      "id": 51,
+      "title": "AmazeCC-Admin",
+      "description": "A Dashboard for the AmazeCC apps.",
+      "technologies": [
+        "TypeScript",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Development",
+      "demo": "https://admin.amazecc.com/",
+      "github": "https://github.com/AmazeContinuityProjects/AmazeCC-Admin",
+      "image": "/projects/amazecontinuityprojects-amazecc-admin-live.png",
+      "featured": false
+    },
+    {
+      "id": 52,
+      "title": "amazecc-auth",
+      "description": "Amaze ID - identity provider for AmazeContinuityProjects (auth.amazecc.com). Cloudflare Worker (Hono + better-auth), D1, OIDC SSO.",
+      "technologies": [
+        "TypeScript",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/AmazeContinuityProjects/amazecc-auth",
+      "github": "https://github.com/AmazeContinuityProjects/amazecc-auth",
+      "image": "/projects/amazecontinuityprojects-amazecc-auth.svg",
+      "featured": false
+    },
+    {
+      "id": 53,
+      "title": "Amazecc-Kotlin",
+      "description": "# AmazeCC — Kotlin Android App > The native Android port of [AmazeCC](../AmazeCC), the unified student operating system for VIT University. > Built with **Kotlin Multiplatform + Jetpack Compose**, communicating with `hono.amazecc.com`. ---",
+      "technologies": [
+        "Kotlin",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/AmazeContinuityProjects/Amazecc-Kotlin",
+      "github": "https://github.com/AmazeContinuityProjects/Amazecc-Kotlin",
+      "image": "/projects/amazecontinuityprojects-amazecc-kotlin.png",
+      "featured": false
+    },
+    {
+      "id": 54,
+      "title": "AmazeCC-redesign",
+      "description": "# AmazeCC <p align=\"center\"> <img src=\"public/brand/icon-primary-512.png\" width=\"160\" alt=\"AmazeCC\"> </p>",
+      "technologies": [
+        "anasarfeen123"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/Anasarfeen123/AmazeCC",
+      "github": "https://github.com/Anasarfeen123/AmazeCC",
+      "image": "/projects/anasarfeen123-amazecc-redesign.png",
+      "featured": false
+    },
+    {
+      "id": 55,
+      "title": "amazecc-api-hono",
+      "description": "A translation of the entire API to the Hono Stack for Cloudflare deployment",
+      "technologies": [
+        "TypeScript",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/AmazeContinuityProjects/amazecc-api-hono",
+      "github": "https://github.com/AmazeContinuityProjects/amazecc-api-hono",
+      "image": "/projects/amazecontinuityprojects-amazecc-api-hono.svg",
+      "featured": false
+    },
+    {
+      "id": 56,
+      "title": "180dc-admin-website",
+      "description": "# 🚀 180 Degrees Consulting VIT Chennai — Monorepo This repository contains the complete codebase for the **180 Degrees Consulting VIT Chennai** platform. It is structured as a Turborepo and consists of multiple Cloudflare Worker applications and shared packages. For the agent-first guide, project mode, authoritative sources, commands, and hazards, ",
+      "technologies": [
+        "TypeScript",
+        "180DC-VIT-CHENNAI",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/180DC-VIT-CHENNAI/180dc-admin-website",
+      "github": "https://github.com/180DC-VIT-CHENNAI/180dc-admin-website",
+      "image": "/projects/180dc-vit-chennai-180dc-admin-website.svg",
+      "featured": false
+    },
+    {
+      "id": 57,
+      "title": "AmazeCC-Android",
+      "description": "AmazeCC-Android — repository by AmazeContinuityProjects.",
+      "technologies": [
+        "AmazeContinuityProjects"
+      ],
+      "category": "Design",
+      "demo": "#",
+      "github": "",
+      "image": "/projects/amazecontinuityprojects-amazecc-android.svg",
+      "featured": false
+    },
+    {
+      "id": 58,
+      "title": "Life-style-based-cardiovascular-risk-prediction",
+      "description": "# Life-style Based Cardiovascular Disease Detection Codebase for early cardiovascular risk prediction in young patients with Type 2 Diabetes Mellitus (T2DM). Structured clinical, metabolic, and lifestyle data train/evaluate several ML and deep-learning models, emphasizing **TabNet** sequential attention.",
+      "technologies": [
+        "meenaraja181"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/meenaraja181/Life-style-based-cardiovascular-risk-prediction",
+      "github": "https://github.com/meenaraja181/Life-style-based-cardiovascular-risk-prediction",
+      "image": "/projects/meenaraja181-life-style-based-cardiovascular-risk-prediction.png",
+      "featured": false
+    },
+    {
+      "id": 59,
+      "title": "adaptive-robot-edgei-2026",
+      "description": "# Adaptive Robot — EDGEI 2026 A runnable codebase for the paper **\"Adaptive Robot for Post Disaster Response and Survey using SLAM and Dynamic AI Model for Situational Navigation\"**: a ROS 2 Beetlebot with LiDAR/IMU/ultrasonic sensing, an LTC-inspired control",
+      "technologies": [
+        "Python",
+        "ResearchNexusScope"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/adaptive-robot-edgei-2026",
+      "github": "https://github.com/ResearchNexusScope/adaptive-robot-edgei-2026",
+      "image": "/projects/researchnexusscope-adaptive-robot-edgei-2026.png",
+      "featured": false
+    },
+    {
+      "id": 60,
+      "title": "amazecc-cache",
+      "description": "The Cache of AmazeCC",
+      "technologies": [
+        "TypeScript",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Development",
+      "demo": "https://cache.amazecc.com",
+      "github": "https://github.com/AmazeContinuityProjects/amazecc-cache",
+      "image": "/projects/amazecontinuityprojects-amazecc-cache.svg",
+      "featured": false
+    },
+    {
+      "id": 61,
+      "title": "Cashew",
+      "description": "💸 An app created to help users manage a budget and purchases",
+      "technologies": [
+        "Dart",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Development",
+      "demo": "https://cashewapp.web.app/",
+      "github": "https://github.com/AmazeContinuityProjects/Cashew",
+      "image": "/projects/amazecontinuityprojects-cashew-live.png",
+      "featured": false
+    },
+    {
+      "id": 62,
+      "title": "federated-finance",
+      "description": "# Privacy-Preserving Federated Learning — reproducibility package Executable audit and re-evaluation of the manuscript \"Federated Edge Intelligence for Financial Services\". The source paper is in `C:\\Users\\sugee\\gdrive\\My Drive\\Research\\pavithra\\13 Federated Finance`; the",
+      "technologies": [
+        "Python",
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/federated-finance",
+      "github": "https://github.com/ResearchNexusScope/federated-finance",
+      "image": "/projects/researchnexusscope-federated-finance.png",
+      "featured": false
+    },
+    {
+      "id": 63,
+      "title": "PIGAN",
+      "description": "# PIGAN — Physics-Informed Graph Attention Networks Verification codebase for the methodology in **\"PIGAN: Physics-Informed Graph Attention Networks for Spatiotemporal Earthquake Forecasting Using ETAS Dynamics and Coulomb Stress Constraints\"** (Pavithra S, Sugeeth Jayaraj S A, Parth Agrawal,",
+      "technologies": [
+        "Python",
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/PIGAN",
+      "github": "https://github.com/ResearchNexusScope/PIGAN",
+      "image": "/projects/researchnexusscope-pigan.svg",
+      "featured": false
+    },
+    {
+      "id": 64,
+      "title": "delibot",
+      "description": "# DELIBOT: A Low-Cost Line-Following Indoor Delivery Robot with YOLOv8 Object Detection and Anti-Theft Security System Project paper: `C:\\Users\\sugee\\gdrive\\My Drive\\Research\\pavithra\\12 DELIBOT Robot` This repository is the code home for the paper. Source code and experiments have not been added yet.",
+      "technologies": [
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/delibot",
+      "github": "https://github.com/ResearchNexusScope/delibot",
+      "image": "/projects/researchnexusscope-delibot.svg",
+      "featured": false
+    },
+    {
+      "id": 65,
+      "title": "genome-kinase",
+      "description": "# Enhanced 3D Structural Prediction and Computing of Human Protein-Ser/Thr Kinase Interactions using Deep Learning Project paper: `C:\\Users\\sugee\\gdrive\\My Drive\\Research\\pavithra\\03 GENOMe Kinase` This repository is the code home for the paper. Source code and experiments have not been added yet.",
+      "technologies": [
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/genome-kinase",
+      "github": "https://github.com/ResearchNexusScope/genome-kinase",
+      "image": "/projects/researchnexusscope-genome-kinase.svg",
+      "featured": false
+    },
+    {
+      "id": 66,
+      "title": "ICEC2NT-2026-DHMM",
+      "description": "# ICEC2NT-2026-DHMM Executable reconstruction of the experiment in **\"Predictive Trajectory Modeling and Collision Avoidance in Autonomous Vehicles Using Double-Layer HMMs\"** (2nd International Conference on Electronics, Computing, Communication and Networking,",
+      "technologies": [
+        "Python",
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/ICEC2NT-2026-DHMM",
+      "github": "https://github.com/ResearchNexusScope/ICEC2NT-2026-DHMM",
+      "image": "/projects/researchnexusscope-icec2nt-2026-dhmm.png",
+      "featured": false
+    },
+    {
+      "id": 67,
+      "title": "maritime-rescue",
+      "description": "# Edge AI-Powered Drone Platform for Maritime Search and Rescue: Real-Time Victim Detection Using Lightweight YOLO Models Project paper: `C:\\Users\\sugee\\gdrive\\My Drive\\Research\\pavithra\\14 Maritime Rescue` This repository is the code home for the paper. Source code and experiments have not been added yet.",
+      "technologies": [
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/maritime-rescue",
+      "github": "https://github.com/ResearchNexusScope/maritime-rescue",
+      "image": "/projects/researchnexusscope-maritime-rescue.svg",
+      "featured": false
+    },
+    {
+      "id": 68,
+      "title": "mecanum-robot",
+      "description": "# Context based Human Language AI-Controlled Mecanum Wheeled Robot for Automated Tool Transportation in Assembly Lines Project paper: `C:\\Users\\sugee\\gdrive\\My Drive\\Research\\pavithra\\15 Mecanum Robot` This repository is the code home for the paper. Source code and experiments have not been added yet.",
+      "technologies": [
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/mecanum-robot",
+      "github": "https://github.com/ResearchNexusScope/mecanum-robot",
+      "image": "/projects/researchnexusscope-mecanum-robot.svg",
+      "featured": false
+    },
+    {
+      "id": 69,
+      "title": "piperine-glucosidase",
+      "description": "# In Silico Analysis of Piperine with Alpha-Glucosidase (PDB ID: 3TOP) Project paper: `C:\\Users\\sugee\\gdrive\\My Drive\\Research\\pavithra\\09 Piperine Glucosidase` This repository is the code home for the paper. Source code and experiments have not been added yet.",
+      "technologies": [
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/piperine-glucosidase",
+      "github": "https://github.com/ResearchNexusScope/piperine-glucosidase",
+      "image": "/projects/researchnexusscope-piperine-glucosidase.svg",
+      "featured": false
+    },
+    {
+      "id": 70,
+      "title": "stressretinanet",
+      "description": "# StressRetinaNet: Deep Federated Learning for Early Detection of Psychological Stress from Retinal Cues Project paper: `C:\\Users\\sugee\\gdrive\\My Drive\\Research\\pavithra\\05 Retinal Stress` This repository is the code home for the paper. Source code and experiments have not been added yet.",
+      "technologies": [
+        "ResearchNexusScope",
+        "Private"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/stressretinanet",
+      "github": "https://github.com/ResearchNexusScope/stressretinanet",
+      "image": "/projects/researchnexusscope-stressretinanet.svg",
+      "featured": false
+    },
+    {
+      "id": 71,
+      "title": "ScanGo",
+      "description": "This is the new GrapheneOS Camera app based on Android's modern CameraX library. It replaces AOSP Camera for GrapheneOS.",
+      "technologies": [
+        "Kotlin",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/AmazeContinuityProjects/ScanGo",
+      "github": "https://github.com/AmazeContinuityProjects/ScanGo",
+      "image": "/projects/amazecontinuityprojects-scango.svg",
+      "featured": false
+    },
+    {
+      "id": 72,
+      "title": "AmazeCC-Club-Hub",
+      "description": "For integrating club management features and distributing them among the community members",
+      "technologies": [
+        "TypeScript",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Initiatives",
+      "demo": "https://github.com/AmazeContinuityProjects/AmazeCC-Club-Hub",
+      "github": "https://github.com/AmazeContinuityProjects/AmazeCC-Club-Hub",
+      "image": "/projects/amazecontinuityprojects-amazecc-club-hub.png",
+      "featured": false
+    },
+    {
+      "id": 73,
+      "title": "AmazeUI",
+      "description": "The design library for AmazeCC",
+      "technologies": [
+        "TypeScript",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/AmazeContinuityProjects/AmazeUI",
+      "github": "https://github.com/AmazeContinuityProjects/AmazeUI",
+      "image": "/projects/amazecontinuityprojects-amazeui.svg",
+      "featured": false
+    },
+    {
+      "id": 74,
+      "title": "amazecc-cdn",
+      "description": "The CDN backing for AmazeCC.",
+      "technologies": [
+        "Python",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/AmazeContinuityProjects/amazecc-cdn",
+      "github": "https://github.com/AmazeContinuityProjects/amazecc-cdn",
+      "image": "/projects/amazecontinuityprojects-amazecc-cdn.svg",
+      "featured": false
+    },
+    {
+      "id": 75,
+      "title": "landing",
+      "description": "# Amaze Continuity Projects Next.js static site with a Cloudflare Pages Function for recruitment and Cloudflare D1 for application storage. Applicants may use any valid email address. College, organization, and registration details are optional; graduate and independent-builder backgrounds are supported. ## Cloudflare setup Production: [acp.amazecc",
+      "technologies": [
+        "TypeScript",
+        "AmazeContinuityProjects"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/AmazeContinuityProjects/landing",
+      "github": "https://github.com/AmazeContinuityProjects/landing",
+      "image": "/projects/amazecontinuityprojects-landing.png",
+      "featured": false
+    },
+    {
+      "id": 76,
+      "title": "Vital_Monitoring",
+      "description": "# SUNDR — Smart Ring Health Companion A Flutter + native Android health-monitoring app for the QRing-class BLE smart ring. Continuous vitals tracking (heart rate, SpO2, blood pressure, stress, HRV, sleep, temperature, steps), women's-health cycle prediction, fall prediction with emergency SMS/call escalation, workout",
+      "technologies": [
+        "vital2026"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/Vital2026/Vital_Monitoring",
+      "github": "https://github.com/Vital2026/Vital_Monitoring",
+      "image": "/projects/vital2026-vital-monitoring.png",
+      "featured": false
+    },
+    {
+      "id": 77,
+      "title": "GoRobo",
+      "description": "GoRobo — repository by amazecontinuityprojects.",
+      "technologies": [
+        "amazecontinuityprojects"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/AmazeContinuityProjects/GoRobo",
+      "github": "https://github.com/AmazeContinuityProjects/GoRobo",
+      "image": "/projects/amazecontinuityprojects-gorobo.png",
+      "featured": false
+    },
+    {
+      "id": 78,
+      "title": "website",
+      "description": "VMedithon Website",
+      "technologies": [
+        "TypeScript",
+        "VMedithon"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/VMedithon/website",
+      "github": "https://github.com/VMedithon/website",
+      "image": "/projects/vmedithon-website-live.png",
+      "featured": false
+    },
+    {
+      "id": 79,
+      "title": "hc-api",
+      "description": "# HackClub VIT API (`hc-api`) Backend REST API service for the HackClub VIT Chennai ecosystem. ## Tech Stack - **Runtime**: Node.js v20+",
+      "technologies": [
+        "JavaScript",
+        "HackclubVIT"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/HackclubVIT/hc-api",
+      "github": "https://github.com/HackclubVIT/hc-api",
+      "image": "/projects/hackclubvit-hc-api.svg",
+      "featured": false
+    },
+    {
+      "id": 80,
+      "title": "Quantum_PharmX",
+      "description": "# Quantum PharmX Unified drug-discovery platform: a **Tauri 2 desktop shell** (Next.js UI + Rust core + FastAPI engine) with AutoDock Vina docking, P2Rank pocket detection, ADMET / synergy / dose-response analytics, and an LLM assistant service.",
+      "technologies": [
+        "medxai-innovations"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/MEDXAI-INNOVATIONS/Quantum_PharmX",
+      "github": "https://github.com/MEDXAI-INNOVATIONS/Quantum_PharmX",
+      "image": "/projects/medxai-innovations-quantum-pharmx.png",
+      "featured": false
+    },
+    {
+      "id": 81,
+      "title": "AmazePDFTools",
+      "description": "To create a unified, PDF editing tool experience across Linux, Windows and MacOS..",
+      "technologies": [
+        "AmazeContinuityProjects",
+        "Private"
+      ],
+      "category": "Development",
+      "demo": "https://github.com/AmazeContinuityProjects/AmazePDFTools",
+      "github": "https://github.com/AmazeContinuityProjects/AmazePDFTools",
+      "image": "/projects/amazecontinuityprojects-amazepdftools.svg",
+      "featured": false
+    },
+    {
+      "id": 82,
+      "title": "AmazeCC-TUI",
+      "description": "Native CLI app to use AmazeCC.com",
+      "technologies": [
+        "Go",
+        "AmazeContinuityProjects"
+      ],
+      "category": "Design",
+      "demo": "https://github.com/AmazeContinuityProjects/AmazeCC-TUI",
+      "github": "https://github.com/AmazeContinuityProjects/AmazeCC-TUI",
+      "image": "/projects/amazecontinuityprojects-amazecc-tui.svg",
+      "featured": false
+    },
+    {
+      "id": 83,
+      "title": "cqsv-net-weed-classification",
+      "description": "# Quantum_Classification — ground-up rebuild This repository is being rebuilt so that the released code actually satisfies the manuscript's methodology. The legacy implementation is preserved, unmodified, in `archives/legacy-2026-11-22/`.",
+      "technologies": [
+        "Jupyter Notebook",
+        "ResearchNexusScope",
+        "Fork"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/ResearchNexusScope/cqsv-net-weed-classification",
+      "github": "https://github.com/ResearchNexusScope/cqsv-net-weed-classification",
+      "image": "/projects/researchnexusscope-cqsv-net-weed-classification.png",
+      "featured": false
+    },
+    {
+      "id": 84,
+      "title": "members-portal-reimagined",
+      "description": "# 🚀 180 Degrees Consulting VIT Chennai — Monorepo This repository contains the complete codebase for the **180 Degrees Consulting VIT Chennai** platform. It is structured as a Turborepo and consists of multiple Cloudflare Worker applications and shared packages. For the agent-first guide, project mode, authoritative sources, commands, and hazards, ",
+      "technologies": [
+        "TypeScript",
+        "180DC-VIT-CHENNAI",
+        "Fork"
+      ],
+      "category": "AI & Research",
+      "demo": "https://github.com/180DC-VIT-CHENNAI/members-portal-reimagined",
+      "github": "https://github.com/180DC-VIT-CHENNAI/members-portal-reimagined",
+      "image": "/projects/180dc-vit-chennai-members-portal-reimagined.png",
       "featured": false
     }
   ]

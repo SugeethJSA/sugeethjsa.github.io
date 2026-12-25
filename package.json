@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "next dev",
+    "preload-links": "python scripts/preload_link_previews.py",
+    "generate-llms": "python scripts/generate_llms_txt.py",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

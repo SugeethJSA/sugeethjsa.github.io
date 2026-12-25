@@ -12,7 +12,8 @@ export default function Home() {
           <p>{profile.bio}</p>
           <p>
             <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href={profile.github}>GitHub</a> ·{" "}
-            <a href={profile.linkedin}>LinkedIn</a> · <a href={profile.resume}>Resume</a>
+            <a href={profile.linkedin}>LinkedIn</a> · <a href={profile.resume}>Resume</a> ·{" "}
+            <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a>
           </p>
           <ul>
             {projects.map((p) => (

@@ -1,4 +1,5 @@
 import { Trophy, Medal, Award, Target, Users, Brain, Code } from "lucide-react";
+import { linkedin } from "@/data/portfolio";
 
 export const metadata = {
   title: "Achievements | Sugeeth Jayaraj S A",
@@ -66,6 +67,32 @@ export default function AchievementsPage() {
           </div>
         ))}
       </div>
+
+      <section className="mt-20 space-y-6">
+        <h2 className="text-3xl font-bold text-center">LinkedIn Honors &amp; Awards ({linkedin.honors.length})</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {linkedin.honors.map((h) => (
+            <div key={h.title} className="bg-muted/20 border border-border/50 rounded-2xl p-5">
+              <div className="font-semibold text-base">{h.title}</div>
+              <div className="text-xs text-muted-foreground mt-1">{h.issuer} · {h.date}</div>
+              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{h.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16 space-y-6">
+        <h2 className="text-3xl font-bold text-center">Test Scores ({linkedin.testScores.length})</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {linkedin.testScores.map((t) => (
+            <div key={t.title} className="bg-muted/20 border border-border/50 rounded-2xl p-5">
+              <div className="font-semibold text-sm">{t.title}</div>
+              <div className="text-primary font-semibold mt-1">{t.score} <span className="text-xs text-muted-foreground font-normal">· {t.date}</span></div>
+              <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{t.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-20 space-y-8">
         <h2 className="text-3xl font-bold text-center">Certificate Gallery</h2>

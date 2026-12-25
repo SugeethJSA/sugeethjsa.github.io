@@ -1,4 +1,7 @@
 import portfolioJson from "./portfolio.json";
+import linkedinJson from "./linkedin.json";
+
+export const linkedin = linkedinJson;
 
 export type ProjectCategory =
   | "Development"
@@ -76,14 +79,14 @@ const p = portfolioJson as any;
 export const profile: Profile = {
   name: p.profile.name,
   handle: "sugeethjsa",
-  avatar: "/favicon.svg",
+  avatar: "/sugeeth.png",
   role: p.profile.role,
   statement: "I love to innovate and make cool new projects.",
   bio: p.profile.bio.join(" "),
   location: p.profile.location,
   email: "hello@sugeethjsa.com",
   github: "https://github.com/SugeethJSA",
-  linkedin: "https://www.linkedin.com/in/sugeeth-jayaraj-s-a/",
+  linkedin: "https://www.linkedin.com/in/sugeethjsa/",
   portfolio: "https://sugeethjsa.com",
   resume: p.profile.resumeUrl || "/Profile.pdf",
   education: "B.Tech ECM, Vellore Institute of Technology (Expected 2029)",

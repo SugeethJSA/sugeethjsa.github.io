@@ -42,3 +42,7 @@ next-env.d.ts
 .env*.local
 craft-ref.pdf
 craft-ref.txt
+
+# Local raw archives
+linkedin-data/
+dossier-data/

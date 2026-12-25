@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone, Linkedin, Github, Instagram, Music, ExternalLink } from "lucide-react";
 import { LazySection } from "@/components/lazy-section";
+import { linkedin } from "@/data/portfolio";
 
 export const metadata = {
   title: "About Me | Sugeeth Jayaraj S A",
@@ -14,12 +15,21 @@ export default function AboutPage() {
         
         {/* Header Section */}
         <section className="text-center space-y-4">
+          <img
+            src="/sugeeth.png"
+            alt="Sugeeth Jayaraj S A"
+            width={112}
+            height={112}
+            className="w-28 h-28 rounded-full object-cover mx-auto border border-border shadow-md"
+          />
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
             Sugeeth @ Work
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A fresher studying B.Tech Electronics and Computer Engineering at VIT Chennai, 
-            passionate about Artificial Intelligence, Hardware-Software Integration, Quantum Computing, IoT, and Robotics.
+            {linkedin.profile.headline}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {linkedin.profile.location} · {linkedin.profile.pronouns} · {linkedin.profile.followers.toLocaleString("en")} LinkedIn followers · {linkedin.profile.connections} connections
           </p>
         </section>
 
@@ -231,6 +241,148 @@ export default function AboutPage() {
             <img src="/images/88b5416b27a1b700a849413f75b0c187855837df.jpg" alt="Certificate 6" loading="lazy" className="rounded-lg shadow-sm border border-border w-full h-auto object-cover hover:scale-105 transition-transform" />
             <img src="/images/5a401c31986f8760c91d0cd05de750cee8fafe39.png" alt="Certificate 7" loading="lazy" className="rounded-lg shadow-sm border border-border w-full h-auto object-cover hover:scale-105 transition-transform" />
             <img src="/images/ef00ce28ba4cf4b6d845256106c82932b6dca68c.png" alt="Certificate 8" loading="lazy" className="rounded-lg shadow-sm border border-border w-full h-auto object-cover hover:scale-105 transition-transform" />
+          </div>
+        </section>
+        </LazySection>
+
+        <LazySection>
+        {/* Complete LinkedIn Archive */}
+        <section className="space-y-10">
+          <h2 className="text-3xl font-bold border-b border-border pb-2">Complete LinkedIn Record</h2>
+
+          <div className="space-y-4">
+            <h3 className="text-2xl font-semibold">Experience ({linkedin.experience.length} roles)</h3>
+            <div className="space-y-3">
+              {linkedin.experience.map((e, i) => (
+                <div key={`${e.org}-${e.role}-${i}`} className="bg-muted/30 p-5 rounded-xl border border-border/50">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 className="font-semibold text-base">{e.role} — <span className="text-primary">{e.org}</span></h4>
+                    <span className="text-xs text-muted-foreground">{e.time}</span>
+                  </div>
+                  {e.location && <p className="text-xs text-muted-foreground mt-1">{e.location}</p>}
+                  {e.notes.map((n, j) => (
+                    <p key={j} className="text-sm text-muted-foreground mt-2 leading-relaxed">{n}</p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="text-2xl font-semibold">Education ({linkedin.education.length})</h3>
+            <div className="space-y-3">
+              {linkedin.education.map((ed, i) => (
+                <div key={`${ed.school}-${i}`} className="bg-muted/30 p-5 rounded-xl border border-border/50">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 className="font-semibold">{ed.school}</h4>
+                    <span className="text-xs text-muted-foreground">{ed.period}</span>
+                  </div>
+                  <p className="text-sm font-medium mt-1">{ed.degree}{ed.grade ? ` · Grade: ${ed.grade}` : ""}</p>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{ed.description}</p>
+                  {ed.activities && <p className="text-xs text-muted-foreground mt-2"><strong>Activities &amp; societies:</strong> {ed.activities}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-3">
+              <h3 className="text-2xl font-semibold">Licenses &amp; Certifications ({linkedin.certifications.length})</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {linkedin.certifications.map((c) => (
+                  <li key={c.title} className="bg-muted/30 p-4 rounded-xl border border-border/50">
+                    <div className="font-semibold text-foreground">{c.title}</div>
+                    <div>{c.issuer} · {c.issued}</div>
+                    {c.credentialId && <div className="text-xs mt-1">Credential ID: {c.credentialId}</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="text-2xl font-semibold">Volunteering ({linkedin.volunteering.length})</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {linkedin.volunteering.map((v) => (
+                  <li key={`${v.org}-${v.role}`} className="bg-muted/30 p-4 rounded-xl border border-border/50">
+                    <div className="font-semibold text-foreground">{v.role} — {v.org}</div>
+                    <div className="text-xs">{v.time} · {v.cause}</div>
+                    {v.description && <p className="mt-1">{v.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-2xl font-semibold">Honors &amp; Awards ({linkedin.honors.length})</h3>
+            <div className="space-y-3">
+              {linkedin.honors.map((h) => (
+                <div key={h.title} className="bg-muted/30 p-4 rounded-xl border border-border/50">
+                  <div className="font-semibold">{h.title}</div>
+                  <div className="text-xs text-muted-foreground">{h.issuer} · {h.date}</div>
+                  <p className="text-sm text-muted-foreground mt-2">{h.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-2xl font-semibold">Test Scores ({linkedin.testScores.length})</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {linkedin.testScores.map((t) => (
+                <div key={t.title} className="bg-muted/30 p-4 rounded-xl border border-border/50 text-sm">
+                  <div className="font-semibold">{t.title}</div>
+                  <div className="text-primary font-medium mt-1">{t.score} <span className="text-xs text-muted-foreground">· {t.date}</span></div>
+                  <p className="text-xs text-muted-foreground mt-1">{t.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="text-2xl font-semibold mb-3">Languages ({linkedin.languages.length})</h3>
+              <ul className="space-y-1 text-sm text-muted-foreground">
+                {linkedin.languages.map((l) => (
+                  <li key={l.name}><strong>{l.name}</strong> — {l.proficiency}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-2xl font-semibold mb-3">Organizations ({linkedin.organizations.length})</h3>
+              <ul className="space-y-1 text-sm text-muted-foreground">
+                {linkedin.organizations.map((o) => (
+                  <li key={o.name}><strong>{o.name}</strong> — {o.role} ({o.time})</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold mb-3">All LinkedIn Skills ({linkedin.skills.length})</h3>
+            <div className="flex flex-wrap gap-2">
+              {linkedin.skills.map((s) => (
+                <span key={s} className="px-2.5 py-1 text-xs rounded-full bg-muted/40 border border-border/60 text-muted-foreground">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold mb-3">All LinkedIn Posts &amp; Reposts ({linkedin.posts.length})</h3>
+            <div className="space-y-2">
+              {linkedin.posts.map((post) => (
+                <details key={post.index} className="bg-muted/20 border border-border/50 rounded-xl p-4">
+                  <summary className="cursor-pointer font-medium text-sm">
+                    #{post.index} · <span className="uppercase text-xs text-primary">{post.type}</span> · {post.author} ({post.relativeDate})
+                  </summary>
+                  <pre className="whitespace-pre-wrap font-sans text-xs text-muted-foreground mt-3 leading-relaxed">
+                    {post.rawText}
+                  </pre>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
         </LazySection>

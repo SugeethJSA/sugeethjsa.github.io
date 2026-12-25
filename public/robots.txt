@@ -12,3 +12,9 @@ Allow: /
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /llms/
+
+Sitemap: https://sugeeth.dev/sitemap.xml
+Llms-Txt: https://sugeeth.dev/llms.txt

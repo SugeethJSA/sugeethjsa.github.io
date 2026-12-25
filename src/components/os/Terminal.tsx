@@ -17,17 +17,26 @@ const GAMES = { snake: SnakeGame, pong: PongGame, invaders: InvadersGame, guess:
 type Game = keyof typeof GAMES;
 
 const NAME = String.raw`
-    _                         _          __
-   / \   _ __   __ _ ___     / \   _ __ / _| ___  ___ _ __
-  / _ \ | '_ \ / _' / __|   / _ \ | '__| |_ / _ \/ _ \ '_ \
- / ___ \| | | | (_| \__ \  / ___ \| |  |  _|  __/  __/ | | |
-/_/   \_\_| |_|\__,_|___/ /_/   \_\_|  |_|  \___|\___|_| |_|
-`.slice(1);
+███████╗██╗   ██╗ ██████╗ ███████╗███████╗████████╗██╗  ██╗
+██╔════╝██║   ██║██╔════╝ ██╔════╝██╔════╝╚══██╔══╝██║  ██║
+███████╗██║   ██║██║  ███╗█████╗  █████╗     ██║   ███████║
+╚════██║██║   ██║██║   ██║██╔══╝  ██╔══╝     ██║   ██╔══██║
+███████║╚██████╔╝╚██████╔╝███████╗███████╗   ██║   ██║  ██║
+╚══════╝ ╚═════╝  ╚═════╝ ╚══════╝╚══════╝   ╚═╝   ╚═╝  ╚═╝
+
+     ██╗ █████╗ ██╗   ██╗ █████╗ ██████╗  █████╗      ██╗
+     ██║██╔══██╗╚██╗ ██╔╝██╔══██╗██╔══██╗██╔══██╗     ██║
+     ██║███████║ ╚████╔╝ ███████║██████╔╝███████║     ██║
+██   ██║██╔══██║  ╚██╔╝  ██╔══██║██╔══██╗██╔══██║██   ██║
+╚█████╔╝██║  ██║   ██║   ██║  ██║██║  ██║██║  ██║╚█████╔╝
+ ╚════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚════╝
+
+              S . A .
+`.slice(1).trimEnd();
 
 const GREETING = [
-  "Hello, my name is Anas.",
-  "I build things that make their own decisions,",
-  "and this is my personal site.",
+  "Hello, my name is Sugeeth Jayaraj S A.",
+  "I build meaningful things, and strive for excellence in service and leadership.",
 ];
 
 const HELP: [string, string][] = [
@@ -38,7 +47,7 @@ const HELP: [string, string][] = [
   ["about", "who I am"],
   ["experience", "clubs and roles"],
   ["contact", "where to reach me"],
-  ["resume", "open my rÃ©sumÃ©"],
+  ["resume", "open my résumé"],
   ["ls, cd, cat, tree, pwd", "look around: this is a real folder tree"],
   ["mkdir, touch, rm, echo > file", "change it"],
   ["neofetch", "about this machine"],
