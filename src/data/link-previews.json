@@ -1,0 +1,92 @@
+{
+  "https://amaze-cc.vercel.app": {
+    "url": "https://amaze-cc.vercel.app",
+    "host": "amaze-cc.vercel.app",
+    "siteName": "amaze-cc.vercel.app",
+    "title": "AmazeCC",
+    "description": "Elevate your university life with seamless timetable syncing, attendance tracking, and smart grade calculations.",
+    "image": "",
+    "favicon": "https://www.google.com/s2/favicons?domain=amaze-cc.vercel.app&sz=64",
+    "preloaded": true
+  },
+  "https://dsta.sh/GXwoUjEjcamb5Xii8": {
+    "url": "https://dsta.sh/GXwoUjEjcamb5Xii8",
+    "host": "dsta.sh",
+    "siteName": "dsta.sh",
+    "title": "Gxwoujejcamb5Xii8",
+    "description": "",
+    "image": "",
+    "favicon": "https://www.google.com/s2/favicons?domain=dsta.sh&sz=64",
+    "preloaded": false
+  },
+  "https://matthewcassinelli.com/actions": {
+    "url": "https://matthewcassinelli.com/actions",
+    "host": "matthewcassinelli.com",
+    "siteName": "Matthew Cassinelli",
+    "title": "Apple Shortcuts Action Directory | Matthew Cassinelli",
+    "description": "Browse the complete Apple Shortcuts Action Directory, organized by category, difficulty, type, and interaction, plus guides for building your own shortcuts.",
+    "image": "https://matthewcassinelli.com/wp-content/uploads/Action-Directory-Icon.png?v=1785466561",
+    "favicon": "https://www.google.com/s2/favicons?domain=matthewcassinelli.com&sz=64",
+    "preloaded": true
+  },
+  "https://matthewcassinelli.com/siri-shortcuts-field-guide/": {
+    "url": "https://matthewcassinelli.com/siri-shortcuts-field-guide/",
+    "host": "matthewcassinelli.com",
+    "siteName": "matthewcassinelli.com",
+    "title": "Siri Shortcuts Field Guide",
+    "description": "",
+    "image": "",
+    "favicon": "https://www.google.com/s2/favicons?domain=matthewcassinelli.com&sz=64",
+    "preloaded": false
+  },
+  "https://musescore.com/hsag": {
+    "url": "https://musescore.com/hsag",
+    "host": "musescore.com",
+    "siteName": "musescore.com",
+    "title": "Sugeeth_Jayaraj | Free sheet music | Download PDF or print on MuseScore.com",
+    "description": "Share, download and print free sheet music of Sugeeth_Jayaraj with the world's largest community of sheet music creators, composers, performers, music teachers, students, beginners, artists, and other musicians with over",
+    "image": "https://musescore.com/static/public/musescore/img/musescore_soc_v2.png",
+    "favicon": "https://www.google.com/s2/favicons?domain=musescore.com&sz=64",
+    "preloaded": true
+  },
+  "https://routinehub.co/user/sugeethjsa": {
+    "url": "https://routinehub.co/user/sugeethjsa",
+    "host": "routinehub.co",
+    "siteName": "routinehub.co",
+    "title": "Sugeethjsa",
+    "description": "",
+    "image": "",
+    "favicon": "https://www.google.com/s2/favicons?domain=routinehub.co&sz=64",
+    "preloaded": false
+  },
+  "https://support.apple.com/en-in/guide/shortcuts/apd21791e7f7/ios": {
+    "url": "https://support.apple.com/en-in/guide/shortcuts/apd21791e7f7/ios",
+    "host": "support.apple.com",
+    "siteName": "Apple Support",
+    "title": "Shortcuts User Guide",
+    "description": "",
+    "image": "",
+    "favicon": "https://www.google.com/s2/favicons?domain=support.apple.com&sz=64",
+    "preloaded": true
+  },
+  "https://www.craft.me/s/UCuglUHhH4pOVW": {
+    "url": "https://www.craft.me/s/UCuglUHhH4pOVW",
+    "host": "craft.me",
+    "siteName": "craft.me",
+    "title": "HSAG Privacy Policy",
+    "description": "",
+    "image": "https://api.craft.do/render/preview/UCuglUHhH4pOVW",
+    "favicon": "https://www.google.com/s2/favicons?domain=craft.me&sz=64",
+    "preloaded": true
+  },
+  "https://www.craft.me/s/WhCjCReHCTSJfQ": {
+    "url": "https://www.craft.me/s/WhCjCReHCTSJfQ",
+    "host": "craft.me",
+    "siteName": "craft.me",
+    "title": "HSAG Terms of use and service…",
+    "description": "",
+    "image": "https://api.craft.do/render/preview/WhCjCReHCTSJfQ",
+    "favicon": "https://www.google.com/s2/favicons?domain=craft.me&sz=64",
+    "preloaded": true
+  }
+}

@@ -1,52 +1,54 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Noto_Sans, Noto_Sans_Mono, VT323 } from "next/font/google";
+import Script from "next/script";
+import { bootInitScript } from "@/lib/boot";
+import { settingsInitScript } from "@/lib/settings";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Navigation } from "@/components/navigation";
-import { BackToTop } from "@/components/back-to-top";
-import { PageTransition } from "@/components/page-transition";
+import "./os.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = Noto_Sans({ variable: "--font-sans", subsets: ["latin"], weight: "variable" });
+const dos = VT323({ variable: "--font-dos", subsets: ["latin"], weight: "400" });
+const mono = Noto_Sans_Mono({ variable: "--font-mono", subsets: ["latin"], weight: "variable", preload: false });
+
+const title = "Sugeeth Jayaraj S A | Developer & Innovator";
+const description = "Portfolio of Sugeeth Jayaraj S A — developer, innovator, and student at VIT Chennai. Projects, writing, and ways to get in touch.";
 
 export const metadata: Metadata = {
-  title: "Sugeeth Jayaraj | Developer & Innovator",
-  description: "Portfolio of Sugeeth Jayaraj, a Developer & Innovator based in Chennai.",
+  metadataBase: new URL("https://sugeeth.dev"),
+  title: { default: title, template: "%s | Sugeeth Jayaraj" },
+  description,
   icons: {
     icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-64x64.png", sizes: "64x64", type: "image/png" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
     ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  openGraph: {
-    title: "Sugeeth Jayaraj | Developer & Innovator",
-    description: "Portfolio of Sugeeth Jayaraj, a Developer & Innovator based in Chennai.",
-    url: "https://sugeethjsa.com",
-    siteName: "Sugeeth Jayaraj Portfolio",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sugeeth Jayaraj | Developer & Innovator",
-    description: "Portfolio of Sugeeth Jayaraj, a Developer & Innovator based in Chennai.",
+  openGraph: { type: "website", siteName: "Sugeeth Jayaraj S A", title, description, url: "https://sugeeth.dev" },
+  twitter: { card: "summary_large_image", title, description },
+  alternates: {
+    types: {
+      "text/plain": [
+        { url: "/llms.txt", title: "LLM-friendly site index (llms.txt)" },
+        { url: "/llms-full.txt", title: "Complete LLM-friendly portfolio (llms-full.txt)" },
+      ],
+    },
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#1d1d1d" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-screen bg-background font-sans antialiased text-foreground selection:bg-primary selection:text-primary-foreground`}>
-        <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
-          <div className="relative flex min-h-screen flex-col">
-            <Navigation />
-            <main className="flex-1 pt-16"><PageTransition>{children}</PageTransition></main>
-            <BackToTop />
-          </div>
-        </ThemeProvider>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`dark ${sans.variable} ${dos.variable} ${mono.variable}`}>
+      <body>
+        <Script id="boot-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: settingsInitScript + bootInitScript }} />
+        {children}
       </body>
     </html>
   );
 }
+
