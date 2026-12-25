@@ -506,7 +506,7 @@ function AboutSite() {
       </p>
       <h3>Credits</h3>
       <ul>
-        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop is modelled on a macOS-style desktop with a KDE Plasma-style dock. It isn&apos;t made or endorsed by Canonical.</li>
+        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop follows the KDE Plasma 6 Breeze theme with a floating glass dock. It isn&apos;t made or endorsed by KDE e.V.</li>
         <li>Built with Next.js, React and TypeScript.</li>
         <li>Set in Noto Sans/Mono. The app icons are from <a href="https://github.com/vinceliuice/WhiteSur-icon-theme" target="_blank" rel="noreferrer">WhiteSur</a>, an online icon theme (<a href="https://creativecommons.org/licenses/gpl-3.0" target="_blank" rel="noreferrer">GPL-3.0</a>). The small button icons are Lucide.</li>
       </ul>
@@ -554,7 +554,7 @@ function NotFound() {
 
 function PageApp({ src, title }: { src: string; title: string }) {
   return (
-    <div style={{height:'100%',display:'flex',flexDirection:'column',background:'var(--page,#242424)'}}>
+    <div style={{height:'100%',display:'flex',flexDirection:'column',background:'var(--page,#232629)'}}>
       <div style={{padding:'8px 12px',borderBottom:'1px solid var(--edge,#404040)',fontSize:12,color:'var(--text-2,#b8b8b8)',display:'flex',gap:8,alignItems:'center'}}>
         <span style={{fontWeight:600,color:'var(--text,#f2f2f2)'}}>{title}</span>
         <span style={{marginLeft:'auto'}}>{src}</span>

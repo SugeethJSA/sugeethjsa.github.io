@@ -19,24 +19,24 @@
   --card-hover: #1b2729;
   --f-mono: var(--font-mono), ui-monospace, monospace;
 
-  /* Desktop, after Ubuntu's Yaru theme. */
-  --orange: #3b82f6;
-  --head: #ebebeb; /* title bars */
-  --page: #fafafa;
-  --page-2: #f0f0f0; /* sidebars and toolbars */
-  --field: #fff;
-  --hover: rgba(0, 0, 0, 0.08);
-  --tile: #e6e6e6;
-  --edge: #dcdcdc;
-  --edge-2: #bdbdbd;
-  --text: #2b2b2b;
-  --text-2: #5e5e5e;
-  --link: #2563eb;
-  --solid: #2f6feb;
-  --solid-ink: #fff;
-  --shell: rgba(22, 24, 30, 0.68); /* top bar, dock and menus */
-  --shell-2: rgba(58, 64, 76, 0.92);
-  --shell-ink: #f7f7f7;
+  /* Desktop, after KDE Plasma 6 Breeze Light theme. */
+  --orange: #3daee9;
+  --head: #eff0f1; /* title bars */
+  --page: #fcfcfc;
+  --page-2: #eff0f1; /* sidebars and toolbars */
+  --field: #ffffff;
+  --hover: rgba(61, 174, 233, 0.14);
+  --tile: #e3e5e7;
+  --edge: #cbd2d9;
+  --edge-2: #9aa5b1;
+  --text: #232629;
+  --text-2: #585f66;
+  --link: #1d99f3;
+  --solid: #3daee9;
+  --solid-ink: #ffffff;
+  --shell: rgba(35, 38, 41, 0.84); /* panel, dock and menus */
+  --shell-2: rgba(49, 54, 59, 0.94);
+  --shell-ink: #eff0f1;
 
   --ui: var(--font-sans), system-ui, sans-serif;
   --dos: var(--font-dos), ui-monospace, monospace;
@@ -46,51 +46,51 @@
 }
 
 [data-windows="dark"] {
-  --head: #303030;
-  --page: #242424;
-  --page-2: #2e2e2e;
-  --field: #1c1c1c;
-  --hover: rgba(255, 255, 255, 0.1);
-  --tile: #383838;
-  --edge: #404040;
-  --edge-2: #5c5c5c;
-  --text: #f2f2f2;
-  --text-2: #b8b8b8;
-  --link: #7cb8f5;
+  --head: #2a2e32;
+  --page: #232629;
+  --page-2: #1b1e20;
+  --field: #16191b;
+  --hover: rgba(61, 174, 233, 0.16);
+  --tile: #31363b;
+  --edge: #383c41;
+  --edge-2: #4f545b;
+  --text: #eff0f1;
+  --text-2: #bdc3c7;
+  --link: #3daee9;
 }
 
-/* Accents, as in Ubuntu's settings. --orange is whichever is chosen. */
-[data-accent="orange"] { --orange: #3b82f6; --solid: #2f6feb; }
-[data-accent="olive"] { --orange: #4b8501; --solid: #4b8501; }
-[data-accent="viridian"] { --orange: #03875b; --solid: #03875b; }
-[data-accent="prussiangreen"] { --orange: #308280; --solid: #308280; }
-[data-accent="blue"] { --orange: #0073e5; --solid: #0073e5; }
-[data-accent="purple"] { --orange: #7764d8; --solid: #7764d8; }
-[data-accent="magenta"] { --orange: #b34cb3; --solid: #b34cb3; }
-[data-accent="red"] { --orange: #da3450; --solid: #c9283f; }
+/* Accents, following the KDE Plasma 6 Breeze palette. --orange is whichever is chosen. */
+[data-accent="orange"] { --orange: #3daee9; --solid: #3daee9; }
+[data-accent="olive"] { --orange: #27ae60; --solid: #27ae60; }
+[data-accent="viridian"] { --orange: #1abc9c; --solid: #1abc9c; }
+[data-accent="prussiangreen"] { --orange: #16a085; --solid: #16a085; }
+[data-accent="blue"] { --orange: #2980b9; --solid: #2980b9; }
+[data-accent="purple"] { --orange: #9b59b6; --solid: #9b59b6; }
+[data-accent="magenta"] { --orange: #e84393; --solid: #e84393; }
+[data-accent="red"] { --orange: #da4453; --solid: #da4453; }
 
 /* Wallpapers. The last one is drawn live, on a canvas (Warehouse.tsx). */
 :root,
 [data-wallpaper="rover"],
 [data-wallpaper="mascot"] {
-  --wp-1: #2c0a28;
-  --wp-2: #77216f;
-  --wp-3: #e95420;
-  --wp-glow: #ff6f5e;
-  --wp-sun-1: #ffd9a0;
-  --wp-sun-2: #ff7a3c;
-  --wp-far: #b03a5b;
-  --wp-near: #2a0a26;
-  --wp-face-1: #ff8a4f;
-  --wp-face-2: #e2461a;
-  --wp-pupil: #2c0a28;
+  --wp-1: #0b1622;
+  --wp-2: #12344d;
+  --wp-3: #1b6ca8;
+  --wp-glow: #3daee9;
+  --wp-sun-1: #cceeff;
+  --wp-sun-2: #3daee9;
+  --wp-far: #184e77;
+  --wp-near: #09131c;
+  --wp-face-1: #4fc3f7;
+  --wp-face-2: #0288d1;
+  --wp-pupil: #0b1622;
   --floor: #24545c;
   --joint: #2a5e67;
   --paint: #3b7780;
   --floor-shadow: #1b434a;
   --shelf: #15363c;
   --steel: #8fb9bd;
-  --ray: 255, 221, 128;
+  --ray: 61, 174, 233;
 }
 [data-wallpaper="dusk"] {
   --wp-1: #5b3a78;
@@ -380,7 +380,7 @@
   width: 100%;
   height: 100%;
 }
-/* Every wallpaper has a darker version for the dark style, as in Ubuntu. */
+/* Every wallpaper has a darker version for the Breeze Dark style. */
 [data-windows="dark"] .wallpaper {
   filter: brightness(0.78) saturate(1.05);
 }
@@ -1927,8 +1927,8 @@
   border: 1px solid var(--edge-2);
   background: linear-gradient(var(--look-2) 16px, var(--look) 16px);
 }
-.prefs__win[data-look="light"] { --look: #fafafa; --look-2: #dcdcdc; }
-.prefs__win[data-look="dark"] { --look: #242424; --look-2: #454545; }
+.prefs__win[data-look="light"] { --look: #fcfcfc; --look-2: #eff0f1; }
+.prefs__win[data-look="dark"] { --look: #232629; --look-2: #2a2e32; }
 .prefs__wall {
   overflow: hidden;
 }
@@ -1953,7 +1953,7 @@ kbd {
   text-align: center;
 }
 
-/* Files, as in Ubuntu's: places on the left, icons on the right. */
+/* Files, inspired by KDE Dolphin: places on the left, icons on the right. */
 .fm {
   display: grid;
   grid-template: auto minmax(0, 1fr) / 208px minmax(0, 1fr);
@@ -2629,7 +2629,7 @@ input.fm__path {
   gap: 14px;
   min-height: 56px;
   padding: 8px 16px;
-  background: #242424;
+  background: #232629;
   font-size: 14px;
 }
 .viewer figcaption span:nth-of-type(1) {
@@ -5410,4 +5410,85 @@ input.fm__path {
   .ct__fields dt {
     text-align: left;
   }
+}
+
+
+/* ==================================================================
+   KDE Plasma 6 / Breeze global polish layer
+   ================================================================== */
+.os-root {
+  --accent: var(--orange, #3daee9);
+}
+.os-root ::selection {
+  background: rgba(61, 174, 233, 0.35);
+  color: #eff0f1;
+}
+.os-root * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(189, 195, 199, 0.32) transparent;
+}
+.win {
+  border-radius: 10px !important;
+  border: 1px solid rgba(239, 240, 241, 0.14) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+}
+.win[data-active] {
+  border-color: color-mix(in srgb, var(--orange, #3daee9) 55%, rgba(239, 240, 241, 0.18)) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--orange, #3daee9) 28%, transparent),
+    0 24px 60px rgba(0, 0, 0, 0.56) !important;
+}
+.win > header,
+.win__bar {
+  background: var(--head) !important;
+  border-bottom: 1px solid var(--edge) !important;
+}
+.win[data-active] > header,
+.win[data-active] .win__bar {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--orange, #3daee9) 55%, transparent);
+}
+.panel {
+  background: rgba(35, 38, 41, 0.84) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  border-bottom: 1px solid rgba(239, 240, 241, 0.12) !important;
+  color: #eff0f1 !important;
+}
+.dock {
+  background: rgba(35, 38, 41, 0.82) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  border: 1px solid rgba(239, 240, 241, 0.14) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+}
+.dock [data-running]::after {
+  background: var(--orange, #3daee9) !important;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--orange, #3daee9) 65%, transparent) !important;
+}
+.dock [data-active] {
+  background: color-mix(in srgb, var(--orange, #3daee9) 18%, transparent) !important;
+  border-radius: 10px;
+}
+.deskmenu,
+.sys,
+.calendar,
+.toast,
+.switcher {
+  background: rgba(35, 38, 41, 0.92) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  border: 1px solid rgba(239, 240, 241, 0.14) !important;
+  color: #eff0f1 !important;
+}
+.btn--solid {
+  background: var(--solid, #3daee9) !important;
+  border-color: var(--solid, #3daee9) !important;
+  color: #ffffff !important;
+}
+.btn--solid:hover {
+  filter: brightness(1.08);
+}
+.desk .sign {
+  color: #eff0f1;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+.desk .sign b {
+  color: #ffffff;
 }
