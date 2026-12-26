@@ -12,7 +12,7 @@ Plain-text, LLM-friendly Markdown mirrors of every app and page inside Sugeeth J
 - [Experience](https://sugeeth.dev/llms/experience.md): Complete experience history (43 roles) and volunteering (5 entries).
 - [Projects](https://sugeeth.dev/llms/projects.md): 84 verified projects with descriptions, technologies, source URLs, and demos.
 - [Achievements](https://sugeeth.dev/llms/achievements.md): Honors & awards (6), test scores (8), and certifications (6).
-- [Blog](https://sugeeth.dev/llms/blog.md): All 6 blog articles in full Markdown.
+- [Blog](https://sugeeth.dev/llms/blog.md): All 7 blog articles in full Markdown.
 - [Stories](https://sugeeth.dev/llms/stories.md): All 8 personal stories in full Markdown.
 - [Docs](https://sugeeth.dev/llms/docs.md): All 16 technical documentation pages (Spring PDF Tools, Spring Lock, HSAG, Tips & Guides).
 - [LinkedIn Activity](https://sugeeth.dev/llms/linkedin-posts.md): All 40 LinkedIn posts & reposts verbatim.

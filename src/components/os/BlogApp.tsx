@@ -5,11 +5,18 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Copy,
   Newspaper,
+  Repeat2,
+  RotateCcw,
   Search,
   Sparkles,
+  X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -17,7 +24,8 @@ import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import rawPosts from "@/data/blog-posts.json";
-import { resolveOsTarget } from "@/lib/osLinks";
+import linkedinData from "@/data/linkedin.json";
+import { buildOsPath, resolveOsTarget } from "@/lib/osLinks";
 import { useOs } from "./context";
 import { RichLinkCard } from "./RichLinkCard";
 
@@ -32,10 +40,42 @@ type Post = {
   tags: string[];
   category: string;
   image?: string;
+  images?: string[];
+  mentions?: { name: string; url: string }[];
+  links?: { label: string; url: string }[];
+  impressions?: string;
+  repostOf?: { name: string; url: string; headline?: string; date?: string };
   content: string;
 };
 
-const posts = rawPosts as Post[];
+const linkedinPosts: Post[] = (linkedinData.posts as any[]).map((lp) => {
+  const cleanText: string = lp.text || lp.rawText || "";
+  const title: string = lp.title || (lp.type === "repost" ? `Repost · ${lp.author}` : cleanText.slice(0, 78));
+  const firstPara = cleanText.split("\n").find((l: string) => l.trim().length > 25 && !l.trim().startsWith("#")) ?? cleanText;
+  const words = cleanText.trim().split(/\s+/).filter(Boolean).length;
+  const imgs: string[] = Array.isArray(lp.images) ? lp.images : [];
+  const hashtags: string[] = Array.isArray(lp.hashtags) ? lp.hashtags : [];
+  return {
+    slug: `linkedin-${lp.index}`,
+    channel: "linkedin",
+    href: "https://www.linkedin.com/in/sugeethjsa/recent-activity/all/",
+    title,
+    date: lp.relativeDate || "LinkedIn",
+    description: firstPara.slice(0, 180) + (firstPara.length > 180 ? "…" : ""),
+    readingTime: `${Math.max(1, Math.ceil(words / 200))} min read`,
+    tags: ["linkedin", lp.type, ...hashtags],
+    category: "linkedin",
+    image: imgs[0],
+    images: imgs,
+    mentions: Array.isArray(lp.mentions) ? lp.mentions : [],
+    links: Array.isArray(lp.links) ? lp.links : [],
+    impressions: lp.impressions,
+    repostOf: lp.repostOf,
+    content: cleanText,
+  };
+});
+
+const posts: Post[] = [...(rawPosts as Post[]), ...linkedinPosts];
 
 function formatDate(d: string) {
   if (!d) return "";
@@ -242,25 +282,298 @@ function TagChips({
   );
 }
 
+/** Separate floating Preview-style window for zoomed image inspection with natural drag-to-pan. */
+function ImageLightbox({
+  images,
+  index,
+  title,
+  onIndex,
+  onClose,
+}: {
+  images: string[];
+  index: number;
+  title: string;
+  onIndex: (i: number) => void;
+  onClose: () => void;
+}) {
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const src = images[index];
+
+  useEffect(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, [index]);
+
+  const setZoomClamped = (next: number) => {
+    const z = Math.max(0.5, Math.min(4, +next.toFixed(2)));
+    setZoom(z);
+    if (z <= 1) setPan({ x: 0, y: 0 });
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowRight" && images.length > 1) onIndex((index + 1) % images.length);
+      else if (e.key === "ArrowLeft" && images.length > 1) onIndex((index - 1 + images.length) % images.length);
+      else if (e.key === "+" || e.key === "=") setZoomClamped(zoom + 0.35);
+      else if (e.key === "-") setZoomClamped(zoom - 0.35);
+      else if (e.key === "0") setZoomClamped(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [images.length, index, zoom, onClose, onIndex]);
+
+  return (
+    <div
+      className="pv-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Image preview: ${title}`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="pv-window">
+        <header className="pv-window__bar">
+          <div className="pv-window__title">
+            <strong>{title}</strong>
+            {images.length > 1 && <span>{index + 1} of {images.length}</span>}
+          </div>
+          <div className="pv-window__ctls">
+            <button type="button" aria-label="Zoom out" title="Zoom out (-)" onClick={() => setZoomClamped(zoom - 0.35)}>
+              <ZoomOut size={15} />
+            </button>
+            <input
+              type="range"
+              aria-label="Zoom level"
+              min={50}
+              max={400}
+              step={10}
+              value={Math.round(zoom * 100)}
+              onChange={(e) => setZoomClamped(Number(e.target.value) / 100)}
+            />
+            <span className="pv-window__pct">{Math.round(zoom * 100)}%</span>
+            <button type="button" aria-label="Zoom in" title="Zoom in (+)" onClick={() => setZoomClamped(zoom + 0.35)}>
+              <ZoomIn size={15} />
+            </button>
+            <button type="button" aria-label="Fit to window" title="Fit (0)" onClick={() => setZoomClamped(1)}>
+              <RotateCcw size={14} />
+            </button>
+            <button type="button" className="pv-window__close" aria-label="Close preview" title="Close (Esc)" onClick={onClose}>
+              <X size={16} />
+            </button>
+          </div>
+        </header>
+
+        <div
+          className="pv-window__stage"
+          data-zoomed={zoom > 1 || undefined}
+          onWheel={(e) => {
+            e.preventDefault();
+            setZoomClamped(zoom + (e.deltaY < 0 ? 0.2 : -0.2));
+          }}
+          onPointerDown={(e) => {
+            if (zoom <= 1 || e.button !== 0 || (e.target as HTMLElement).closest("button")) return;
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+            setDragging({ x: e.clientX, y: e.clientY, ox: pan.x, oy: pan.y });
+          }}
+          onPointerMove={(e) => {
+            if (!dragging) return;
+            setPan({ x: dragging.ox + (e.clientX - dragging.x), y: dragging.oy + (e.clientY - dragging.y) });
+          }}
+          onPointerUp={() => setDragging(null)}
+          onPointerCancel={() => setDragging(null)}
+        >
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="pv-window__nav pv-window__nav--prev"
+              aria-label="Previous image"
+              onClick={() => onIndex((index - 1 + images.length) % images.length)}
+            >
+              <ChevronLeft size={22} />
+            </button>
+          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={`${title} image ${index + 1}`}
+            style={{
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+              transition: dragging ? "none" : "transform 160ms ease",
+              cursor: zoom > 1 ? (dragging ? "grabbing" : "grab") : "zoom-in",
+            }}
+            onDoubleClick={() => setZoomClamped(zoom > 1 ? 1 : 2)}
+            draggable={false}
+          />
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="pv-window__nav pv-window__nav--next"
+              aria-label="Next image"
+              onClick={() => onIndex((index + 1) % images.length)}
+            >
+              <ChevronRight size={22} />
+            </button>
+          )}
+        </div>
+
+        {images.length > 1 && (
+          <div className="pv-window__strip" aria-label="Thumbnails">
+            {images.map((u, i) => (
+              <button
+                key={u}
+                type="button"
+                aria-current={i === index ? "true" : undefined}
+                onClick={() => onIndex(i)}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={u} alt={`Thumbnail ${i + 1}`} draggable={false} />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Interactive inline image gallery for multi-image posts. */
+function PostGallery({
+  images,
+  title,
+  onOpenPreview,
+}: {
+  images: string[];
+  title: string;
+  onOpenPreview: (index: number) => void;
+}) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    setActive(0);
+  }, [images]);
+
+  if (!images.length) return null;
+  if (images.length === 1) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="news__heroimg wa-zoomable"
+        src={images[0]}
+        alt=""
+        onClick={() => onOpenPreview(0)}
+      />
+    );
+  }
+
+  return (
+    <figure className="post-gallery" aria-label={`Image gallery for ${title}`}>
+      <div className="post-gallery__stage">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={images[active]}
+          alt={`${title} image ${active + 1} of ${images.length}`}
+          className="wa-zoomable"
+          onClick={() => onOpenPreview(active)}
+          draggable={false}
+        />
+        <button
+          type="button"
+          className="post-gallery__nav post-gallery__nav--prev"
+          aria-label="Previous photo"
+          onClick={() => setActive((a) => (a - 1 + images.length) % images.length)}
+        >
+          <ChevronLeft size={20} />
+        </button>
+        <button
+          type="button"
+          className="post-gallery__nav post-gallery__nav--next"
+          aria-label="Next photo"
+          onClick={() => setActive((a) => (a + 1) % images.length)}
+        >
+          <ChevronRight size={20} />
+        </button>
+        <span className="post-gallery__count">
+          {active + 1} / {images.length}
+        </span>
+      </div>
+      <div className="post-gallery__thumbs" role="tablist" aria-label="Select photo">
+        {images.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            onClick={() => setActive(i)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={`Photo ${i + 1}`} loading="lazy" draggable={false} />
+          </button>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
 /** Native OS News/Blog reader styled after Apple News / GNOME News. */
 export function BlogApp({
   initialChannel = "blog",
   initialSlug,
 }: {
-  initialChannel?: "all" | "blog" | "stories";
+  initialChannel?: "all" | "blog" | "stories" | "linkedin";
   initialSlug?: string;
 }) {
   const { open } = useOs();
-  const [channel, setChannel] = useState<"all" | "blog" | "stories">(initialChannel);
+  const parsedChannel: "all" | "blog" | "stories" | "linkedin" =
+    initialSlug === "channel:linkedin" || initialSlug?.startsWith("linkedin-")
+      ? "linkedin"
+      : initialSlug === "channel:stories"
+        ? "stories"
+        : initialSlug === "channel:blog"
+          ? "blog"
+          : initialChannel;
+  const parsedSlug = initialSlug && !initialSlug.startsWith("channel:") ? initialSlug : null;
+
+  const [channel, setChannel] = useState<"all" | "blog" | "stories" | "linkedin">(parsedChannel);
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug ?? null);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(parsedSlug);
   const [fontScale, setFontScale] = useState(1);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (initialSlug) setSelectedSlug(initialSlug);
+    if (!initialSlug) return;
+    if (initialSlug === "channel:linkedin") {
+      setChannel("linkedin");
+      setSelectedSlug(null);
+    } else if (initialSlug === "channel:stories") {
+      setChannel("stories");
+      setSelectedSlug(null);
+    } else if (initialSlug === "channel:blog") {
+      setChannel("blog");
+      setSelectedSlug(null);
+    } else {
+      if (initialSlug.startsWith("linkedin-")) setChannel("linkedin");
+      setSelectedSlug(initialSlug);
+    }
   }, [initialSlug]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const nextPath = selectedSlug
+      ? buildOsPath("blog", selectedSlug)
+      : channel === "linkedin"
+        ? "/linkedin"
+        : channel === "stories"
+          ? "/stories"
+          : "/blog";
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState(null, "", nextPath);
+    }
+  }, [selectedSlug, channel]);
 
   const handleInternalLink = (href: string) => {
     const target = resolveOsTarget(href);
@@ -281,6 +594,7 @@ export function BlogApp({
       all: posts.length,
       blog: posts.filter((p) => p.channel === "blog").length,
       stories: posts.filter((p) => p.channel === "stories").length,
+      linkedin: posts.filter((p) => p.channel === "linkedin").length,
     }),
     [],
   );
@@ -406,6 +720,19 @@ export function BlogApp({
             <span>Stories</span>
             <small>{counts.stories}</small>
           </button>
+          <button
+            type="button"
+            aria-current={channel === "linkedin" && !activeTag ? "true" : undefined}
+            onClick={() => {
+              setChannel("linkedin");
+              setActiveTag(null);
+              setSelectedSlug(null);
+            }}
+          >
+            <Sparkles size={14} />
+            <span>LinkedIn</span>
+            <small>{counts.linkedin}</small>
+          </button>
         </div>
 
         {tags.length > 0 && (
@@ -470,18 +797,117 @@ export function BlogApp({
                   <span className="news__time">
                     <Clock size={12} /> {activePost.readingTime}
                   </span>
+                  {activePost.impressions && (
+                    <>
+                      <span>·</span>
+                      <span>{activePost.impressions} impressions</span>
+                    </>
+                  )}
                 </div>
                 <h1>{activePost.title}</h1>
                 <p className="news__standfirst">{activePost.description}</p>
                 <TagChips tags={activePost.tags} onSelect={jumpToTag} />
               </header>
 
-              {activePost.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="news__heroimg" src={activePost.image} alt="" />
+              {activePost.repostOf ? (
+                <div className="li-repost">
+                  <div className="li-repost__badge">
+                    <Repeat2 size={14} /> Reposted from{" "}
+                    <a href={activePost.repostOf.url} target="_blank" rel="noreferrer" className="link">
+                      {activePost.repostOf.name}
+                    </a>
+                  </div>
+                  <div className="li-repost__head">
+                    <div className="li-repost__avatar" aria-hidden="true">
+                      {activePost.repostOf.name.trim().charAt(0).toUpperCase()}
+                    </div>
+                    <div className="li-repost__meta">
+                      <a href={activePost.repostOf.url} target="_blank" rel="noreferrer">
+                        {activePost.repostOf.name} <ArrowUpRight size={13} />
+                      </a>
+                      {activePost.repostOf.headline && <p>{activePost.repostOf.headline}</p>}
+                      {activePost.repostOf.date && <p>{activePost.repostOf.date} · LinkedIn</p>}
+                    </div>
+                  </div>
+                  <PostGallery
+                    images={activePost.images?.length ? activePost.images : activePost.image ? [activePost.image] : []}
+                    title={activePost.title}
+                    onOpenPreview={(idx) =>
+                      open(
+                        "preview",
+                        JSON.stringify({
+                          images: activePost.images?.length ? activePost.images : [activePost.image!],
+                          index: idx,
+                          title: activePost.title,
+                        }),
+                      )
+                    }
+                  />
+                  <ArticleBody content={activePost.content} onOpenInternal={handleInternalLink} />
+                </div>
+              ) : (
+                <>
+                  <PostGallery
+                    images={activePost.images?.length ? activePost.images : activePost.image ? [activePost.image] : []}
+                    title={activePost.title}
+                    onOpenPreview={(idx) =>
+                      open(
+                        "preview",
+                        JSON.stringify({
+                          images: activePost.images?.length ? activePost.images : [activePost.image!],
+                          index: idx,
+                          title: activePost.title,
+                        }),
+                      )
+                    }
+                  />
+                  <ArticleBody content={activePost.content} onOpenInternal={handleInternalLink} />
+                </>
               )}
 
-              <ArticleBody content={activePost.content} onOpenInternal={handleInternalLink} />
+              {activePost.links && activePost.links.length > 0 && (
+                <section style={{ marginTop: 22, paddingTop: 14, borderTop: "1px solid var(--edge)" }}>
+                  <h4 style={{ margin: "0 0 8px", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-2)" }}>
+                    Links
+                  </h4>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {activePost.links.map((lnk) => (
+                      <a
+                        key={lnk.url}
+                        href={lnk.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn"
+                        style={{ fontSize: 12.5, padding: "5px 10px" }}
+                      >
+                        {lnk.label} <ArrowUpRight size={12} />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {activePost.mentions && activePost.mentions.length > 0 && (
+                <section style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid var(--edge)" }}>
+                  <h4 style={{ margin: "0 0 8px", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-2)" }}>
+                    Mentioned
+                  </h4>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {activePost.mentions.map((m) => (
+                      <a
+                        key={m.url}
+                        href={m.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="news__chip"
+                        style={{ textDecoration: "none" }}
+                      >
+                        @{m.name}
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {nextPost && nextPost.slug !== activePost.slug && (
                 <footer className="news__next">
@@ -504,7 +930,9 @@ export function BlogApp({
                     ? "Top Stories"
                     : channel === "blog"
                       ? "Blog"
-                      : "Stories"}
+                      : channel === "stories"
+                        ? "Stories"
+                        : "LinkedIn Posts"}
               </h2>
               <span>
                 {filtered.length} article{filtered.length === 1 ? "" : "s"}

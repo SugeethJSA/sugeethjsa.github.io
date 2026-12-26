@@ -1,8 +1,10 @@
-import { getBlogPosts, getTags } from "@/lib/blog";
-import { BlogIndexClient } from "./blog-index-client";
+import { Desktop } from "@/components/os/Desktop";
+
+export const metadata = {
+  title: "News & Blog | Sugeeth Jayaraj S A",
+  description: "Articles, stories, and LinkedIn posts inside the OS News app.",
+};
 
 export default function BlogIndex() {
-  const posts = getBlogPosts();
-  const allTags = getTags();
-  return <BlogIndexClient posts={posts} allTags={allTags} />;
+  return <Desktop app="blog" />;
 }

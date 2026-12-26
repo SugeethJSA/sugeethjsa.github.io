@@ -1,11 +1,40 @@
 "use client";
 
-import { Minus, Square, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { apps } from "./apps";
 import { BAR, WORKSPACES, isSmall, workArea } from "./area";
 import { useOs, type AppId } from "./context";
 import { AppIcon } from "./icons";
+
+/** Authentic KDE Plasma 6 Breeze window control glyphs. */
+export function BreezeMinIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 6.5 8 10.5 12 6.5" />
+    </svg>
+  );
+}
+export function BreezeMaxIcon({ max }: { max?: boolean }) {
+  if (max) {
+    return (
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M8 3.5 12.5 8 8 12.5 3.5 8Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 9.5 8 5.5 12 9.5" />
+    </svg>
+  );
+}
+export function BreezeCloseIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+      <path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" />
+    </svg>
+  );
+}
 
 export type Rect = { x: number; y: number; w: number; h: number };
 /** `back` is the size to return to when a snapped window is pulled free; `to`
@@ -171,16 +200,19 @@ export function Window({ win, active, title, preview, away, onFocus, onChange, o
             ])
           }
           onPointerDown={drag} onDoubleClick={(e) => !(e.target as HTMLElement).closest("button") && onChange({ max: !win.max })}>
+          <span className="win__icon" aria-hidden="true">
+            <AppIcon id={win.app} size={18} />
+          </span>
           <h2>{title}</h2>
-          <div>
-            <button type="button" className="win__ctl win__ctl--min" aria-label={`Minimise ${title}`} onClick={onMinimise}>
-              <Minus size={14} />
+          <div className="win__ctls">
+            <button type="button" className="win__ctl breeze-ctl breeze-ctl--min" aria-label={`Minimise ${title}`} title="Minimise" onClick={onMinimise}>
+              <BreezeMinIcon />
             </button>
-            <button type="button" className="win__max win__ctl win__ctl--max" aria-label={`${win.max ? "Restore" : "Maximise"} ${title}`} onClick={() => onChange({ max: !win.max })}>
-              <Square size={10} strokeWidth={2.4} />
+            <button type="button" className="win__max win__ctl breeze-ctl breeze-ctl--max" aria-label={`${win.max ? "Restore" : "Maximise"} ${title}`} title={win.max ? "Restore" : "Maximise"} onClick={() => onChange({ max: !win.max })}>
+              <BreezeMaxIcon max={win.max} />
             </button>
-            <button type="button" className="win__ctl win__ctl--close" aria-label={`Close ${title}`} onClick={onClose}>
-              <X size={14} />
+            <button type="button" className="win__ctl breeze-ctl breeze-ctl--close" aria-label={`Close ${title}`} title="Close" onClick={onClose}>
+              <BreezeCloseIcon />
             </button>
           </div>
         </header>

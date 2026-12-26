@@ -1,10 +1,10 @@
 import { getAutohide, getDock } from "@/lib/settings";
 import type { Rect } from "./Window";
 
-/** Height of the top bar and thickness of the dock; os.css has the same numbers. */
-export const BAR = 32;
-export const DOCK = 86; /* matches --dock-b on the bottom */
-export const DOCK_LEFT = 84; /* matches --dock when the dock is on the left */
+/** Height of the top bar (0 on Fedora KDE Plasma) and thickness of the bottom panel; os.css has the same numbers. */
+export const BAR = 0;
+export const DOCK = 52; /* matches Fedora KDE Plasma bottom panel height */
+export const DOCK_LEFT = 64; /* matches --dock when the panel is on the left */
 export const WORKSPACES = 3;
 export const isSmall = () => window.innerWidth <= 720;
 

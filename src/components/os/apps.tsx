@@ -10,6 +10,8 @@ import { AchievementsApp } from "./AchievementsApp";
 import { BlogApp } from "./BlogApp";
 import { BrowserApp } from "./BrowserApp";
 import { DocsApp } from "./DocsApp";
+import { PersonalityApp } from "./PersonalityApp";
+import { PreviewApp } from "./PreviewApp";
 import { CalculatorApp } from "./CalculatorApp";
 import { useOs, type AppId } from "./context";
 import { Ext, ProjectsApp } from "./ProjectsApp";
@@ -48,6 +50,7 @@ function About() {
       <p><em>Sugeeth @ Work</em> — A fresher studying B.Tech Electronics and Computer Engineering at VIT Chennai, passionate about Artificial Intelligence, Hardware-Software Integration, Quantum Computing, IoT, and Robotics.</p>
       <div className="doc__links">
         <button type="button" className="btn btn--solid" onClick={() => open("projects")}>See my projects</button>
+        <button type="button" className="btn" onClick={() => open("blog", "my-story-and-linkedin-archive")}>Read my full story</button>
         <button type="button" className="btn" onClick={() => open("resume")}>Read my résumé</button>
         <button type="button" className="btn" onClick={() => open("contact")}>Get in touch</button>
       </div>
@@ -79,161 +82,21 @@ function About() {
         ))}
       </ol>
 
-      <h3>Why ECM?</h3>
-      <p>Why would one take such a wild course? Electronics and Computer Engineering seem like the best of none. On one hand, there's the exciting world of Electronics and Communications Engineering that I'm missing out. On the other, Computer Engineering has always been the most magnanimous choice for most of the Gen Z kids.</p>
-      <p>I took ECM (as it is called), because I was inspired by Dave Cutler, the architect of most of the world's underlying code for most popular operating systems, Windows NT being one of the broadly known ones.</p>
-      <p>The people around him were inspired by his innate understanding of the computer technology and the electronic circuitry that worked in tandem harmony to bring the computer to life. As one of the best engineers to have ever lived, he has left a legacy to be desired and followed. Thus I began my journey in life with the aim to create the world's next game-changing operating system, that would fundamentally change our perception of humanity.</p>
-
-      <h3>Schooling</h3>
-      <p>I grew up in the urban and rapidly developing areas of Chennai and its outskirts. I studied across multiple schools over the time of my life, including my elementary schooling in Woodbury Elementary, Minnesota, US as well as in Don Bosco School of Excellence, Chennai.</p>
-      <p>I finally finished both my secondary education and senior secondary education under the CBSE at the same school, after which I graduated with a 95.2% in the Boards. Currently, I am pursuing my B.Tech ECM over at VIT Chennai.</p>
-      <p>I am technically strong in Physics and very proficient in Computers. I am especially skilled in AI, thanks to the CBSE Intel AI collaboration.</p>
-
-      <h3>Technical Interests</h3>
-      <p>I was fascinated with Electronics and Computer Science from a very young age. I have explored the domain of Robotics with the help of the Vex Robotics Toolkit. At the same time, I love developing meaningful software applications for people to use.</p>
-      <p>I often love to participate in hackathons as they increase curiosity and spark innovation. My team and I built a project comparing RNNs against Quantum Reservoir Computing to forecast renewable energy, which bagged first place in the <strong>IBM Qiskit Hackathon</strong>.</p>
-
-      <h3>MBTI: ENFJ-T (The Protagonist)</h3>
-      <p>As an ENFJ-T (Extraverted, Intuitive, Feeling, Judging — Turbulent), I thrive on connecting with people, inspiring growth, and turning ideas into action. Protagonists are natural-born leaders who can rally teams around a shared vision — a trait I have exercised as Student Coordinator for V-Vortex 2026 and as a frequent speaker at Toastmasters.</p>
-      <p>The Turbulent aspect drives my continuous improvement mindset: I set high standards, learn voraciously from feedback, and am always looking for ways to level up — whether that is debugging a complex system, preparing a conference talk, or refining a shortcut on RoutineHub.</p>
-
-      <h3>Toastmasters &amp; Public Speaking</h3>
-      <p>I am an active member of Toastmasters, where I have honed my public speaking, evaluation, and leadership skills. I won <strong>Best Prepared Speaker</strong> at the Area Conclave competition, and regularly participate in club meetings to deliver speeches and take on leadership roles.</p>
-      <p>Through Toastmasters, I have learned to structure compelling narratives, think on my feet during Table Topics, and provide constructive evaluations — skills that translate directly into my technical presentations and team collaborations.</p>
-
-      <h3>Apple Shortcuts &amp; Me</h3>
-      <p>I create shortcuts for the Apple Shortcuts app as a hobby, for the love and fun of it. I publish my shortcuts on <a className="link" href="https://routinehub.co/user/Sugeeth" target="_blank" rel="noreferrer">RoutineHub</a>.</p>
-      <p><strong>Spring Series</strong> — These shortcuts are a set of everyday utilities that any person might need for their digital life. They give a much-needed fresh breath of air to any person's phone; making a person's life a bit easier or secure and giving them peace of mind; knowing that there exists a tool to cater to their needs.</p>
-      <ul>
-        <li><strong>Spring Lock</strong> — Shortcut to lock apps on iPhone using a proof-of-concept automation with CryptoKit encryption and 2FA. <button type="button" className="link" onClick={() => open("docs")}>View Docs</button></li>
-        <li><strong>Spring PDF Tools</strong> — Offline, on-device PDF manipulation utility for iPhones — split, merge, convert, and more. <button type="button" className="link" onClick={() => open("docs")}>View Docs</button></li>
-        <li><strong>Spring Updater</strong> — Planned successor to Ultimate Updater, designed for seamless update management across Spring shortcuts.</li>
-      </ul>
-
-      <h3>Other Mini-Projects</h3>
-      <ul>
-        <li><strong>AmazeSort</strong> — Sort through files and place them in directories using Rule-based and AI-based approaches.</li>
-        <li><strong>Web Scraper</strong> — Developed with 180DC VIT Chennai to extract social media links and metadata for AI processing.</li>
-        <li><strong>Smart Posture Sensor</strong> — Hardware project using gyroscopes to detect incorrect posture and alert the user.</li>
-      </ul>
-
-      <h3>Tools &amp; Skills</h3>
-      <ul>
-        <li><strong>Languages:</strong> Python, HTML, C, PowerShell</li>
-        <li><strong>Systems:</strong> Linux, macOS, Windows Administration</li>
-        <li><strong>Design:</strong> PowerPoint, WePik, Canva, iMovie (Video Editing)</li>
-        <li><strong>DevOps:</strong> Docker (used to deploy CTF challenges)</li>
-        <li><strong>Soft Skills:</strong> Leadership, Oratory, Event Coordination (V-Vortex 2026 Lead)</li>
-      </ul>
-
-      <h3>Engineering Mindset</h3>
-      <p>I approach problem-solving by breaking complex issues into smaller, manageable parts and testing solutions step by step. When troubleshooting, I rely on logical reasoning, careful observation, and learning from errors rather than avoiding them. Through projects and experiments, I have developed an engineering mindset focused on curiosity, precision, adaptability, and continuous improvement.</p>
-
-      <h3>Learning Beyond the Classroom</h3>
-      <p>I don't believe that a classroom can teach you everything. I have attended multiple computer-science workshops to enhance my knowledge:</p>
-      <ul>
-        <li><strong>Decode DSA 2.0</strong> by Abdul Bari - Discovering tricks behind Data Structures and Algorithms.</li>
-        <li><strong>Google Cloud Course Study Program</strong> - Learning about cloud infrastructure.</li>
-        <li><strong>Introduction to Azure AI</strong> - Deploying AI models using Azure tools.</li>
-      </ul>
-
-      <h3>Achievements</h3>
-      <p>I have won multiple accolades at the state, national, and international levels:</p>
-      <ul>
-        <li>International Rank 13 in the National Cyber Olympiad (99.69 percentile).</li>
-        <li>International Ranks 27 and 49 in Cyber and Informatics Olympiads.</li>
-        <li>1st place in the IBM Qiskit Hackathon during TechnoVIT 2025.</li>
-      </ul>
-
-      <h3>Career Goal</h3>
-      <p>My long-term career goal is to work at the intersection of quantum technology and operating system design, where foundational computing meets next-generation physics. I aim to leverage advances in quantum computing to architect operating systems that can efficiently manage hybrid classical—quantum resources, abstract complex hardware, and make quantum capabilities accessible, scalable, and reliable.</p>
-
-      <h3>LinkedIn Profile ({linkedin.profile.followers.toLocaleString("en")} followers · {linkedin.profile.connections} connections)</h3>
-      <p><strong>{linkedin.profile.name}</strong> ({linkedin.profile.pronouns}) — {linkedin.profile.headline}</p>
-      <p><strong>Location:</strong> {linkedin.profile.location} · <strong>Causes:</strong> {linkedin.profile.causes.join(" · ")}</p>
-
-      <h3>Education (All {linkedin.education.length})</h3>
-      <ul>
-        {linkedin.education.map((ed) => (
-          <li key={`${ed.school}-${ed.period}`}>
-            <strong>{ed.school}</strong> — {ed.degree} ({ed.period}){ed.grade ? ` · Grade: ${ed.grade}` : ""}
-            <p>{ed.description}</p>
-            {ed.activities && <p><em>Activities &amp; societies:</em> {ed.activities}</p>}
-          </li>
-        ))}
-      </ul>
-
-      <h3>Licenses &amp; Certifications ({linkedin.certifications.length})</h3>
-      <ul>
-        {linkedin.certifications.map((c) => (
-          <li key={c.title}>
-            <strong>{c.title}</strong> — {c.issuer} ({c.issued}){c.credentialId ? ` · ID: ${c.credentialId}` : ""}
-          </li>
-        ))}
-      </ul>
-
-      <h3>Honors &amp; Awards ({linkedin.honors.length})</h3>
-      <ul>
-        {linkedin.honors.map((h) => (
-          <li key={h.title}>
-            <strong>{h.title}</strong> — {h.issuer} ({h.date})
-            <p>{h.description}</p>
-          </li>
-        ))}
-      </ul>
-
-      <h3>Test Scores ({linkedin.testScores.length})</h3>
-      <ul>
-        {linkedin.testScores.map((t) => (
-          <li key={t.title}>
-            <strong>{t.title}</strong>: {t.score} ({t.date}) — {t.description}
-          </li>
-        ))}
-      </ul>
-
-      <h3>Volunteering ({linkedin.volunteering.length})</h3>
-      <ul>
-        {linkedin.volunteering.map((v) => (
-          <li key={`${v.org}-${v.role}`}>
-            <strong>{v.role}</strong> — {v.org} ({v.time}) · {v.cause}
-            {v.description && <p>{v.description}</p>}
-          </li>
-        ))}
-      </ul>
-
-      <h3>Organizations ({linkedin.organizations.length})</h3>
-      <ul>
-        {linkedin.organizations.map((o) => (
-          <li key={o.name}>
-            <strong>{o.name}</strong> — {o.role} ({o.time})
-          </li>
-        ))}
-      </ul>
-
-      <h3>Languages ({linkedin.languages.length})</h3>
-      <ul className="tags">
-        {linkedin.languages.map((l) => (
-          <li key={l.name}>{l.name} — {l.proficiency}</li>
-        ))}
-      </ul>
-
-      <h3>All LinkedIn Skills ({linkedin.skills.length})</h3>
-      <ul className="tags">
-        {linkedin.skills.map((s) => (
-          <li key={s}>{s}</li>
-        ))}
-      </ul>
-
-      <h3>All LinkedIn Activity &amp; Posts ({linkedin.posts.length})</h3>
-      <div>
-        {linkedin.posts.map((post) => (
-          <details key={post.index} style={{ marginBottom: 8, padding: "6px 10px", border: "1px solid var(--edge, #404040)", borderRadius: 6 }}>
-            <summary style={{ cursor: "pointer", fontWeight: 600 }}>
-              #{post.index} [{post.type.toUpperCase()}] {post.author} ({post.relativeDate})
-            </summary>
-            <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 12, marginTop: 8 }}>{post.rawText}</pre>
-          </details>
-        ))}
+      <h3>Explore more</h3>
+      <p>
+        I moved the long-form writeup—Why ECM, schooling, MBTI, Toastmasters, Apple Shortcuts, mindset, all{" "}
+        {linkedin.education.length} education records, {linkedin.skills.length} skills, and all{" "}
+        {linkedin.posts.length} LinkedIn posts—into the{" "}
+        <button type="button" className="link" onClick={() => open("blog", "my-story-and-linkedin-archive")}>
+          News app
+        </button>{" "}
+        so this window stays quick to scan.
+      </p>
+      <div className="doc__links">
+        <button type="button" className="btn" onClick={() => open("blog", "my-story-and-linkedin-archive")}>Full Story &amp; LinkedIn Archive</button>
+        <button type="button" className="btn" onClick={() => open("achievements")}>Trophy Case &amp; Awards</button>
+        <button type="button" className="btn" onClick={() => open("experience")}>Experience ({linkedin.experience.length})</button>
+        <button type="button" className="btn" onClick={() => open("docs")}>KWrite Docs</button>
       </div>
 
       <h3>Let's Connect</h3>
@@ -644,7 +507,7 @@ function AboutSite() {
       </p>
       <h3>Credits</h3>
       <ul>
-        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop is modelled on a macOS-style desktop with a KDE Plasma-style dock. It isn&apos;t made or endorsed by Canonical.</li>
+        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop is modeled 1:1 on Fedora KDE Plasma 6 (Breeze). It isn&apos;t made or endorsed by Fedora Project or KDE e.V.</li>
         <li>Built with Next.js, React and TypeScript.</li>
         <li>Set in Noto Sans/Mono. The app icons are from <a href="https://github.com/vinceliuice/WhiteSur-icon-theme" target="_blank" rel="noreferrer">WhiteSur</a>, an online icon theme (<a href="https://creativecommons.org/licenses/gpl-3.0" target="_blank" rel="noreferrer">GPL-3.0</a>). The small button icons are Lucide.</li>
       </ul>
@@ -692,7 +555,7 @@ function NotFound() {
 
 function PageApp({ src, title }: { src: string; title: string }) {
   return (
-    <div style={{height:'100%',display:'flex',flexDirection:'column',background:'var(--page,#242424)'}}>
+    <div style={{height:'100%',display:'flex',flexDirection:'column',background:'var(--page,#232629)'}}>
       <div style={{padding:'8px 12px',borderBottom:'1px solid var(--edge,#404040)',fontSize:12,color:'var(--text-2,#b8b8b8)',display:'flex',gap:8,alignItems:'center'}}>
         <span style={{fontWeight:600,color:'var(--text,#f2f2f2)'}}>{title}</span>
         <span style={{marginLeft:'auto'}}>{src}</span>
@@ -719,15 +582,17 @@ export const apps: Record<AppId, AppDef> = {
   monitor: { title: "System Monitor", size: [680, 560], View: MonitorApp },
   settings: { title: "Settings", size: [800, 660], View: SettingsApp },
   trash: { title: "Trash", size: [660, 380], View: TrashApp },
-  blog: { title: "Blog", size: [1080, 700], path: "/blog", View: ({ arg }) => <BlogApp initialChannel="blog" initialSlug={arg} /> },
+  blog: { title: "News", size: [1080, 700], path: "/blog", View: ({ arg }) => <BlogApp initialChannel="all" initialSlug={arg} /> },
   docs: { title: "Docs", size: [1120, 720], path: "/docs", View: ({ arg }) => <DocsApp initialPath={arg} /> },
-  stories: { title: "Stories", size: [1080, 700], path: "/stories", View: ({ arg }) => <BlogApp initialChannel="stories" initialSlug={arg} /> },
+  stories: { title: "News", size: [1080, 700], path: "/stories", View: ({ arg }) => <BlogApp initialChannel="stories" initialSlug={arg} /> },
+  personality: { title: "ENFJ-T Profile", size: [880, 640], path: "/personality", View: PersonalityApp },
+  preview: { title: "Preview", size: [960, 660], View: ({ arg }) => <PreviewApp arg={arg} /> },
   achievements: { title: "Achievements", size: [1080, 700], path: "/achievements", View: AchievementsApp },
   site: { title: "About Site", size: [700, 620], path: "/changelog", View: AboutSite },
   error: { title: "404", size: [500, 270], View: NotFound },
 };
 
-export const appIds = (Object.keys(apps) as AppId[]).filter((id) => id !== "error");
+export const appIds = (Object.keys(apps) as AppId[]).filter((id) => id !== "error" && id !== "stories" && id !== "preview");
 
 
 

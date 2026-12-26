@@ -1,21 +1,51 @@
 import { getBlogPosts } from "@/lib/blog";
 import { getStories } from "@/lib/stories";
 import { getDocs } from "@/lib/docs";
+import { demos } from "@/data/demos";
+import { initiatives } from "@/data/initiatives";
+import { projects } from "@/data/portfolio";
+import linkedinData from "@/data/linkedin.json";
 import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://sugeethjsa.com";
+  const baseUrl = "https://sugeeth.dev";
+  const now = new Date();
 
-  const staticPages = [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 1 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 },
-    { url: `${baseUrl}/projects`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 },
-    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
-    { url: `${baseUrl}/stories`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.6 },
-    { url: `${baseUrl}/docs`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
+  const staticPaths = [
+    "",
+    "/about",
+    "/experience",
+    "/resume",
+    "/achievements",
+    "/personality",
+    "/contact",
+    "/projects",
+    "/initiatives",
+    "/demos",
+    "/blog",
+    "/stories",
+    "/linkedin",
+    "/docs",
+    "/photos",
+    "/terminal",
+    "/settings",
+    "/monitor",
+    "/calculator",
+    "/editor",
+    "/games",
+    "/assistant",
+    "/activity",
+    "/changelog",
   ];
+
+  const staticPages = staticPaths.map((p) => ({
+    url: `${baseUrl}${p}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: p === "" ? 1 : p === "/projects" || p === "/initiatives" ? 0.9 : 0.7,
+  }));
 
   const blogPosts = getBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -35,8 +65,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/docs/${doc.slug}`,
     lastModified: new Date(doc.date),
     changeFrequency: "monthly" as const,
-    priority: 0.4,
+    priority: 0.5,
   }));
 
-  return [...staticPages, ...blogPosts, ...stories, ...docs];
+  const projectPages = projects.map((p) => ({
+    url: `${baseUrl}/work/${p.id}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const initiativePages = initiatives.map((i) => ({
+    url: `${baseUrl}/initiatives/${i.id}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const demoPages = demos.map((d) => ({
+    url: `${baseUrl}/demos/${d.id}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const linkedinPages = (linkedinData.posts as Array<{ index: number }>).map((p) => ({
+    url: `${baseUrl}/linkedin/${p.index}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [
+    ...staticPages,
+    ...projectPages,
+    ...initiativePages,
+    ...demoPages,
+    ...blogPosts,
+    ...stories,
+    ...linkedinPages,
+    ...docs,
+  ];
 }

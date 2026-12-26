@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { findDemo } from "@/data/demos";
+import { initiatives } from "@/data/initiatives";
 import { profile, projects } from "@/data/portfolio";
 import { getPhase, setPhase, subscribePhase, type Phase } from "@/lib/boot";
 import { appIds, apps } from "./apps";
@@ -15,8 +16,9 @@ import { LockScreen } from "./LockScreen";
 import { Menu } from "./Menu";
 import { Toast } from "./Notices";
 import { Overview } from "./Overview";
-import { Panel, type Popup } from "./Panel";
+import { type Popup } from "./Panel";
 import { nextWallpaper } from "@/lib/settings";
+import { buildOsPath, resolveOsTarget } from "@/lib/osLinks";
 import { Terminal } from "./Terminal";
 import { Wallpaper } from "./Wallpaper";
 import { Window, type Win } from "./Window";
@@ -35,17 +37,31 @@ const showing = (wins: Win[], ws: number) => wins.filter((w) => !w.min && w.ws =
 const topOf = (wins: Win[], ws: number) => showing(wins, ws).sort((a, b) => b.z - a.z)[0] as Win | undefined;
 
 function titleOf(w: Win) {
-  const project = w.app === "projects" && projects.find((p) => p.id === w.arg);
+  if (w.app === "projects") {
+    if (w.arg?.toLowerCase() === "initiatives") return "Initiatives";
+    if (w.arg?.startsWith("init:")) {
+      const init = initiatives.find((i) => i.id === w.arg!.slice(5));
+      if (init) return init.name;
+    }
+    const project = projects.find((p) => p.id === w.arg);
+    if (project) return project.title.split(" – ")[0];
+  }
   const demo = w.app === "browser" && findDemo(w.arg);
   if (demo) return `${demo.title} - Browser`;
-  return project ? project.title.split(" – ")[0] : apps[w.app].title;
+  if (w.app === "blog" && w.arg === "channel:linkedin") return "LinkedIn Posts";
+  if (w.app === "preview" && w.arg) {
+    try {
+      const p = JSON.parse(w.arg) as { title?: string };
+      if (p.title) return `Preview — ${p.title}`;
+    } catch {}
+    return "Preview";
+  }
+  return apps[w.app].title;
 }
 
 function pathOf(w: Win | undefined) {
   if (!w) return "/";
-  if (w.app === "projects" && w.arg) return `/work/${w.arg}`;
-  if (w.app === "browser" && findDemo(w.arg)) return `/demos/${w.arg}`;
-  return apps[w.app].path ?? "/";
+  return buildOsPath(w.app, w.arg);
 }
 
 /** Share the screen between every window that isn't minimised. */
@@ -105,7 +121,7 @@ function minimised(w: Win): Win {
 type Box = { x: number; y: number; w: number; h: number };
 
 /** Shortcuts on the desktop itself; phones show every app there instead. */
-const SHORTCUTS: AppId[] = ["projects", "browser", "resume", "about"];
+const SHORTCUTS: AppId[] = ["projects", "browser", "resume", "about", "personality"];
 
 /**
  * The whole site: boot log, text console, desktop, shutdown log. Which one is
@@ -130,11 +146,20 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
   const [searching, setSearching] = useState(false);
   const top = topOf(wins, ws);
   const path = pathOf(top);
-  const keepUrl = top?.app === "error";
+  const keepUrl = top?.app === "error" || top?.app === "preview";
 
   useEffect(() => {
     document.documentElement.setAttribute("data-ready", "");
-  }, []);
+    if (initial) {
+      if (initial.app === "error") {
+        const target = resolveOsTarget(window.location.pathname);
+        if (target && target.app !== "error") {
+          setDesk({ wins: openWin([], 0, target.app, target.arg), ws: 0 });
+        }
+      }
+      setPhase("desktop");
+    }
+  }, [initial]);
 
   // Keep the address shareable: it always names the window in front.
   useEffect(() => {
@@ -332,7 +357,6 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
           {profile.name}, {profile.role}
         </h1>
         <Wallpaper />
-        <Panel ws={ws} onWorkspace={goTo} notices={notices} onDismiss={dismiss} overview={!!overview} popup={popup} setPopup={setPopup} onActivities={() => (overview ? closeOverview() : openOverview(false))} />
         <main>
           <ul className="icons">
             {appIds.map((id) => (
@@ -343,7 +367,7 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
           </ul>
           <p className="sign">
             <b>{profile.name}</b>
-            {profile.role}
+            An enthusiast developer...
           </p>
           {overview && <Overview ws={ws} onWorkspace={goTo} showApps={overview.apps} onSearching={setSearching} onClose={closeOverview} />}
           {wins.map((w) => {
@@ -373,7 +397,14 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
         <Dock
           wins={wins}
           activeApp={overview ? undefined : top?.app}
+          activeWin={!overview && top ? { app: top.app, title: titleOf(top), max: top.max } : undefined}
           appsOpen={!!overview?.apps}
+          ws={ws}
+          onWorkspace={goTo}
+          notices={notices}
+          onDismiss={dismiss}
+          popup={popup}
+          setPopup={setPopup}
           onApps={() => (overview?.apps ? closeOverview() : openOverview(true))}
           onPick={(app) => {
             const running = !overview && app === top?.app;
@@ -381,6 +412,10 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
             if (running) minimise(app);
             else os.open(app);
           }}
+          onMinimise={top ? () => minimise(top.app) : undefined}
+          onToggleMax={top ? () => patch(top.app, { max: !top.max }) : undefined}
+          onClose={top ? () => os.close(top.app) : undefined}
+          onShowDesktop={showDesktop}
         />
         {band && <div className="band" style={{ left: band.x, top: band.y, width: band.w, height: band.h }} />}
         {toast && popup !== "calendar" && <Toast key={toast.id} notice={toast} onHide={hideToast} onClose={() => dismiss(toast.id)} />}
