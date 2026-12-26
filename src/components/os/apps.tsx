@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Copy, Download, Grid2x2, Send } from "lucide
 import { useEffect, useRef, useState } from "react";
 import { demos } from "@/data/demos";
 import { photos } from "@/data/media";
+import orgLogos from "@/data/org-logos.json";
 import { experience, journey, linkedin, profile, projects, skillClusters } from "@/data/portfolio";
 import { useGitHubActivity } from "@/hooks/useGitHubActivity";
 import { AchievementsApp } from "./AchievementsApp";
@@ -119,28 +120,68 @@ function About() {
 /** Roles gathered under the org they belong to, in the order they appear. */
 const clubs = Array.from(new Set(experience.map((e) => e.org))).map((org) => ({ org, roles: experience.filter((e) => e.org === org) }));
 
+const orgLogoMap = orgLogos as Record<string, string>;
+
+function orgInitials(name: string) {
+  return name
+    .split(/[\s\-–—]+/)
+    .filter((w) => w && !["the", "of", "and", "for"].includes(w.toLowerCase()))
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
 function Experience() {
   return (
-    <article className="doc">
-      {clubs.map(({ org, roles }) => (
-        <section key={org}>
-          <h2>{org}</h2>
-          <ol className="route">
-            {roles.map((e) => (
-              <li key={e.id}>
-                <span>{e.time}</span>
-                <b>{e.role}</b>
-                {e.notes.map((n) => (
-                  <p key={n}>{n}</p>
-                ))}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-      <section>
-        <h2>Education</h2>
-        <p>{profile.education}</p>
+    <article className="doc exp-doc">
+      {clubs.map(({ org, roles }) => {
+        const logo = orgLogoMap[org];
+        return (
+          <section key={org} className="exp-org">
+            <header className="exp-org__head">
+              {logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="exp-org__logo" src={logo} alt={`${org} logo`} width={42} height={42} loading="lazy" />
+              ) : (
+                <span className="exp-org__mono" aria-hidden="true">
+                  {orgInitials(org)}
+                </span>
+              )}
+              <div className="exp-org__meta">
+                <h2>{org}</h2>
+                <span>
+                  {roles.length} {roles.length === 1 ? "role" : "roles"}
+                  {roles[0]?.time ? ` · ${roles[0].time}` : ""}
+                </span>
+              </div>
+            </header>
+            <ol className="route">
+              {roles.map((e) => (
+                <li key={e.id}>
+                  <span>{e.time}</span>
+                  <b>{e.role}</b>
+                  {e.notes.map((n) => (
+                    <p key={n}>{n}</p>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
+      <section className="exp-org">
+        <header className="exp-org__head">
+          {orgLogoMap["VIT Chennai"] ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="exp-org__logo" src={orgLogoMap["VIT Chennai"]} alt="VIT Chennai logo" width={42} height={42} loading="lazy" />
+          ) : (
+            <span className="exp-org__mono" aria-hidden="true">VC</span>
+          )}
+          <div className="exp-org__meta">
+            <h2>Education</h2>
+            <span>{profile.education}</span>
+          </div>
+        </header>
       </section>
     </article>
   );
