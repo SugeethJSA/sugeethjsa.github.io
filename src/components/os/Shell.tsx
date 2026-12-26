@@ -161,10 +161,14 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
     }
   }, [initial]);
 
+  const prevTopApp = useRef<AppId | undefined>(undefined);
   // Keep the address shareable: it always names the window in front.
   useEffect(() => {
+    const wasPreview = prevTopApp.current === "preview";
+    prevTopApp.current = top?.app;
+    if (wasPreview && (top?.app === "blog" || top?.app === "stories" || top?.app === "docs")) return;
     if (!keepUrl && window.location.pathname !== path) window.history.replaceState(null, "", path);
-  }, [path, keepUrl]);
+  }, [path, keepUrl, top?.app]);
 
   const notify = useCallback<Os["notify"]>((app, title, body, opens) => {
     const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });

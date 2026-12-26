@@ -18,7 +18,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
@@ -167,7 +167,7 @@ function ArticleBody({ content, onOpenInternal }: { content: string; onOpenInter
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, rehypeSlug]}
         components={{
-          a({ href, children, ...props }) {
+          a({ href, children, node: _node, ...props }) {
             if (!href) return <a {...props}>{children}</a>;
             const target = resolveOsTarget(href);
             const isExternal = /^https?:\/\//.test(href) && !target;
@@ -188,7 +188,7 @@ function ArticleBody({ content, onOpenInternal }: { content: string; onOpenInter
               </a>
             );
           },
-          p({ children }) {
+          p({ children, node }) {
             const card = extractStandaloneLink(children);
             if (card) {
               return (
@@ -196,6 +196,10 @@ function ArticleBody({ content, onOpenInternal }: { content: string; onOpenInter
                   <RichLinkCard href={card.href} label={card.label} />
                 </div>
               );
+            }
+            const hasImg = Array.isArray(node?.children) && node.children.some((c) => "tagName" in c && c.tagName === "img");
+            if (hasImg) {
+              return <div className="news__imgblock">{children}</div>;
             }
             return <p>{children}</p>;
           },
@@ -210,7 +214,7 @@ function ArticleBody({ content, onOpenInternal }: { content: string; onOpenInter
             }
             return <li>{children}</li>;
           },
-          code({ className, children, ...props }) {
+          code({ className, children, node: _node, ...props }) {
             const isBlock = Boolean(className) || String(children).includes("\n");
             if (isBlock) {
               return <CodeBlock className={className}>{children}</CodeBlock>;
@@ -537,6 +541,7 @@ export function BlogApp({
           : initialChannel;
   const parsedSlug = initialSlug && !initialSlug.startsWith("channel:") ? initialSlug : null;
 
+  const mainRef = useRef<HTMLElement>(null);
   const [channel, setChannel] = useState<"all" | "blog" | "stories" | "linkedin">(parsedChannel);
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -562,14 +567,19 @@ export function BlogApp({
   }, [initialSlug]);
 
   useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [selectedSlug, channel, activeTag]);
+
+  useEffect(() => {
     if (typeof window === "undefined") return;
-    const nextPath = selectedSlug
-      ? buildOsPath("blog", selectedSlug)
+    const nextArg = selectedSlug
+      ? selectedSlug
       : channel === "linkedin"
-        ? "/linkedin"
+        ? "channel:linkedin"
         : channel === "stories"
-          ? "/stories"
-          : "/blog";
+          ? "channel:stories"
+          : "channel:blog";
+    const nextPath = buildOsPath("blog", nextArg);
     if (window.location.pathname !== nextPath) {
       window.history.replaceState(null, "", nextPath);
     }
@@ -758,7 +768,7 @@ export function BlogApp({
         )}
       </aside>
 
-      <main className="news__main">
+      <main className="news__main" ref={mainRef}>
         {activePost ? (
           <div className="news__reader">
             <div className="news__toolbar">
