@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { findDemo } from "@/data/demos";
+import { initiatives } from "@/data/initiatives";
 import { profile, projects } from "@/data/portfolio";
 import { getPhase, setPhase, subscribePhase, type Phase } from "@/lib/boot";
 import { appIds, apps } from "./apps";
@@ -17,6 +18,7 @@ import { Toast } from "./Notices";
 import { Overview } from "./Overview";
 import { type Popup } from "./Panel";
 import { nextWallpaper } from "@/lib/settings";
+import { buildOsPath, resolveOsTarget } from "@/lib/osLinks";
 import { Terminal } from "./Terminal";
 import { Wallpaper } from "./Wallpaper";
 import { Window, type Win } from "./Window";
@@ -35,9 +37,18 @@ const showing = (wins: Win[], ws: number) => wins.filter((w) => !w.min && w.ws =
 const topOf = (wins: Win[], ws: number) => showing(wins, ws).sort((a, b) => b.z - a.z)[0] as Win | undefined;
 
 function titleOf(w: Win) {
-  const project = w.app === "projects" && projects.find((p) => p.id === w.arg);
+  if (w.app === "projects") {
+    if (w.arg?.toLowerCase() === "initiatives") return "Initiatives";
+    if (w.arg?.startsWith("init:")) {
+      const init = initiatives.find((i) => i.id === w.arg!.slice(5));
+      if (init) return init.name;
+    }
+    const project = projects.find((p) => p.id === w.arg);
+    if (project) return project.title.split(" – ")[0];
+  }
   const demo = w.app === "browser" && findDemo(w.arg);
   if (demo) return `${demo.title} - Browser`;
+  if (w.app === "blog" && w.arg === "channel:linkedin") return "LinkedIn Posts";
   if (w.app === "preview" && w.arg) {
     try {
       const p = JSON.parse(w.arg) as { title?: string };
@@ -45,14 +56,12 @@ function titleOf(w: Win) {
     } catch {}
     return "Preview";
   }
-  return project ? project.title.split(" – ")[0] : apps[w.app].title;
+  return apps[w.app].title;
 }
 
 function pathOf(w: Win | undefined) {
   if (!w) return "/";
-  if (w.app === "projects" && w.arg) return `/work/${w.arg}`;
-  if (w.app === "browser" && findDemo(w.arg)) return `/demos/${w.arg}`;
-  return apps[w.app].path ?? "/";
+  return buildOsPath(w.app, w.arg);
 }
 
 /** Share the screen between every window that isn't minimised. */
@@ -141,7 +150,15 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
 
   useEffect(() => {
     document.documentElement.setAttribute("data-ready", "");
-    if (initial) setPhase("desktop");
+    if (initial) {
+      if (initial.app === "error") {
+        const target = resolveOsTarget(window.location.pathname);
+        if (target && target.app !== "error") {
+          setDesk({ wins: openWin([], 0, target.app, target.arg), ws: 0 });
+        }
+      }
+      setPhase("desktop");
+    }
   }, [initial]);
 
   // Keep the address shareable: it always names the window in front.

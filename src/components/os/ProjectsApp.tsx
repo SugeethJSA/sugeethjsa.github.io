@@ -32,6 +32,20 @@ const fileType = (p: Project) => FILE_TYPES.find(([tech]) => p.technologies.incl
 
 /** A place in the window's history: a folder's name, or "/" and a project id. */
 type Place = string;
+const placeOfArg = (arg?: string): Place => {
+  if (!arg) return HOME;
+  if (arg.toLowerCase() === "initiatives") return "Initiatives";
+  if (arg.startsWith("init:")) return arg;
+  if (arg.startsWith("folder:")) return arg.slice(7);
+  return `/${arg}`;
+};
+const argOfPlace = (place: Place): string => {
+  if (place === HOME) return "";
+  if (place === "Initiatives") return "initiatives";
+  if (place.startsWith("init:")) return place;
+  if (place.startsWith("/")) return place.slice(1);
+  return "";
+};
 const idOf = (place: Place) => (place.startsWith("/") ? place.slice(1) : "");
 
 const KIND_ICON: Record<InitiativeKind, LucideIcon> = {
@@ -59,7 +73,7 @@ function ColoredFolderIcon({ color, kind }: { color: string; kind: InitiativeKin
  * window, so it is in the URL. */
 export function ProjectsApp({ id = "" }: { id?: string }) {
   const { open, menu } = useOs();
-  const [{ trail, at }, setHistory] = useState({ trail: [id ? `/${id}` : HOME], at: 0 });
+  const [{ trail, at }, setHistory] = useState({ trail: [placeOfArg(id)], at: 0 });
   const [seen, setSeen] = useState(id);
   const [query, setQuery] = useState<string | null>(null);
   const [list, setList] = useState(false);
@@ -74,7 +88,8 @@ export function ProjectsApp({ id = "" }: { id?: string }) {
   // Opened from elsewhere: search, the terminal, another window.
   if (id !== seen) {
     setSeen(id);
-    if (id !== idOf(trail[at])) push(id ? `/${id}` : HOME);
+    const nextPlace = placeOfArg(id);
+    if (nextPlace !== trail[at]) push(nextPlace);
   }
 
   const place = trail[at];
@@ -92,8 +107,9 @@ export function ProjectsApp({ id = "" }: { id?: string }) {
         : place;
 
   const tell = (to: Place) => {
-    setSeen(idOf(to));
-    if (idOf(to) !== id) open("projects", idOf(to));
+    const nextArg = argOfPlace(to);
+    setSeen(nextArg);
+    if (nextArg !== id) open("projects", nextArg);
   };
   const go = (to: Place) => {
     if (to === place) return setQuery(null);

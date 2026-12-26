@@ -25,7 +25,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import rawPosts from "@/data/blog-posts.json";
 import linkedinData from "@/data/linkedin.json";
-import { resolveOsTarget } from "@/lib/osLinks";
+import { buildOsPath, resolveOsTarget } from "@/lib/osLinks";
 import { useOs } from "./context";
 import { RichLinkCard } from "./RichLinkCard";
 
@@ -527,16 +527,53 @@ export function BlogApp({
   initialSlug?: string;
 }) {
   const { open } = useOs();
-  const [channel, setChannel] = useState<"all" | "blog" | "stories" | "linkedin">(initialChannel);
+  const parsedChannel: "all" | "blog" | "stories" | "linkedin" =
+    initialSlug === "channel:linkedin" || initialSlug?.startsWith("linkedin-")
+      ? "linkedin"
+      : initialSlug === "channel:stories"
+        ? "stories"
+        : initialSlug === "channel:blog"
+          ? "blog"
+          : initialChannel;
+  const parsedSlug = initialSlug && !initialSlug.startsWith("channel:") ? initialSlug : null;
+
+  const [channel, setChannel] = useState<"all" | "blog" | "stories" | "linkedin">(parsedChannel);
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug ?? null);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(parsedSlug);
   const [fontScale, setFontScale] = useState(1);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (initialSlug) setSelectedSlug(initialSlug);
+    if (!initialSlug) return;
+    if (initialSlug === "channel:linkedin") {
+      setChannel("linkedin");
+      setSelectedSlug(null);
+    } else if (initialSlug === "channel:stories") {
+      setChannel("stories");
+      setSelectedSlug(null);
+    } else if (initialSlug === "channel:blog") {
+      setChannel("blog");
+      setSelectedSlug(null);
+    } else {
+      if (initialSlug.startsWith("linkedin-")) setChannel("linkedin");
+      setSelectedSlug(initialSlug);
+    }
   }, [initialSlug]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const nextPath = selectedSlug
+      ? buildOsPath("blog", selectedSlug)
+      : channel === "linkedin"
+        ? "/linkedin"
+        : channel === "stories"
+          ? "/stories"
+          : "/blog";
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState(null, "", nextPath);
+    }
+  }, [selectedSlug, channel]);
 
   const handleInternalLink = (href: string) => {
     const target = resolveOsTarget(href);
