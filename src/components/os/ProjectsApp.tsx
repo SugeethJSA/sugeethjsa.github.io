@@ -394,9 +394,13 @@ function moveFocus(e: React.KeyboardEvent<HTMLUListElement>) {
 
 export function FolderIcon({ emblem: Emblem }: { emblem?: LucideIcon }) {
   return (
-    <span className="fm__icon">
-      <AppIcon id="folder" size={96} />
-      {Emblem && <Emblem className="fm__emblem" />}
+    <span className="fm__icon" style={{ position: "relative", display: "grid", placeItems: "center" }}>
+      <svg width="86" height="72" viewBox="0 0 86 72" fill="none" aria-hidden="true" style={{ filter: "drop-shadow(0 2px 5px rgba(0,0,0,0.18))" }}>
+        <path d="M4 12a5 5 0 0 1 5-5h23l7 8h38a5 5 0 0 1 5 5v42a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V12Z" fill="#2980b9" />
+        <rect x="4" y="20" width="78" height="47" rx="5" fill="#3daee9" />
+        <path d="M4 25a5 5 0 0 1 5-5h68a5 5 0 0 1 5 5v1.5H4V25Z" fill="#ffffff" fillOpacity="0.18" />
+      </svg>
+      {Emblem && <Emblem className="fm__emblem" style={{ color: "rgba(11, 22, 34, 0.58)", top: "58%" }} />}
     </span>
   );
 }

@@ -6466,3 +6466,313 @@ input.fm__path {
   object-fit: cover;
   display: block;
 }
+
+
+/* ==================================================================
+   Fedora KDE Plasma 6 (Breeze) Unified App Design System
+   Authentic Dolphin Explorer, KWrite, System Settings, News & Breeze
+   controls across every app in the desktop.
+   ================================================================== */
+
+/* --- Breeze Controls: crisp 4px radius, 1px hairline, #3daee9 focus --- */
+.os-root .btn {
+  border-radius: 4px;
+  border: 1px solid var(--edge-2);
+  background: var(--page-2);
+  color: var(--text);
+  font-weight: 500;
+  transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+.os-root .btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--orange, #3daee9) 14%, var(--page-2));
+  border-color: var(--orange, #3daee9);
+}
+.os-root .btn--solid {
+  background: var(--orange, #3daee9);
+  border-color: color-mix(in srgb, var(--orange, #3daee9) 80%, #000);
+  color: #ffffff;
+}
+.os-root .btn--solid:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--orange, #3daee9) 90%, #fff);
+  border-color: var(--orange, #3daee9);
+}
+.os-root .btn--quiet {
+  border-color: transparent;
+  background: transparent;
+}
+.os-root .btn--quiet:hover:not(:disabled) {
+  background: rgba(61, 174, 233, 0.14);
+  border-color: rgba(61, 174, 233, 0.35);
+}
+
+/* --- Breeze Inputs & Search Bars --- */
+.os-root input[type="text"],
+.os-root input[type="search"],
+.os-root input[type="email"],
+.os-root textarea,
+.os-root select {
+  border-radius: 4px;
+  border: 1px solid var(--edge-2);
+  background: var(--field);
+  color: var(--text);
+}
+.os-root input[type="text"]:focus,
+.os-root input[type="search"]:focus,
+.os-root input[type="email"]:focus,
+.os-root textarea:focus,
+.os-root select:focus {
+  outline: none;
+  border-color: var(--orange, #3daee9);
+  box-shadow: 0 0 0 1px rgba(61, 174, 233, 0.32);
+}
+
+/* --- KDE Dolphin File Manager (.fm) --- */
+.fm {
+  grid-template: auto minmax(0, 1fr) / 212px minmax(0, 1fr);
+  background: var(--page);
+  color: var(--text);
+}
+.fm__bar {
+  height: 44px;
+  padding: 0 8px;
+  gap: 3px;
+  background: var(--head);
+  border-bottom: 1px solid var(--edge);
+}
+.fm__bar > button {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  color: var(--text);
+}
+.fm__bar > button:hover:enabled {
+  background: rgba(61, 174, 233, 0.14);
+  border-color: rgba(61, 174, 233, 0.45);
+}
+.fm__bar > button[aria-pressed="true"] {
+  background: rgba(61, 174, 233, 0.22);
+  border-color: var(--orange, #3daee9);
+}
+
+/* Authentic Dolphin editable breadcrumb URL bar */
+.fm__path {
+  height: 30px;
+  margin: 0 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--field);
+  border: 1px solid var(--edge-2);
+  font-size: 13px;
+}
+.fm__path:focus-within,
+input.fm__path:focus {
+  border-color: var(--orange, #3daee9);
+  box-shadow: 0 0 0 1px rgba(61, 174, 233, 0.32);
+}
+.fm__path button,
+.fm__path b {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 22px;
+}
+.fm__path button:not(:last-child) {
+  margin-right: 12px;
+}
+.fm__path button:not(:last-child)::after {
+  content: "›";
+  right: -9px;
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.55;
+}
+.fm__path button:hover {
+  background: rgba(61, 174, 233, 0.14);
+  color: var(--text);
+}
+.fm__path > :last-child {
+  font-weight: 600;
+}
+
+/* Authentic Dolphin Places sidebar */
+.fm__side {
+  padding: 8px 6px;
+  background: var(--page-2);
+  border-right: 1px solid var(--edge);
+}
+.fm__side button {
+  min-height: 32px;
+  padding: 0 9px;
+  gap: 9px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.fm__side button:hover {
+  background: rgba(61, 174, 233, 0.12);
+}
+.fm__side [aria-current] {
+  background: rgba(61, 174, 233, 0.2);
+  box-shadow: inset 2px 0 0 var(--orange, #3daee9);
+  color: var(--text) !important;
+  font-weight: 600;
+}
+.fm__side [aria-current] svg {
+  color: var(--orange, #3daee9);
+}
+
+/* Dolphin Icon & Details View */
+.fm__main {
+  background: var(--page);
+}
+.fm__grid {
+  gap: 6px;
+  padding: 14px;
+}
+.fm__grid li > * {
+  border-radius: 4px;
+  border: 1px solid transparent;
+  padding: 8px 6px;
+  transition: background 90ms ease, border-color 90ms ease;
+}
+.fm__grid li > :hover,
+.fm__list li > :hover {
+  background: rgba(61, 174, 233, 0.12);
+  border-color: rgba(61, 174, 233, 0.42);
+}
+.fm__grid li > :focus-visible,
+.fm__list li > :focus-visible {
+  outline: none;
+  background: rgba(61, 174, 233, 0.2);
+  border-color: var(--orange, #3daee9);
+}
+.fm__icon img[data-shot] {
+  border-radius: 4px;
+  border: 1px solid var(--edge);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.fm__icon i {
+  background: var(--orange, #3daee9);
+  border-color: var(--page);
+}
+.fm__grid b {
+  font-size: 13px;
+  font-weight: 500;
+}
+.fm__cols {
+  background: var(--head);
+  border-bottom: 1px solid var(--edge);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.fm__list li > * {
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 13px;
+}
+.fm__list li:nth-child(even) > * {
+  background: color-mix(in srgb, var(--page-2) 45%, transparent);
+}
+.fm__status {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  align-self: stretch;
+  width: 100%;
+  margin: auto 0 0;
+  padding: 5px 12px;
+  min-height: 26px;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--head);
+  box-shadow: none;
+  color: var(--text-2);
+  font-size: 12px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Unified KDE Breeze sidebars & toolbars across News, KWrite, Settings --- */
+.news__side,
+.kw__side {
+  background: var(--page-2);
+  border-right: 1px solid var(--edge);
+}
+.news__side button,
+.kw__side button {
+  border-radius: 4px;
+}
+.news__side button:hover,
+.kw__side button:hover {
+  background: rgba(61, 174, 233, 0.12);
+}
+.news__side button[aria-current="true"],
+.kw__side button[aria-current="true"] {
+  background: rgba(61, 174, 233, 0.2);
+  box-shadow: inset 2px 0 0 var(--orange, #3daee9);
+  color: var(--text);
+  font-weight: 600;
+}
+.news__toolbar,
+.kw__bar,
+.pdf__bar,
+.mail__bar {
+  background: var(--head);
+  border-bottom: 1px solid var(--edge);
+}
+.news__card,
+.news__lead,
+.rlc,
+.li-repost {
+  border-radius: 6px;
+  border-color: var(--edge);
+}
+.news__card:hover,
+.news__lead:hover {
+  border-color: rgba(61, 174, 233, 0.55);
+}
+.news__chip {
+  border-radius: 4px;
+}
+.news__pill {
+  border-radius: 4px;
+}
+
+/* --- About Me header card: clean Breeze surface (no loud un-KDE orange gradient) --- */
+.doc .badge {
+  background: var(--page-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.doc .badge h2,
+.doc .badge p {
+  color: var(--text) !important;
+}
+.doc .badge p + p {
+  color: var(--text-2) !important;
+}
+.doc .badge img {
+  border-radius: 6px !important;
+  border: 1px solid var(--edge) !important;
+}
+
+/* --- Settings & System Monitor: crisp Breeze tiles --- */
+.prefs__group,
+.prefs__card {
+  border-radius: 6px;
+  border-color: var(--edge);
+}
+.os-root .tags li {
+  border-radius: 4px;
+  border: 1px solid var(--edge);
+  background: var(--page-2);
+  color: var(--text);
+}
