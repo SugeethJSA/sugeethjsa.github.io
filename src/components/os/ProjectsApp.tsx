@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, Brain, ChartColumn, Files, Folder, Gamepad2, House, Layers, LayoutGrid, List, Play, Search, SquareTerminal, Star, Trash2, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Brain, Building2, Calendar, Files, Folder, House, Layers, LayoutGrid, List, Play, Search, SquareTerminal, Star, Trash2, Users, X, type LucideIcon } from "lucide-react";
 import { useState } from "react";
+import { initiativeKinds, initiatives, type Initiative, type InitiativeKind } from "@/data/initiatives";
 import { projectCategories, projects, type Project, type ProjectCategory } from "@/data/portfolio";
 import { useOs } from "./context";
 import { AppIcon } from "./icons";
@@ -33,7 +34,28 @@ const fileType = (p: Project) => FILE_TYPES.find(([tech]) => p.technologies.incl
 type Place = string;
 const idOf = (place: Place) => (place.startsWith("/") ? place.slice(1) : "");
 
-/** A file manager inspired by KDE Dolphin / macOS Finder. The open project's id comes from the
+const KIND_ICON: Record<InitiativeKind, LucideIcon> = {
+  organisation: Building2,
+  community: Users,
+  event: Calendar,
+};
+
+/** Breeze-style colored folder SVG for Initiatives (Organisation / Community / Event). */
+function ColoredFolderIcon({ color, kind }: { color: string; kind: InitiativeKind }) {
+  const Icon = KIND_ICON[kind];
+  return (
+    <span className="fm__icon" style={{ position: "relative", display: "grid", placeItems: "center" }}>
+      <svg width="86" height="72" viewBox="0 0 86 72" fill="none" aria-hidden="true" style={{ filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.22))" }}>
+        <path d="M4 12a6 6 0 0 1 6-6h22l7 8h37a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V12Z" fill={color} fillOpacity="0.72" />
+        <rect x="4" y="20" width="78" height="48" rx="6" fill={color} />
+        <path d="M4 26a6 6 0 0 1 6-6h66a6 6 0 0 1 6 6v2H4v-2Z" fill="#ffffff" fillOpacity="0.16" />
+      </svg>
+      <Icon size={26} color="#ffffff" strokeWidth={1.8} style={{ position: "absolute", top: "55%", left: "50%", transform: "translate(-50%, -50%)", opacity: 0.92 }} />
+    </span>
+  );
+}
+
+/** A file manager inspired by KDE Dolphin. The open project's id comes from the
  * window, so it is in the URL. */
 export function ProjectsApp({ id = "" }: { id?: string }) {
   const { open, menu } = useOs();
@@ -42,6 +64,7 @@ export function ProjectsApp({ id = "" }: { id?: string }) {
   const [query, setQuery] = useState<string | null>(null);
   const [list, setList] = useState(false);
   const [hint, setHint] = useState<Project | null>(null);
+  const [initFilter, setInitFilter] = useState<"all" | InitiativeKind>("all");
 
   const push = (to: Place) => {
     setHistory({ trail: [...trail.slice(0, at + 1), to], at: at + 1 });
@@ -55,10 +78,18 @@ export function ProjectsApp({ id = "" }: { id?: string }) {
   }
 
   const place = trail[at];
+  const initId = place.startsWith("init:") ? place.slice(5) : "";
+  const activeInit: Initiative | undefined = initId ? initiatives.find((x) => x.id === initId) : undefined;
   const project = projects.find((p) => p.id === idOf(place));
   // A project sits in the folder it was opened from, or else its category.
   const from = trail.slice(0, at).findLast((p) => !p.startsWith("/"));
-  const folder = project ? (from && from !== HOME ? from : project.category) : place.startsWith("/") ? HOME : place;
+  const folder = activeInit
+    ? "Initiatives"
+    : project
+      ? (from && from !== HOME ? (from.startsWith("init:") ? "Initiatives" : from) : project.category)
+      : place.startsWith("/")
+        ? HOME
+        : place;
 
   const tell = (to: Place) => {
     setSeen(idOf(to));
@@ -77,10 +108,20 @@ export function ProjectsApp({ id = "" }: { id?: string }) {
   };
 
   const q = plain(query ?? "");
-  const files = q ? projects.filter((p) => plain(`${p.title} ${p.signal} ${p.category} ${p.technologies.join(" ")}`).includes(q)) : inFolder(folder);
+  const inInitiativesRoot = folder === "Initiatives" && !activeInit && !project && !q;
+  const visibleInitiatives = inInitiativesRoot
+    ? initiatives.filter((x) => initFilter === "all" || x.kind === initFilter)
+    : [];
+  const files = q
+    ? projects.filter((p) => plain(`${p.title} ${p.signal} ${p.category} ${p.technologies.join(" ")}`).includes(q))
+    : activeInit
+      ? projects.filter((p) => (activeInit.projectIds ?? []).includes(p.id))
+      : inInitiativesRoot
+        ? []
+        : inFolder(folder);
   const folders = folder === HOME && !q ? projectCategories : [];
   const browsing = !project || !!q;
-  const count = folders.length + files.length;
+  const count = folders.length + visibleInitiatives.length + files.length;
 
   const sideItem = (name: string, Icon: LucideIcon) => (
     <button key={name} type="button" aria-current={folder === name && !q ? "true" : undefined} onClick={() => go(name)}>
@@ -105,6 +146,11 @@ export function ProjectsApp({ id = "" }: { id?: string }) {
             {folder !== HOME && (
               <button type="button" onClick={() => go(folder)}>
                 {folder}
+              </button>
+            )}
+            {activeInit && (
+              <button type="button" onClick={() => go(`init:${activeInit.id}`)}>
+                {activeInit.name}
               </button>
             )}
             {project && <b>{title(project)}</b>}
@@ -154,16 +200,121 @@ export function ProjectsApp({ id = "" }: { id?: string }) {
                 <span>Made with</span>
               </div>
             )}
+            {inInitiativesRoot && (
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 14 }}>
+                {(["all", "organisation", "community", "event"] as const).map((k) => {
+                  const active = initFilter === k;
+                  const meta = k === "all" ? null : initiativeKinds[k];
+                  const cnt = k === "all" ? initiatives.length : initiatives.filter((x) => x.kind === k).length;
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      className="btn"
+                      onClick={() => setInitFilter(k)}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                        fontSize: 12.5,
+                        padding: "5px 11px",
+                        borderColor: active && meta ? meta.color : undefined,
+                        background: active ? (meta ? meta.bg : "var(--hover)") : undefined,
+                        color: active && meta ? meta.color : undefined,
+                        fontWeight: active ? 600 : 500,
+                      }}
+                    >
+                      {meta && (
+                        <span
+                          aria-hidden="true"
+                          style={{ width: 9, height: 9, borderRadius: "50%", background: meta.color, display: "inline-block" }}
+                        />
+                      )}
+                      {meta ? meta.plural : "All"} ({cnt})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {activeInit && (
+              <article className="doc" style={{ marginBottom: 20, paddingBottom: 18, borderBottom: "1px solid var(--edge)" }}>
+                <div style={{ marginBottom: 8 }}>
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "3px 10px",
+                      borderRadius: 999,
+                      fontSize: 12,
+                      fontWeight: 600,
+                      color: initiativeKinds[activeInit.kind].color,
+                      background: initiativeKinds[activeInit.kind].bg,
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{ width: 7, height: 7, borderRadius: "50%", background: initiativeKinds[activeInit.kind].color }}
+                    />
+                    {initiativeKinds[activeInit.kind].label}
+                  </span>
+                </div>
+                <h2>{activeInit.name}</h2>
+                <p className="doc__lead">
+                  {activeInit.role} · {activeInit.period}
+                </p>
+                <p>{activeInit.summary}</p>
+                {(activeInit.links?.length || activeInit.postSlugs?.length) && (
+                  <div className="doc__links">
+                    {activeInit.links?.map((l) => (
+                      <Ext key={l.href} href={l.href}>
+                        {l.label}
+                      </Ext>
+                    ))}
+                    {activeInit.postSlugs?.map((slug, idx) => (
+                      <button key={slug} type="button" className="btn" onClick={() => open("blog", slug)}>
+                        LinkedIn post {activeInit.postSlugs!.length > 1 ? idx + 1 : ""}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <h3>Timeline</h3>
+                <ol className="route">
+                  {activeInit.timeline.map((step) => (
+                    <li key={`${step.year}-${step.label}`}>
+                      <span>{step.year}</span>
+                      <b>{step.label}</b>
+                      <p>{step.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+                {files.length > 0 && <h3>Projects &amp; products ({files.length})</h3>}
+              </article>
+            )}
             <ul className={list ? "fm__list" : "fm__grid"} onKeyDown={moveFocus} onPointerLeave={() => setHint(null)}>
               {folders.map((c) => (
                 <li key={c}>
                   <button type="button" onClick={() => go(c)}>
                     <FolderIcon emblem={EMBLEM[c]} />
                     <b>{c}</b>
-                    {list && <span>{inFolder(c).length} projects</span>}
+                    {list && <span>{c === "Initiatives" ? `${initiatives.length} folders` : `${inFolder(c).length} projects`}</span>}
                   </button>
                 </li>
               ))}
+              {visibleInitiatives.map((init) => {
+                const meta = initiativeKinds[init.kind];
+                const projCount = (init.projectIds ?? []).length;
+                return (
+                  <li key={init.id}>
+                    <button type="button" onClick={() => go(`init:${init.id}`)} title={`${meta.label} · ${init.role}`}>
+                      <ColoredFolderIcon color={meta.color} kind={init.kind} />
+                      <b>{init.name}</b>
+                      {list && <span>{meta.label} · {init.period}</span>}
+                      {list && <span>{projCount > 0 ? `${projCount} projects` : init.role}</span>}
+                    </button>
+                  </li>
+                );
+              })}
               {files.map((p) => (
                 <li key={p.id}>
                   <a

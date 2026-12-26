@@ -17,7 +17,7 @@ const everySecond = (cb: () => void) => {
 /** The current minute, or null on the server, where there is no "now". */
 export const useMinute = () => useSyncExternalStore(everySecond, () => Math.floor(Date.now() / 60_000), () => null);
 
-const onlineChange = (cb: () => void) => {
+export const onlineChange = (cb: () => void) => {
   window.addEventListener("online", cb);
   window.addEventListener("offline", cb);
   return () => {
@@ -28,7 +28,7 @@ const onlineChange = (cb: () => void) => {
 
 type Battery = EventTarget & { level: number; charging: boolean };
 /** The visitor's own battery, in browsers that tell. */
-function useBattery() {
+export function useBattery() {
   const [now, setNow] = useState<{ level: number; charging: boolean } | null>(null);
   useEffect(() => {
     let battery: Battery | undefined;
@@ -106,7 +106,7 @@ const fullscreenChange = (cb: () => void) => {
   return () => document.removeEventListener("fullscreenchange", cb);
 };
 
-function SystemMenu({ onDone }: { onDone: () => void }) {
+export function SystemMenu({ onDone }: { onDone: () => void }) {
   const os = useOs();
   const dark = useWindows() === "dark";
   const night = useNight();
@@ -158,15 +158,25 @@ function SystemMenu({ onDone }: { onDone: () => void }) {
   );
 }
 
-function Clock({ open, onToggle, notices, onDismiss }: { open: boolean; onToggle: () => void; notices: Notice[]; onDismiss: (id?: number) => void }) {
+export function Clock({ open, onToggle, notices, onDismiss, stacked }: { open: boolean; onToggle: () => void; notices: Notice[]; onDismiss: (id?: number) => void; stacked?: boolean }) {
   const minute = useMinute();
   if (minute === null) return <span className="panel__clock" />;
   const now = new Date(minute * 60_000);
   const time = (timeZone?: string) => now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone });
+  const dayShort = now.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   return (
     <>
-      <button type="button" className="panel__btn panel__clock" aria-expanded={open} aria-label={`${time()}, open calendar`} onClick={onToggle}>
-        <span className="panel__day">{now.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span> {time()}
+      <button type="button" className={stacked ? "plasma-clock" : "panel__btn panel__clock"} aria-expanded={open} aria-label={`${time()}, open calendar`} onClick={onToggle}>
+        {stacked ? (
+          <>
+            <span className="plasma-clock__time">{time()}</span>
+            <span className="plasma-clock__date">{dayShort}</span>
+          </>
+        ) : (
+          <>
+            <span className="panel__day">{dayShort}</span> {time()}
+          </>
+        )}
         {notices.length > 0 && <i title="You have notifications" />}
       </button>
       {open && (

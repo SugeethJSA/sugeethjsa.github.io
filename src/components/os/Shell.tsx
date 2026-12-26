@@ -15,7 +15,7 @@ import { LockScreen } from "./LockScreen";
 import { Menu } from "./Menu";
 import { Toast } from "./Notices";
 import { Overview } from "./Overview";
-import { Panel, type Popup } from "./Panel";
+import { type Popup } from "./Panel";
 import { nextWallpaper } from "@/lib/settings";
 import { Terminal } from "./Terminal";
 import { Wallpaper } from "./Wallpaper";
@@ -38,6 +38,13 @@ function titleOf(w: Win) {
   const project = w.app === "projects" && projects.find((p) => p.id === w.arg);
   const demo = w.app === "browser" && findDemo(w.arg);
   if (demo) return `${demo.title} - Browser`;
+  if (w.app === "preview" && w.arg) {
+    try {
+      const p = JSON.parse(w.arg) as { title?: string };
+      if (p.title) return `Preview — ${p.title}`;
+    } catch {}
+    return "Preview";
+  }
   return project ? project.title.split(" – ")[0] : apps[w.app].title;
 }
 
@@ -130,7 +137,7 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
   const [searching, setSearching] = useState(false);
   const top = topOf(wins, ws);
   const path = pathOf(top);
-  const keepUrl = top?.app === "error";
+  const keepUrl = top?.app === "error" || top?.app === "preview";
 
   useEffect(() => {
     document.documentElement.setAttribute("data-ready", "");
@@ -333,7 +340,6 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
           {profile.name}, {profile.role}
         </h1>
         <Wallpaper />
-        <Panel ws={ws} onWorkspace={goTo} notices={notices} onDismiss={dismiss} overview={!!overview} popup={popup} setPopup={setPopup} onActivities={() => (overview ? closeOverview() : openOverview(false))} />
         <main>
           <ul className="icons">
             {appIds.map((id) => (
@@ -374,7 +380,14 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
         <Dock
           wins={wins}
           activeApp={overview ? undefined : top?.app}
+          activeWin={!overview && top ? { app: top.app, title: titleOf(top), max: top.max } : undefined}
           appsOpen={!!overview?.apps}
+          ws={ws}
+          onWorkspace={goTo}
+          notices={notices}
+          onDismiss={dismiss}
+          popup={popup}
+          setPopup={setPopup}
           onApps={() => (overview?.apps ? closeOverview() : openOverview(true))}
           onPick={(app) => {
             const running = !overview && app === top?.app;
@@ -382,6 +395,10 @@ export function Shell({ info, initial }: { info: SiteInfo; initial?: { app: AppI
             if (running) minimise(app);
             else os.open(app);
           }}
+          onMinimise={top ? () => minimise(top.app) : undefined}
+          onToggleMax={top ? () => patch(top.app, { max: !top.max }) : undefined}
+          onClose={top ? () => os.close(top.app) : undefined}
+          onShowDesktop={showDesktop}
         />
         {band && <div className="band" style={{ left: band.x, top: band.y, width: band.w, height: band.h }} />}
         {toast && popup !== "calendar" && <Toast key={toast.id} notice={toast} onHide={hideToast} onClose={() => dismiss(toast.id)} />}

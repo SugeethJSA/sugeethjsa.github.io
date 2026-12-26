@@ -11,6 +11,7 @@ import { BlogApp } from "./BlogApp";
 import { BrowserApp } from "./BrowserApp";
 import { DocsApp } from "./DocsApp";
 import { PersonalityApp } from "./PersonalityApp";
+import { PreviewApp } from "./PreviewApp";
 import { CalculatorApp } from "./CalculatorApp";
 import { useOs, type AppId } from "./context";
 import { Ext, ProjectsApp } from "./ProjectsApp";
@@ -506,7 +507,7 @@ function AboutSite() {
       </p>
       <h3>Credits</h3>
       <ul>
-        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop follows the KDE Plasma 6 Breeze theme with a floating glass dock. It isn&apos;t made or endorsed by KDE e.V.</li>
+        <li>The boot-to-desktop idea comes from <a href="https://fahru.me" target="_blank" rel="noreferrer">fahru.me</a>, and the desktop is modeled 1:1 on Fedora KDE Plasma 6 (Breeze). It isn&apos;t made or endorsed by Fedora Project or KDE e.V.</li>
         <li>Built with Next.js, React and TypeScript.</li>
         <li>Set in Noto Sans/Mono. The app icons are from <a href="https://github.com/vinceliuice/WhiteSur-icon-theme" target="_blank" rel="noreferrer">WhiteSur</a>, an online icon theme (<a href="https://creativecommons.org/licenses/gpl-3.0" target="_blank" rel="noreferrer">GPL-3.0</a>). The small button icons are Lucide.</li>
       </ul>
@@ -585,12 +586,13 @@ export const apps: Record<AppId, AppDef> = {
   docs: { title: "Docs", size: [1120, 720], path: "/docs", View: ({ arg }) => <DocsApp initialPath={arg} /> },
   stories: { title: "News", size: [1080, 700], path: "/stories", View: ({ arg }) => <BlogApp initialChannel="stories" initialSlug={arg} /> },
   personality: { title: "ENFJ-T Profile", size: [880, 640], path: "/personality", View: PersonalityApp },
+  preview: { title: "Preview", size: [960, 660], View: ({ arg }) => <PreviewApp arg={arg} /> },
   achievements: { title: "Achievements", size: [1080, 700], path: "/achievements", View: AchievementsApp },
   site: { title: "About Site", size: [700, 620], path: "/changelog", View: AboutSite },
   error: { title: "404", size: [500, 270], View: NotFound },
 };
 
-export const appIds = (Object.keys(apps) as AppId[]).filter((id) => id !== "error" && id !== "stories");
+export const appIds = (Object.keys(apps) as AppId[]).filter((id) => id !== "error" && id !== "stories" && id !== "preview");
 
 
 

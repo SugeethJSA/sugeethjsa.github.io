@@ -158,10 +158,10 @@
       "description": "Representative of Sophrosyne Toastmasters VIT. ExCom member, Treasurer."
     },
     {
-      "title": "Chairperson",
-      "company": "amaze continuity projects",
+      "title": "Co-founder & Chairperson",
+      "company": "Amaze Continuity Projects",
       "period": "Jun 2026 - Present · 7 mos",
-      "description": "I am the cofounder of AmazeCP, a community focused on creating apps to make people's lives better. Skills: Committee Management, Board Administration, Board Leadership"
+      "description": "Co-founded Amaze Continuity Projects (AmazeCP), a student- and builder-led community focused on shipping practical, well-crafted apps that make everyday life simpler. Oversees product direction across the AmazeCC platform (web, Kotlin mobile, Hono edge API, Amaze ID SSO, cache/CDN, Admin, TUI, and AmazeUI) alongside community tools like Amaze Reg Desk, AmazeSort, AmazeSwarm, AmazePDFTools, and the FFCS Club Leaderboard."
     },
     {
       "title": "Member, Open Source Department",
@@ -385,16 +385,17 @@
   "projects": [
     {
       "id": 1,
-      "title": "AmazeCC",
-      "description": "A comprehensive tool for VIT students with attendance tracking, interactive schedules, and grade prediction powered by Welford's Algorithm. Crowdsourced question bank via AI extraction. (Forked from UniCC)",
+      "title": "AmazeCC — Student Companion Platform",
+      "description": "The flagship student companion app under Amaze Continuity Projects for VIT students. Combines attendance tracking, interactive timetables, grade prediction powered by Welford's algorithm, and a crowdsourced question bank backed by AI extraction. Evolved from an early UniCC fork into a multi-service platform.",
       "technologies": [
         "React",
+        "TypeScript",
         "Data Analytics",
-        "API Integration",
-        "Vercel"
+        "Vercel",
+        "Cloudflare"
       ],
-      "category": "Development",
-      "demo": "https://amaze-cc.vercel.app",
+      "category": "Initiatives",
+      "demo": "https://amazecc.com",
       "featured": true,
       "image": "/projects/amazecontinuityprojects-amazecc-live.png",
       "github": "https://github.com/AmazeContinuityProjects/AmazeCC",
@@ -410,16 +411,16 @@
     },
     {
       "id": 2,
-      "title": "AmazeSort",
-      "description": "A rule-based and AI-based file sorting utility that automatically organizes files into directories based on user-defined rules and machine learning classification.",
+      "title": "AmazeSort — Hybrid & AI File Organizer",
+      "description": "A desktop utility built to tame messy download and study folders. Supports three modes—strict rule-based sorting, a hybrid workflow, and full ML-assisted classification—so files automatically land where you actually expect to find them.",
       "technologies": [
         "Python",
         "Machine Learning",
         "Automation"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/SugeethJSA/AmazeSort",
-      "featured": false,
+      "featured": true,
       "image": "/projects/sugeethjsa-amazesort.png",
       "github": "https://github.com/AmazeContinuityProjects/AmazeSort",
       "commitEvidence": [
@@ -459,15 +460,15 @@
     },
     {
       "id": 4,
-      "title": "Amaze-Reg-Desk",
-      "description": "Offline-first Next.js event registration app created after serving on the registration team of Discover 2026 — imports registration data, handles payment verification, and supports QR-based on-spot registration.",
+      "title": "Amaze Reg Desk — Offline-First Event Registration",
+      "description": "Born directly out of working the registration desk at Discover 2026, where patchy venue Wi-Fi slowed everyone down. Imports participant lists, verifies payments offline, and handles fast QR-based on-spot check-ins without stalling the queue.",
       "technologies": [
         "Next.js",
         "Node.js",
         "QR Codes",
-        "Offline-first"
+        "Offline-First"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/SugeethJSA/amaze-reg-desk",
       "featured": true,
       "image": "/projects/sugeethjsa-amaze-reg-desk-live.png",
@@ -477,42 +478,6 @@
       ],
       "authoredCommitCount": 1,
       "sourcePath": "C:\\Users\\sugee\\Github\\SugeethJSA\\amaze-reg-desk"
-    },
-    {
-      "id": 5,
-      "title": "AmazeSort",
-      "description": "A Python-based app to sort files using rule-based, hybrid-approach and/or fully AI-based approach to sort files.",
-      "technologies": [
-        "Python"
-      ],
-      "category": "Development",
-      "demo": "#",
-      "github": "https://github.com/SugeethJSA/AmazeSort",
-      "image": "/projects/sugeethjsa-amazesort.png",
-      "featured": false,
-      "commitEvidence": [
-        "dccc1602c2fe151f128cfbdbef7813284f216939"
-      ],
-      "authoredCommitCount": 1,
-      "sourcePath": "C:\\Users\\sugee\\Github\\SugeethJSA\\AmazeSort"
-    },
-    {
-      "id": 6,
-      "title": "AmazeCC",
-      "description": "A fork to safely make safe edits",
-      "technologies": [
-        "TypeScript"
-      ],
-      "category": "Development",
-      "demo": "https://amazecc.com",
-      "github": "https://github.com/SugeethJSA/AmazeCC",
-      "image": "/projects/amazecontinuityprojects-amazecc-live.png",
-      "featured": false,
-      "commitEvidence": [
-        "af40764b63c9a466deeb6129e439b87ddda930d5"
-      ],
-      "authoredCommitCount": 1,
-      "sourcePath": "C:\\Users\\sugee\\Github\\SugeethJSA\\AmazeCC"
     },
     {
       "id": 7,
@@ -596,17 +561,18 @@
     },
     {
       "id": 13,
-      "title": "AmazeSwarm",
-      "description": "# AmazeSwarm (lightweight) Cross-computer accountability and communication layer for coding agents. **Program files live in this git repo. Program data lives in Google Drive.** - Nodes: `yoga` (Windows) and `ideapad` (Windows); more clients can be registered. Each node has its own identity in `config/nodes/<node_id>.json`; `config/node.json` is the",
+      "title": "AmazeSwarm — Multi-Device Agent Coordination",
+      "description": "A lightweight accountability and handoff layer for coordinating coding agents across multiple personal machines (such as Windows laptops). Code lives in Git while node identities and shared state sync cleanly through Google Drive.",
       "technologies": [
         "Python",
-        "Private"
+        "Distributed Workflows",
+        "Google Drive Sync"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/SugeethJSA/AmazeSwarm",
       "github": "https://github.com/SugeethJSA/AmazeSwarm",
       "image": "/projects/sugeethjsa-amazeswarm.svg",
-      "featured": true
+      "featured": false
     },
     {
       "id": 14,
@@ -676,12 +642,15 @@
     },
     {
       "id": 19,
-      "title": "FFCS",
-      "description": "# FFCS — Club Leaderboard (Frontend) Static Next.js frontend for the FFCS Club points leaderboard. Built with `@amazecontinuityprojects/amazeui` and Tailwind v4, following the AmazeCC-Club-Hub patterns. ## Features - **Public leaderboard** with podium, search, category filter, pagination — shows where & how points were earned",
+      "title": "FFCS Club Leaderboard — Points & Rankings Portal",
+      "description": "A static Next.js leaderboard built with the shared AmazeUI library and Tailwind v4 following AmazeCC Club Hub patterns. Gives club members a transparent view of rankings with a podium header, search, category filters, and pagination.",
       "technologies": [
-        "TypeScript"
+        "Next.js",
+        "TypeScript",
+        "Tailwind v4",
+        "AmazeUI"
       ],
-      "category": "AI & Research",
+      "category": "Initiatives",
       "demo": "https://github.com/SugeethJSA/FFCS",
       "github": "https://github.com/SugeethJSA/FFCS",
       "image": "/projects/sugeethjsa-ffcs.png",
@@ -794,12 +763,14 @@
     },
     {
       "id": 28,
-      "title": "amazecc-api",
-      "description": "API for AmazeCC",
+      "title": "AmazeCC Core API — TypeScript Backend",
+      "description": "The original TypeScript API that powered early versions of AmazeCC—handling student data fetching, timetable shaping, and structured endpoints before the move to Cloudflare Workers.",
       "technologies": [
-        "TypeScript"
+        "TypeScript",
+        "REST API",
+        "Node.js"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/SugeethJSA/amazecc-api",
       "github": "https://github.com/SugeethJSA/amazecc-api",
       "image": "/projects/sugeethjsa-amazecc-api.png",
@@ -1107,13 +1078,14 @@
     },
     {
       "id": 51,
-      "title": "AmazeCC-Admin",
-      "description": "A Dashboard for the AmazeCC apps.",
+      "title": "AmazeCC Admin — Operations Dashboard",
+      "description": "The internal control plane for the AmazeCC ecosystem. Lets maintainers monitor services, inspect platform activity, and manage operational tasks across connected AmazeContinuityProjects apps.",
       "technologies": [
         "TypeScript",
-        "AmazeContinuityProjects"
+        "Next.js",
+        "Admin Tooling"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://admin.amazecc.com/",
       "github": "https://github.com/AmazeContinuityProjects/AmazeCC-Admin",
       "image": "/projects/amazecontinuityprojects-amazecc-admin-live.png",
@@ -1121,13 +1093,17 @@
     },
     {
       "id": 52,
-      "title": "amazecc-auth",
-      "description": "Amaze ID - identity provider for AmazeContinuityProjects (auth.amazecc.com). Cloudflare Worker (Hono + better-auth), D1, OIDC SSO.",
+      "title": "Amaze ID — Single Sign-On & Identity Provider",
+      "description": "Central identity provider for Amaze Continuity Projects (auth.amazecc.com). Runs on Cloudflare Workers using Hono, better-auth, and D1 to provide clean OIDC single sign-on across the entire suite of apps.",
       "technologies": [
         "TypeScript",
-        "AmazeContinuityProjects"
+        "Cloudflare Workers",
+        "Hono",
+        "better-auth",
+        "D1",
+        "OIDC"
       ],
-      "category": "Design",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/amazecc-auth",
       "github": "https://github.com/AmazeContinuityProjects/amazecc-auth",
       "image": "/projects/amazecontinuityprojects-amazecc-auth.svg",
@@ -1135,13 +1111,14 @@
     },
     {
       "id": 53,
-      "title": "Amazecc-Kotlin",
-      "description": "# AmazeCC — Kotlin Android App > The native Android port of [AmazeCC](../AmazeCC), the unified student operating system for VIT University. > Built with **Kotlin Multiplatform + Jetpack Compose**, communicating with `hono.amazecc.com`. ---",
+      "title": "AmazeCC Mobile — Kotlin Multiplatform App",
+      "description": "The native Android port of AmazeCC built with Kotlin Multiplatform and Jetpack Compose. Connects directly to hono.amazecc.com so students get fast, offline-friendly access to their academic dashboard on mobile.",
       "technologies": [
         "Kotlin",
-        "AmazeContinuityProjects"
+        "Jetpack Compose",
+        "Kotlin Multiplatform"
       ],
-      "category": "Design",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/Amazecc-Kotlin",
       "github": "https://github.com/AmazeContinuityProjects/Amazecc-Kotlin",
       "image": "/projects/amazecontinuityprojects-amazecc-kotlin.png",
@@ -1149,12 +1126,14 @@
     },
     {
       "id": 54,
-      "title": "AmazeCC-redesign",
-      "description": "# AmazeCC <p align=\"center\"> <img src=\"public/brand/icon-primary-512.png\" width=\"160\" alt=\"AmazeCC\"> </p>",
+      "title": "AmazeCC Redesign — Visual Refresh Exploration",
+      "description": "A collaborative redesign exploration rethinking AmazeCC's branding, icon system, and visual hierarchy to feel calmer and more cohesive across student workflows.",
       "technologies": [
-        "anasarfeen123"
+        "UI/UX Design",
+        "Branding",
+        "Frontend"
       ],
-      "category": "Design",
+      "category": "Initiatives",
       "demo": "https://github.com/Anasarfeen123/AmazeCC",
       "github": "https://github.com/Anasarfeen123/AmazeCC",
       "image": "/projects/anasarfeen123-amazecc-redesign.png",
@@ -1162,13 +1141,14 @@
     },
     {
       "id": 55,
-      "title": "amazecc-api-hono",
-      "description": "A translation of the entire API to the Hono Stack for Cloudflare deployment",
+      "title": "AmazeCC Edge API — Hono Backend",
+      "description": "A ground-up translation of the AmazeCC API onto the Hono stack for Cloudflare edge deployment—bringing lower latency, leaner cold starts, and simpler scaling for student peak hours.",
       "technologies": [
         "TypeScript",
-        "AmazeContinuityProjects"
+        "Hono",
+        "Cloudflare Workers"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/amazecc-api-hono",
       "github": "https://github.com/AmazeContinuityProjects/amazecc-api-hono",
       "image": "/projects/amazecontinuityprojects-amazecc-api-hono.svg",
@@ -1191,13 +1171,14 @@
     },
     {
       "id": 57,
-      "title": "AmazeCC-Android",
-      "description": "AmazeCC-Android — repository by AmazeContinuityProjects.",
+      "title": "AmazeCC Android — Early Mobile Client",
+      "description": "An earlier mobile client effort under Amaze Continuity Projects that helped shape the requirements and API contracts for the newer Kotlin Multiplatform port.",
       "technologies": [
-        "AmazeContinuityProjects"
+        "Android",
+        "Mobile"
       ],
-      "category": "Design",
-      "demo": "#",
+      "category": "Initiatives",
+      "demo": "https://github.com/AmazeContinuityProjects",
       "github": "",
       "image": "/projects/amazecontinuityprojects-amazecc-android.svg",
       "featured": false
@@ -1231,13 +1212,14 @@
     },
     {
       "id": 60,
-      "title": "amazecc-cache",
-      "description": "The Cache of AmazeCC",
+      "title": "AmazeCC Cache — Edge Caching Layer",
+      "description": "A dedicated caching service backing AmazeCC (cache.amazecc.com) to keep repeated lookups snappy and reduce unnecessary load on upstream student APIs during exam and registration rushes.",
       "technologies": [
         "TypeScript",
-        "AmazeContinuityProjects"
+        "Caching",
+        "Cloudflare"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://cache.amazecc.com",
       "github": "https://github.com/AmazeContinuityProjects/amazecc-cache",
       "image": "/projects/amazecontinuityprojects-amazecc-cache.svg",
@@ -1245,13 +1227,14 @@
     },
     {
       "id": 61,
-      "title": "Cashew",
-      "description": "💸 An app created to help users manage a budget and purchases",
+      "title": "Cashew — Personal Budget & Expense Tracker",
+      "description": "A clean budgeting and purchase-tracking app maintained under Amaze Continuity Projects to help students and everyday users keep tabs on spending without clunky spreadsheets.",
       "technologies": [
         "Dart",
-        "AmazeContinuityProjects"
+        "Flutter",
+        "Personal Finance"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://cashewapp.web.app/",
       "github": "https://github.com/AmazeContinuityProjects/Cashew",
       "image": "/projects/amazecontinuityprojects-cashew-live.png",
@@ -1388,13 +1371,14 @@
     },
     {
       "id": 71,
-      "title": "ScanGo",
-      "description": "This is the new GrapheneOS Camera app based on Android's modern CameraX library. It replaces AOSP Camera for GrapheneOS.",
+      "title": "ScanGo — Modern Android Camera Utility",
+      "description": "A CameraX-based Android camera build adapted from GrapheneOS Camera under Amaze Continuity Projects, focusing on fast, reliable capture with modern Android camera APIs.",
       "technologies": [
         "Kotlin",
-        "AmazeContinuityProjects"
+        "Android",
+        "CameraX"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/ScanGo",
       "github": "https://github.com/AmazeContinuityProjects/ScanGo",
       "image": "/projects/amazecontinuityprojects-scango.svg",
@@ -1402,11 +1386,12 @@
     },
     {
       "id": 72,
-      "title": "AmazeCC-Club-Hub",
-      "description": "For integrating club management features and distributing them among the community members",
+      "title": "AmazeCC Club Hub — Campus Club Management",
+      "description": "A shared workspace for campus clubs to coordinate members, points, and activities—designed so different communities can plug into common management patterns instead of reinventing them every semester.",
       "technologies": [
         "TypeScript",
-        "AmazeContinuityProjects"
+        "Next.js",
+        "Community Tooling"
       ],
       "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/AmazeCC-Club-Hub",
@@ -1416,13 +1401,14 @@
     },
     {
       "id": 73,
-      "title": "AmazeUI",
-      "description": "The design library for AmazeCC",
+      "title": "AmazeUI — Shared Design System",
+      "description": "The reusable component and styling library powering AmazeCC and sibling apps like the FFCS Club Leaderboard, keeping typography, spacing, and interaction patterns consistent across the community.",
       "technologies": [
         "TypeScript",
-        "AmazeContinuityProjects"
+        "Design System",
+        "UI Components"
       ],
-      "category": "Design",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/AmazeUI",
       "github": "https://github.com/AmazeContinuityProjects/AmazeUI",
       "image": "/projects/amazecontinuityprojects-amazeui.svg",
@@ -1430,13 +1416,14 @@
     },
     {
       "id": 74,
-      "title": "amazecc-cdn",
-      "description": "The CDN backing for AmazeCC.",
+      "title": "AmazeCC CDN — Media & Asset Delivery",
+      "description": "The lightweight Python-backed asset and media delivery layer serving static files and images reliably across AmazeCC web and mobile clients.",
       "technologies": [
         "Python",
-        "AmazeContinuityProjects"
+        "CDN",
+        "Infrastructure"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/amazecc-cdn",
       "github": "https://github.com/AmazeContinuityProjects/amazecc-cdn",
       "image": "/projects/amazecontinuityprojects-amazecc-cdn.svg",
@@ -1444,17 +1431,19 @@
     },
     {
       "id": 75,
-      "title": "landing",
-      "description": "# Amaze Continuity Projects Next.js static site with a Cloudflare Pages Function for recruitment and Cloudflare D1 for application storage. Applicants may use any valid email address. College, organization, and registration details are optional; graduate and independent-builder backgrounds are supported. ## Cloudflare setup Production: [acp.amazecc",
+      "title": "Amaze Continuity Projects — Community & Recruitment Site",
+      "description": "The public front door for Amaze Continuity Projects (acp.amazecc.com). Pairs a static Next.js site with Cloudflare Pages Functions and D1 storage so students, graduates, and independent builders can discover projects and apply to collaborate.",
       "technologies": [
+        "Next.js",
         "TypeScript",
-        "AmazeContinuityProjects"
+        "Cloudflare Pages",
+        "D1"
       ],
-      "category": "AI & Research",
-      "demo": "https://github.com/AmazeContinuityProjects/landing",
+      "category": "Initiatives",
+      "demo": "https://acp.amazecc.com",
       "github": "https://github.com/AmazeContinuityProjects/landing",
       "image": "/projects/amazecontinuityprojects-landing.png",
-      "featured": false
+      "featured": true
     },
     {
       "id": 76,
@@ -1471,12 +1460,13 @@
     },
     {
       "id": 77,
-      "title": "GoRobo",
-      "description": "GoRobo — repository by amazecontinuityprojects.",
+      "title": "GoRobo — Robotics Software Exploration",
+      "description": "An experimental robotics repository hosted inside Amaze Continuity Projects exploring control software and hardware-adjacent tooling.",
       "technologies": [
-        "amazecontinuityprojects"
+        "Robotics",
+        "Systems"
       ],
-      "category": "Design",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/GoRobo",
       "github": "https://github.com/AmazeContinuityProjects/GoRobo",
       "image": "/projects/amazecontinuityprojects-gorobo.png",
@@ -1525,13 +1515,16 @@
     },
     {
       "id": 81,
-      "title": "AmazePDFTools",
-      "description": "To create a unified, PDF editing tool experience across Linux, Windows and MacOS..",
+      "title": "AmazePDFTools — Cross-Platform PDF Suite",
+      "description": "An effort to bring one consistent, fast PDF editing experience across Linux, Windows, and macOS—built so everyday document chores don't rely on ad-heavy web converters.",
       "technologies": [
-        "AmazeContinuityProjects",
-        "Private"
+        "Desktop",
+        "Linux",
+        "Windows",
+        "macOS",
+        "PDF"
       ],
-      "category": "Development",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/AmazePDFTools",
       "github": "https://github.com/AmazeContinuityProjects/AmazePDFTools",
       "image": "/projects/amazecontinuityprojects-amazepdftools.svg",
@@ -1539,13 +1532,14 @@
     },
     {
       "id": 82,
-      "title": "AmazeCC-TUI",
-      "description": "Native CLI app to use AmazeCC.com",
+      "title": "AmazeCC TUI — Native Terminal Client",
+      "description": "A keyboard-first Go terminal client for checking AmazeCC directly from the command line—built for people who already live in a terminal all day.",
       "technologies": [
         "Go",
-        "AmazeContinuityProjects"
+        "CLI",
+        "TUI"
       ],
-      "category": "Design",
+      "category": "Initiatives",
       "demo": "https://github.com/AmazeContinuityProjects/AmazeCC-TUI",
       "github": "https://github.com/AmazeContinuityProjects/AmazeCC-TUI",
       "image": "/projects/amazecontinuityprojects-amazecc-tui.svg",

@@ -40,7 +40,7 @@
 
   --ui: var(--font-sans), system-ui, sans-serif;
   --dos: var(--font-dos), ui-monospace, monospace;
-  --panel: 38px;
+  --panel: 0px;
   --dock: 78px; /* what the dock takes from the left, */
   --dock-b: 0px; /* and from the bottom */
 }
@@ -584,7 +584,8 @@
 }
 .dock ul { min-height: 0; margin: 0; padding: 0; list-style: none; }
 .dock li, .dock > div { position: relative; }
-.dock button {
+.dock > ul > li > button,
+.dock > div > .dock__apps {
   position: relative;
   display: grid;
   place-items: center;
@@ -645,8 +646,8 @@
 [data-dock-side="left"] .dock__tip { top: 50%; bottom: auto; left: calc(100% + 10px); transform: translateY(-50%); }
 
 /* Desktop spacing follows dock side */
-[data-dock-side="bottom"] .desk { --dock: 0px; --dock-b: 86px; }
-[data-dock-side="left"] .desk { --dock: 84px; --dock-b: 0px; }
+[data-dock-side="bottom"] .desk { --dock: 0px; --dock-b: 52px; }
+[data-dock-side="left"] .desk { --dock: 64px; --dock-b: 0px; }
 
 /* Autohide */
 [data-autohide] .desk:not([data-view]) .dock:not(:hover, :focus-within) { opacity: 0.01; }
@@ -5412,12 +5413,13 @@ input.fm__path {
   }
 }
 
-
 /* ==================================================================
-   KDE Plasma 6 / Breeze global polish layer
+   1:1 Fedora KDE Plasma 6 (Breeze)
+   Clean single bottom panel, crisp hairlines, zero extra color boxes.
    ================================================================== */
 .os-root {
   --accent: var(--orange, #3daee9);
+  --panel: 0px;
 }
 .os-root ::selection {
   background: rgba(61, 174, 233, 0.35);
@@ -5425,70 +5427,1042 @@ input.fm__path {
 }
 .os-root * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(189, 195, 199, 0.32) transparent;
+  scrollbar-color: rgba(189, 195, 199, 0.3) transparent;
 }
+
+/* Windows: authentic Breeze 6 geometry (crisp 8px corners, 0 when maximized) */
 .win {
-  border-radius: 10px !important;
-  border: 1px solid rgba(239, 240, 241, 0.14) !important;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+[data-windows="dark"] .win {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 .win[data-active] {
-  border-color: color-mix(in srgb, var(--orange, #3daee9) 55%, rgba(239, 240, 241, 0.18)) !important;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--orange, #3daee9) 28%, transparent),
-    0 24px 60px rgba(0, 0, 0, 0.56) !important;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.26);
 }
-.win > header,
+.win[data-max] {
+  top: 0 !important;
+  bottom: 46px !important;
+  height: calc(100dvh - 46px) !important;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Breeze window titlebar: flat single surface, no extra boxes */
 .win__bar {
-  background: var(--head) !important;
-  border-bottom: 1px solid var(--edge) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding: 0 6px 0 10px;
+  background: var(--head);
+  color: var(--text-2);
+  border-bottom: 1px solid var(--edge);
 }
-.win[data-active] > header,
 .win[data-active] .win__bar {
-  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--orange, #3daee9) 55%, transparent);
+  color: var(--text);
 }
-.panel {
-  background: rgba(35, 38, 41, 0.84) !important;
-  backdrop-filter: blur(22px) saturate(150%) !important;
-  border-bottom: 1px solid rgba(239, 240, 241, 0.12) !important;
-  color: #eff0f1 !important;
+.win__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
 }
-.dock {
-  background: rgba(35, 38, 41, 0.82) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  border: 1px solid rgba(239, 240, 241, 0.14) !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+.win__icon .appicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  filter: none;
 }
-.dock [data-running]::after {
-  background: var(--orange, #3daee9) !important;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--orange, #3daee9) 65%, transparent) !important;
+.win__bar h2 {
+  position: static;
+  inset: auto;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0;
 }
-.dock [data-active] {
-  background: color-mix(in srgb, var(--orange, #3daee9) 18%, transparent) !important;
-  border-radius: 10px;
+.win__bar .win__ctls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 0;
 }
+/* When maximized, titlebar lives in the bottom Fedora Plasma panel */
+.win[data-max] > .win__bar {
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  border-bottom: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Authentic Breeze circular icon buttons (flat, zero borders) */
+.os-root .breeze-ctl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  transition: background 110ms ease, color 110ms ease;
+}
+.os-root .breeze-ctl::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.os-root .breeze-ctl:hover {
+  background: rgba(128, 128, 128, 0.22);
+}
+.os-root .breeze-ctl--close:hover {
+  background: #da4453;
+  color: #ffffff;
+}
+
+/* Desktop sign text */
+.desk .sign {
+  color: #eff0f1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.desk .sign b {
+  color: #ffffff;
+}
+
+/* Popups & menus: Breeze Dark frosted charcoal with 1px hairline */
 .deskmenu,
 .sys,
 .calendar,
 .toast,
 .switcher {
-  background: rgba(35, 38, 41, 0.92) !important;
-  backdrop-filter: blur(20px) saturate(145%) !important;
-  border: 1px solid rgba(239, 240, 241, 0.14) !important;
-  color: #eff0f1 !important;
-}
-.btn--solid {
-  background: var(--solid, #3daee9) !important;
-  border-color: var(--solid, #3daee9) !important;
-  color: #ffffff !important;
-}
-.btn--solid:hover {
-  filter: brightness(1.08);
-}
-.desk .sign {
+  background: rgba(35, 38, 41, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
   color: #eff0f1;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
 }
-.desk .sign b {
+
+/* Anchor System Tray & Calendar popups cleanly ABOVE the bottom Fedora Plasma panel */
+.dock.dock--fedora .sys {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 54px !important;
+  right: 8px !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: 10050 !important;
+  width: 312px;
+  padding: 14px;
+}
+.dock.dock--fedora .sys__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dock.dock--fedora .sys__top span {
+  flex: 1;
+}
+.dock.dock--fedora .sys__top button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eff0f1;
+  border: 0;
+  cursor: pointer;
+}
+.dock.dock--fedora .sys__top button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.dock.dock--fedora .sys__slide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #eff0f1;
+}
+.dock.dock--fedora .sys__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dock.dock--fedora .sys__tiles button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eff0f1;
+  border: 0;
+  cursor: pointer;
+}
+.dock.dock--fedora .sys__tiles button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.dock.dock--fedora .sys__tiles button[aria-pressed="true"] {
+  background: var(--orange, #3daee9);
   color: #ffffff;
+}
+.dock.dock--fedora .calendar {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 54px !important;
+  right: 8px !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: 10050 !important;
+}
+.dock.dock--fedora .calendar button {
+  width: auto;
+  height: auto;
+}
+.dock.dock--fedora .calendar__head button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* ==================================================================
+   1:1 Fedora KDE Plasma 6 Bottom Panel (floating -> de-floated)
+   ================================================================== */
+.dock.dock--fedora {
+  position: fixed;
+  top: auto;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  width: auto;
+  max-width: none;
+  height: 46px;
+  padding: 0 6px;
+  border-radius: 8px;
+  transform: none;
+  background: rgba(35, 38, 41, 0.88);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+  color: #eff0f1;
+  transition: left 140ms ease, right 140ms ease, bottom 140ms ease, border-radius 140ms ease, background 140ms ease;
+}
+
+/* De-floats flush to bottom edge when a window is maximized (authentic Plasma 6) */
+.dock.dock--fedora[data-defloated] {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  background: #232629;
+  box-shadow: none;
+}
+
+.dock.dock--fedora ul.dock__tasks {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dock.dock--fedora li,
+.dock.dock--fedora > .dock__launcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Kickoff launcher & Icons-Only Task Manager buttons */
+.dock.dock--fedora .dock__apps,
+.dock.dock--fedora ul.dock__tasks button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #eff0f1;
+  cursor: pointer;
+}
+.dock.dock--fedora .dock__apps:hover,
+.dock.dock--fedora ul.dock__tasks button:hover {
+  background: rgba(239, 240, 241, 0.1);
+}
+.dock.dock--fedora ul.dock__tasks button[data-active] {
+  background: rgba(61, 174, 233, 0.16);
+}
+.dock.dock--fedora .appicon {
+  width: 30px;
+  height: 30px;
+  max-height: none;
+  border-radius: 6px;
+  filter: none;
+}
+
+/* Authentic Breeze flat 3px top task indicator bar (NO glow, NO inner borders) */
+.dock.dock--fedora [data-running]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 3px;
+  border-radius: 0;
+  background: rgba(239, 240, 241, 0.42);
+}
+.dock.dock--fedora [data-active]::before {
+  background: var(--orange, #3daee9);
+}
+.dock.dock--fedora .dock__rule {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.dock.dock--fedora .dock__tip {
+  bottom: calc(100% + 10px);
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #232629;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Workspace Pager (horizontal Breeze mini-desktops inside panel height) */
+.dock.dock--fedora .plasma-pager {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: none;
+  width: auto;
+  height: 28px;
+  margin: 0 6px 0 4px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.dock.dock--fedora .plasma-pager:hover {
+  background: rgba(239, 240, 241, 0.1);
+}
+.dock.dock--fedora .plasma-pager i {
+  display: block;
+  width: 11px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(239, 240, 241, 0.16);
+  border: 1px solid rgba(239, 240, 241, 0.24);
+}
+.dock.dock--fedora .plasma-pager i[data-on] {
+  background: rgba(61, 174, 233, 0.35);
+  border-color: var(--orange, #3daee9);
+}
+
+/* Flat borderless maximized window title + Breeze controls directly on panel */
+.dock__titlebar-flat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin-left: 8px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  color: #eff0f1;
+}
+.dock__titlebar-flat .appicon {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 3px !important;
+  flex: none;
+}
+.dock__titlebar-flat .dock__win-title {
+  overflow: hidden;
+  max-width: 240px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dock__titlebar-flat .dock__win-ctls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.dock__titlebar-flat .breeze-ctl {
+  width: 24px;
+  height: 24px;
+  color: #eff0f1;
+}
+
+.dock__spacer {
+  flex: 1;
+  min-width: 8px;
+}
+
+/* Right side: Plasma System Tray, 2-line Digital Clock, Peek at Desktop */
+.plasma-tray {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 100%;
+  gap: 2px;
+}
+.dock.dock--fedora .plasma-tray__btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #eff0f1;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dock.dock--fedora .plasma-tray__btn:hover,
+.dock.dock--fedora .plasma-tray__btn[aria-expanded="true"] {
+  background: rgba(239, 240, 241, 0.1);
+}
+.plasma-tray__bat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dock.dock--fedora .plasma-clock {
+  position: relative;
+  left: auto;
+  right: auto;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #eff0f1;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dock.dock--fedora .plasma-clock:hover,
+.dock.dock--fedora .plasma-clock[aria-expanded="true"] {
+  background: rgba(239, 240, 241, 0.1);
+}
+.plasma-clock i {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange, #3daee9);
+}
+.plasma-clock__time {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.plasma-clock__date {
+  font-size: 10.5px;
+  color: rgba(239, 240, 241, 0.78);
+}
+
+/* Classic Plasma Peek at Desktop sliver at far right */
+.dock.dock--fedora .plasma-peek {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.dock.dock--fedora .plasma-peek span {
+  display: block;
+  width: 2px;
+  height: 22px;
+  background: rgba(239, 240, 241, 0.34);
+  border-radius: 1px;
+}
+.dock.dock--fedora .plasma-peek:hover {
+  background: rgba(239, 240, 241, 0.1);
+}
+.dock.dock--fedora .plasma-peek:hover span {
+  background: var(--orange, #3daee9);
+}
+
+/* Desktop icons sit cleanly from the top now that there is no GNOME top bar */
+.icons {
+  top: 16px;
+}
+
+@media (max-width: 900px) {
+  .dock__titlebar-flat {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .plasma-pager,
+  .plasma-peek {
+    display: none;
+  }
+  .dock.dock--fedora {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    height: 48px;
+    padding: 0 4px;
+  }
+}
+
+
+/* ==================================================================
+   Readable lists (bullets & numbered markers) across all app content
+   ================================================================== */
+.doc ul,
+.news__body ul,
+.kwrite__body ul,
+.md ul {
+  list-style: disc !important;
+  list-style-position: outside !important;
+  padding-left: 1.55em !important;
+}
+.doc ol:not(.route),
+.news__body ol,
+.kwrite__body ol,
+.md ol {
+  list-style: decimal !important;
+  list-style-position: outside !important;
+  padding-left: 1.65em !important;
+}
+.doc ul > li,
+.doc ol:not(.route) > li,
+.news__body ul > li,
+.news__body ol > li,
+.kwrite__body ul > li,
+.kwrite__body ol > li,
+.md ul > li,
+.md ol > li {
+  display: list-item !important;
+}
+.doc ul ul,
+.news__body ul ul,
+.kwrite__body ul ul {
+  list-style: circle !important;
+  margin-top: 0.3em;
+}
+.doc ol:not(.route) ol,
+.news__body ol ol,
+.kwrite__body ol ol {
+  list-style: lower-alpha !important;
+  margin-top: 0.3em;
+}
+.doc ul.tags,
+.doc ul.tags > li {
+  list-style: none !important;
+  display: inline-flex !important;
+  padding-left: 0 !important;
+}
+
+/* Rich LinkedIn Repost Preview Card */
+.li-repost {
+  margin: 14px 0 18px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: var(--page-2);
+}
+.li-repost__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+}
+.li-repost__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--orange, #3daee9);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+.li-repost__meta {
+  flex: 1;
+  min-width: 0;
+}
+.li-repost__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.li-repost__meta a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+.li-repost__meta p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.35;
+}
+.li-repost__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+
+/* ==================================================================
+   WhatsApp-style fullscreen image preview lightbox
+   ================================================================== */
+.wa-zoomable {
+  cursor: zoom-in;
+  transition: opacity 120ms ease;
+}
+.wa-zoomable:hover {
+  opacity: 0.94;
+}
+.wa-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 14, 17, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #eff0f1;
+}
+.wa-lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 52px;
+  padding: 0 16px;
+  background: rgba(22, 25, 29, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.wa-lightbox__title {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wa-lightbox__title small {
+  color: rgba(239, 240, 241, 0.65);
+  font-weight: 500;
+}
+.wa-lightbox__ctls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.wa-lightbox__ctls button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #eff0f1;
+  cursor: pointer;
+}
+.wa-lightbox__ctls button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.wa-lightbox__ctls button.wa-lightbox__close:hover {
+  background: #da4453;
+  color: #ffffff;
+}
+.wa-lightbox__pct {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(239, 240, 241, 0.8);
+}
+.wa-lightbox__stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 24px;
+}
+.wa-lightbox__stage img {
+  max-width: min(92vw, 1400px);
+  max-height: calc(100dvh - 110px);
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+  transition: transform 140ms ease;
+  cursor: zoom-in;
+}
+.wa-lightbox__nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(35, 38, 41, 0.78);
+  color: #eff0f1;
+  cursor: pointer;
+  z-index: 20001;
+}
+.wa-lightbox__nav:hover {
+  background: rgba(61, 174, 233, 0.88);
+  color: #ffffff;
+}
+.wa-lightbox__nav--prev {
+  left: 16px;
+}
+.wa-lightbox__nav--next {
+  right: 16px;
+}
+
+
+/* ==================================================================
+   Floating Preview-style Image Window & Interactive Post Gallery
+   ================================================================== */
+.pv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 11, 15, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pv-window {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 1160px);
+  height: min(88dvh, 820px);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1b1e20;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 4px 16px rgba(0, 0, 0, 0.4);
+  color: #eff0f1;
+}
+.pv-window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px 0 16px;
+  background: #2a2e32;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pv-window__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.pv-window__title strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pv-window__title span {
+  flex: none;
+  font-size: 12px;
+  color: rgba(239, 240, 241, 0.62);
+}
+.pv-window__ctls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.pv-window__ctls input[type="range"] {
+  width: 96px;
+  accent-color: #3daee9;
+}
+.pv-window__ctls button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #eff0f1;
+  cursor: pointer;
+}
+.pv-window__ctls button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.pv-window__ctls button.pv-window__close:hover {
+  background: #da4453;
+  color: #ffffff;
+}
+.pv-window__pct {
+  min-width: 40px;
+  text-align: right;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(239, 240, 241, 0.78);
+}
+.pv-window__stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #14171a;
+  user-select: none;
+}
+.pv-window__stage img {
+  max-width: 94%;
+  max-height: 94%;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.pv-window__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(35, 38, 41, 0.78);
+  color: #eff0f1;
+  cursor: pointer;
+  z-index: 2;
+}
+.pv-window__nav:hover {
+  background: #3daee9;
+  color: #ffffff;
+}
+.pv-window__nav--prev { left: 12px; }
+.pv-window__nav--next { right: 12px; }
+.pv-window__strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #232629;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+}
+.pv-window__strip button {
+  flex: none;
+  width: 58px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #14171a;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 120ms ease, border-color 120ms ease;
+}
+.pv-window__strip button:hover,
+.pv-window__strip button[aria-current="true"] {
+  opacity: 1;
+}
+.pv-window__strip button[aria-current="true"] {
+  border-color: #3daee9;
+}
+.pv-window__strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Inline multi-image post gallery */
+.post-gallery {
+  margin: 14px 0 20px;
+}
+.post-gallery__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--page-2);
+  border: 1px solid var(--edge);
+}
+.post-gallery__stage img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  display: block;
+}
+.post-gallery__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 23, 26, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+}
+.post-gallery__nav:hover {
+  background: rgba(61, 174, 233, 0.92);
+}
+.post-gallery__nav--prev { left: 10px; }
+.post-gallery__nav--next { right: 10px; }
+.post-gallery__count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(20, 23, 26, 0.76);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.post-gallery__thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.post-gallery__thumbs button {
+  flex: none;
+  width: 78px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--page-2);
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 120ms ease, border-color 120ms ease;
+}
+.post-gallery__thumbs button:hover,
+.post-gallery__thumbs button[aria-selected="true"] {
+  opacity: 1;
+}
+.post-gallery__thumbs button[aria-selected="true"] {
+  border-color: var(--orange, #3daee9);
+}
+.post-gallery__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
