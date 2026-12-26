@@ -6034,11 +6034,22 @@ input.fm__path {
   list-style: lower-alpha !important;
   margin-top: 0.3em;
 }
-.doc ul.tags,
+.doc ul.tags {
+  list-style: none !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding-left: 0 !important;
+}
 .doc ul.tags > li {
   list-style: none !important;
   display: inline-flex !important;
-  padding-left: 0 !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 /* Rich LinkedIn Repost Preview Card */
