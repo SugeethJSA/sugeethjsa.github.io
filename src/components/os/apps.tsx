@@ -131,44 +131,131 @@ function orgInitials(name: string) {
     .join("");
 }
 
+type ExpBucket = "all" | "professional" | "volunteering" | "initiatives";
+
+const PROFESSIONAL_ORGS = new Set([
+  "MEDxAI Innovations Private Limited",
+  "goRobo",
+  "Amaze Continuity Projects",
+  "180 Degrees Consulting VIT Chennai",
+  "VIT Chennai",
+]);
+
+const INITIATIVE_ORGS = new Set([
+  "Project Troopers",
+  "Cyber Club - DBX Egmore",
+  "Jugzards",
+  "Don Bosco School of Excellence. CBSE",
+  "HSAG Ingeniousity",
+  "AGNBOC (All Good No Bad Organisation Club)",
+  "Flash 4 Friends",
+]);
+
+function bucketForOrg(org: string): Exclude<ExpBucket, "all"> {
+  if (PROFESSIONAL_ORGS.has(org)) return "professional";
+  if (INITIATIVE_ORGS.has(org)) return "initiatives";
+  return "volunteering";
+}
+
+const EXP_SECTIONS: Array<{ id: Exclude<ExpBucket, "all">; title: string; subtitle: string }> = [
+  { id: "professional", title: "Professional", subtitle: "Internships, ventures & technical leadership" },
+  { id: "volunteering", title: "Volunteering and Co-curricular", subtitle: "College clubs, societies & campus events" },
+  { id: "initiatives", title: "Initiatives", subtitle: "Pre-college ventures, publications & communities" },
+];
+
+function ExperienceOrgBlock({ org, roles }: { org: string; roles: typeof experience }) {
+  const logo = orgLogoMap[org];
+  return (
+    <section className="exp-org">
+      <header className="exp-org__head">
+        {logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="exp-org__logo" src={logo} alt={`${org} logo`} width={42} height={42} loading="lazy" />
+        ) : (
+          <span className="exp-org__mono" aria-hidden="true">
+            {orgInitials(org)}
+          </span>
+        )}
+        <div className="exp-org__meta">
+          <h2>{org}</h2>
+          <span>
+            {roles.length} {roles.length === 1 ? "role" : "roles"}
+            {roles[0]?.time ? ` · ${roles[0].time}` : ""}
+          </span>
+        </div>
+      </header>
+      <ol className="route">
+        {roles.map((e) => (
+          <li key={e.id}>
+            <span>{e.time}</span>
+            <b>{e.role}</b>
+            {e.notes.map((n) => (
+              <p key={n}>{n}</p>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function Experience() {
+  const [view, setView] = useState<ExpBucket>("all");
+
+  const counts = {
+    all: clubs.length,
+    professional: clubs.filter((c) => bucketForOrg(c.org) === "professional").length,
+    volunteering: clubs.filter((c) => bucketForOrg(c.org) === "volunteering").length,
+    initiatives: clubs.filter((c) => bucketForOrg(c.org) === "initiatives").length,
+  };
+
+  const tabs: Array<{ id: ExpBucket; label: string }> = [
+    { id: "all", label: "Unified" },
+    { id: "professional", label: "Professional" },
+    { id: "volunteering", label: "Volunteering & Co-curricular" },
+    { id: "initiatives", label: "Initiatives" },
+  ];
+
+  const activeSection = EXP_SECTIONS.find((s) => s.id === view);
+
   return (
     <article className="doc exp-doc">
-      {clubs.map(({ org, roles }) => {
-        const logo = orgLogoMap[org];
-        return (
-          <section key={org} className="exp-org">
-            <header className="exp-org__head">
-              {logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="exp-org__logo" src={logo} alt={`${org} logo`} width={42} height={42} loading="lazy" />
-              ) : (
-                <span className="exp-org__mono" aria-hidden="true">
-                  {orgInitials(org)}
-                </span>
-              )}
-              <div className="exp-org__meta">
-                <h2>{org}</h2>
-                <span>
-                  {roles.length} {roles.length === 1 ? "role" : "roles"}
-                  {roles[0]?.time ? ` · ${roles[0].time}` : ""}
-                </span>
-              </div>
-            </header>
-            <ol className="route">
-              {roles.map((e) => (
-                <li key={e.id}>
-                  <span>{e.time}</span>
-                  <b>{e.role}</b>
-                  {e.notes.map((n) => (
-                    <p key={n}>{n}</p>
-                  ))}
-                </li>
-              ))}
-            </ol>
-          </section>
-        );
-      })}
+      <div className="exp-tabs" role="tablist" aria-label="Experience view">
+        {tabs.map((tab) => {
+          const active = view === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={active ? "btn btn--solid" : "btn"}
+              onClick={() => setView(tab.id)}
+            >
+              {tab.label} <small>({counts[tab.id]})</small>
+            </button>
+          );
+        })}
+      </div>
+
+      {view === "all" ? (
+        clubs.map(({ org, roles }) => <ExperienceOrgBlock key={org} org={org} roles={roles} />)
+      ) : (
+        <>
+          {activeSection && (
+            <div className="exp-section-head">
+              <h3>{activeSection.title}</h3>
+              <p>{activeSection.subtitle}</p>
+            </div>
+          )}
+          {clubs
+            .filter((c) => bucketForOrg(c.org) === view)
+            .map(({ org, roles }) => (
+              <ExperienceOrgBlock key={org} org={org} roles={roles} />
+            ))}
+        </>
+      )}
+
       <section className="exp-org">
         <header className="exp-org__head">
           {orgLogoMap["VIT Chennai"] ? (
