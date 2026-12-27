@@ -3,7 +3,7 @@ import type { ChangelogEntry } from "@/data/changelog";
 
 export type AppId =
   | "projects" | "browser" | "terminal" | "about" | "experience" | "achievements" | "photos" | "resume"
-  | "contact" | "assistant" | "games" | "activity" | "blog" | "docs" | "stories" | "site" | "settings" | "trash" | "monitor" | "editor" | "calculator" | "error";
+  | "contact" | "assistant" | "games" | "activity" | "blog" | "docs" | "stories" | "personality" | "preview" | "site" | "settings" | "trash" | "monitor" | "editor" | "calculator" | "error";
 
 /** Build-time facts, read on the server (git) and passed to the desktop. */
 export type SiteInfo = { build: string | null; log: ChangelogEntry[] };

@@ -27,7 +27,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import rawDocs from "@/data/docs-pages.json";
 import rawPreviews from "@/data/link-previews.json";
-import { resolveOsTarget } from "@/lib/osLinks";
+import { buildOsPath, resolveOsTarget } from "@/lib/osLinks";
 import { useOs } from "./context";
 import { RichLinkCard } from "./RichLinkCard";
 
@@ -293,6 +293,15 @@ export function DocsApp({ initialPath }: { initialPath?: string }) {
     const match = findDocByArg(initialPath);
     if (match) setSelected(match);
   }, [initialPath]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const doc = selected ? docs.find((d) => d.relPath === selected) : null;
+    const nextPath = buildOsPath("docs", doc?.slugPath);
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState(null, "", nextPath);
+    }
+  }, [selected]);
 
   const handleInternalLink = (href: string) => {
     const target = resolveOsTarget(href);

@@ -128,8 +128,40 @@ export const journey: LogEntry[] = [
   { year: "2015 - 2025", label: "Don Bosco School of Excellence", detail: "Built foundations in leadership, design, and making things. Co-founded student initiatives and newsletters.", highlight: "Foundations" },
   { year: "2023 - Present", label: "Project Troopers & community building", detail: "Co-founded Project Troopers to help students access notes; drafted governance and managed the knowledge base.", highlight: "Community" },
   { year: "2025 - Present", label: "VIT Chennai — B.Tech ECM", detail: "Electronics and Computer Engineering at VIT Chennai. Active across technical and creative clubs.", highlight: "VIT Chennai" },
-  { year: "2026 - Present", label: "Building & leading", detail: "Interim Lead of Development at VITSION and Senior Technical Consultant at 180DC VIT Chennai, shipping real projects.", highlight: "Leadership" },
+  { year: "2026 - Present", label: "Amaze Continuity Projects & campus leadership", detail: "Co-founded Amaze Continuity Projects (AmazeCP) to ship practical, long-lived student and utility apps, while serving as Interim Lead of Development at VITSION and Senior Technical Consultant at 180DC VIT Chennai.", highlight: "Leadership" },
 ];
+
+export const amazeInitiative = {
+  name: "Amaze Continuity Projects",
+  shortName: "AmazeCP",
+  role: "Co-founder & Chairperson",
+  website: "https://acp.amazecc.com",
+  github: "https://github.com/AmazeContinuityProjects",
+  summary:
+    "A student- and builder-led community focused on making practical apps that genuinely make everyday life easier—and keeping them maintained instead of letting them die after a single hackathon weekend. Every Amaze product below lives under this umbrella.",
+  timeline: [
+    {
+      year: "Early days",
+      label: "From a UniCC fork to AmazeCC",
+      detail: "Started by adapting UniCC for VIT Chennai students with reliable attendance tracking, timetables, Welford-based grade prediction, and an AI-extracted question bank—turning a single web app into a real everyday companion.",
+    },
+    {
+      year: "Infrastructure",
+      label: "Building the backbone",
+      detail: "Split the growing platform into proper services: the original TypeScript Core API, a Cloudflare Hono Edge API, Amaze ID (OIDC SSO on Workers + D1), an edge cache, a Python CDN layer, and the AmazeCC Admin operations dashboard.",
+    },
+    {
+      year: "Design & multi-platform",
+      label: "AmazeUI, Mobile & Terminal clients",
+      detail: "Created AmazeUI so sibling projects share one calm visual language. Expanded beyond the browser with a Kotlin Multiplatform / Jetpack Compose Android app, a visual redesign exploration, and a Go terminal client (AmazeCC TUI).",
+    },
+    {
+      year: "2026 - Present",
+      label: "Community hub & everyday utilities",
+      detail: "Formalized Amaze Continuity Projects (acp.amazecc.com) and shipped tools for real campus pain points: AmazeCC Club Hub, the FFCS Club Leaderboard, Amaze Reg Desk (born out of Discover 2026 registration), AmazeSort, AmazeSwarm, AmazePDFTools, Cashew, ScanGo, and GoRobo.",
+    },
+  ] as LogEntry[],
+};
 
 export const skillClusters = [
   { label: "Development", description: "Web, scripting, and systems", modules: (p.skills.development || []).map((s:any)=>s.name) },
